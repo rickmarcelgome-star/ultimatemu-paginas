@@ -34,7 +34,7 @@ th{color:var(--gold);font-weight:600}
 </style></head><body><main>
 <h1>Guia do editor do mundo</h1>
 <p>Como usar o editor que agora fica dentro do jogo: o World Link inteiro e, pelo botão <b>Mapas ▾</b>, os mapas que ficam fora dele (Atlans, Kalima, Loren Market…). O que você faz aqui é o que o jogo mostra.</p>
-<nav class="toc"><a href="#abrir">Abrir</a><a href="#tela">A tela</a><a href="#andar">Andar pela câmera</a><a href="#dez">Primeiros 10 minutos</a><a href="#altura">Altura</a><a href="#textura">Textura</a><a href="#recursos">Recursos</a><a href="#objetos">Objetos</a><a href="#atributos">Atributos</a><a href="#travessia">Cidade e travessia</a><a href="#criar">Criar</a><a href="#luz">Luz</a><a href="#mapas">Mapa individual</a><a href="#atalhos">Atalhos</a><a href="#arquivos">Arquivos</a></nav>
+<nav class="toc"><a href="#abrir">Abrir</a><a href="#tela">A tela</a><a href="#andar">Andar pela câmera</a><a href="#dez">Primeiros 10 minutos</a><a href="#altura">Altura</a><a href="#textura">Textura</a><a href="#recursos">Recursos</a><a href="#objetos">Objetos</a><a href="#atributos">Atributos</a><a href="#travessia">Cidade e travessia</a><a href="#criar">Criar</a><a href="#luz">Luz</a><a href="#quinas">Quinas e quadrados</a><a href="#mapas">Mapa individual</a><a href="#atalhos">Atalhos</a><a href="#arquivos">Arquivos</a></nav>
 
 <h2 id="abrir">1. Abrir o editor</h2>
 <div class="box">
@@ -170,6 +170,17 @@ th{color:var(--gold);font-weight:600}
 <h2 id="luz">12. Luz do chão</h2>
 <figure><img loading="lazy" src="editor-guia/luz.jpg" alt=""><figcaption><b>Luz</b>: desligue a <b>Trava da divisa</b> para usar o <b>Pincel de cor [L]</b> no World Link. <kbd>Alt</kbd>+clique pega a cor do chão; <kbd>Shift</kbd> afasta da cor. Clique do meio num setor e <b>Recalcular luz do setor</b> (<kbd>Ctrl+L</kbd>) refaz a sombra pela altura atual.</figcaption></figure>
 <p>A luz é só do chão. Personagens, monstros e NPCs não mudam de cor por causa dela.</p>
+
+<h2 id="quinas">12b. Quinas e quadrados: qual ferramenta usar</h2>
+<p>Os pincéis mexem no chão que está na tela, em qualquer lugar do World Link. O que você pinta fica num chão editado por cima dos outros; <kbd>Ctrl+Z</kbd> desfaz o traço, <kbd>Ctrl+S</kbd> grava e o jogo mostra igual.</p>
+<ul>
+<li><b>Quina entre duas TEXTURAS</b> (grama contra pedra, por exemplo): <b>Suavizar divisa [0]</b>, passando ao longo da quina. <b>Suavizar (desfocar) [9]</b> mistura mais.</li>
+<li><b>Linha reta ou quadrado de CLARO/ESCURO</b> com a mesma textura dos dois lados: <b>Luz &gt; Suavizar luz [V]</b>. Cada traço anda um pouco; passe duas ou três vezes.</li>
+<li><b>Dentro da cidade Mega</b>, onde o piso tem água ou brilho da própria cidade: cubra com <b>Camada 2</b> (borda macia) e acerte o claro/escuro com <b>[V]</b>.</li>
+<li><b>Tapar um quadrado de vez</b>: <b>Camada 2</b> ou <b>Pintar textura [6]</b> com a textura que você quer ali. <b>Apagar pintura [7]</b> volta ao chão original.</li>
+<li>Se o traço não mudar nada, a <b>barra de status</b> diz o motivo e qual ferramenta usar.</li>
+<li><b>Marcar defeito [X]</b>: clique no problema para deixar um alfinete com foto e dados, para a gente ver o mesmo ponto.</li>
+</ul>
 
 <h2 id="mapas">13. Mapa individual (fora do World Link)</h2>
 <div class="grid">
