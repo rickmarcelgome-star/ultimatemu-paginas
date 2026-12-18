@@ -109,6 +109,9 @@ ul.lista{margin:6px 0 0;padding-left:20px}ul.lista li{margin:5px 0;color:#c9d2df
 .c-w{color:#fff}.c-bl{color:#7FB2FF}.c-gr{color:#19C81C}.c-gg{color:#3fe06a}.c-ye{color:#FFCC19}.c-gy{color:#8d8d8d}.c-rd{color:#FF3319}.c-vi{color:#B266FF}.c-or{color:#ff9a3c}.c-tl{color:#4fe3d8}
 .k0{color:#D0D0D0}.k1{color:#70C779}.k2{color:#68A9FF}.k3{color:#BE80FF}.k4{color:#FFAB45}
 .fx{color:#8a8f99;font-size:.9em;white-space:nowrap}
+.glos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin-top:10px}
+.glos div{background:#151a22;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.88em;color:#c9d2df}
+.glos b{color:#ffd77a}
 .tipcap{width:300px;max-width:100%;text-align:center;font-size:.85em;color:var(--mut);margin-top:6px}
 .tipbox{display:flex;flex-direction:column;align-items:center}
 .mark{outline:2px dashed #5fe0a6;outline-offset:1px}
@@ -184,6 +187,27 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <span class="tag t-ab">❓ Falta decidir</span>
   </div>
   <div class="comoler"><b>Como ler:</b> em cada tópico, o quadro <span style="color:#ff8a8a">vermelho</span> é <b>como é hoje</b> e o <span style="color:#5fe0a6">verde</span> é <b>como fica</b>. As caixas pretas imitam a descrição de item que aparece no jogo, com as mesmas cores e a mesma ordem de linhas. No fim de cada tópico há um espaço para dar sua opinião, e no fim da página um botão junta tudo para mandar no WhatsApp.</div>
+  <details class="comoler" style="margin-top:12px"><summary style="cursor:pointer"><b>📖 Palavras que aparecem nesta página</b> (toque para abrir)</summary>
+  <div class="glos">
+    <div><b>Opção (ou linha)</b>: cada bônus escrito no item, como "HP máx +4%".</div>
+    <div><b>Faixa</b>: até onde uma opção pode chegar. "(2 a 5)" quer dizer que ela sai entre 2 e 5.</div>
+    <div><b>Degrau</b>: cada passo dentro da faixa. HP máx 2% → 3% → 4%: cada seta é um degrau.</div>
+    <div><b>Excellent</b>: item verde, com opções especiais.</div>
+    <div><b>Ancient</b>: item de set, com bônus quando o set está completo.</div>
+    <div><b>Set</b>: conjunto de peças com o mesmo nome (elmo, armadura, calça, luva e bota).</div>
+    <div><b>Ressonante</b>: arma, escudo, anel, pingente ou asa ancient que não pertence a nenhum set. Dá só a sua própria linha ancient.</div>
+    <div><b>Build</b>: o jeito que cada jogador monta o personagem (pontos, árvore e itens). Ex.: "BK tanque" ou "BK de dano".</div>
+    <div><b>Árvore de habilidades</b>: o mapa de bônus onde o jogador gasta pontos e escolhe o caminho do personagem.</div>
+    <div><b>Ascensão</b>: o centro da árvore. Só abre com pontos ganhos em quests e muda o jeito das skills.</div>
+    <div><b>PvP / PvE</b>: PvP é jogador contra jogador. PvE é jogador contra monstro.</div>
+    <div><b>SD</b>: o escudo azul que gasta antes do HP no PvP.</div>
+    <div><b>Faixa de reset</b>: grupo de resets que a tabela de hoje trata igual (ex.: 450 a 549).</div>
+    <div><b>Retorno decrescente</b>: cada ponto a mais rende um pouco menos que o anterior, para nada ficar infinito.</div>
+    <div><b>Teto</b>: o máximo que um bônus pode chegar, por mais itens que o jogador junte.</div>
+    <div><b>Score e Rank</b>: nota do item (e do personagem). Rank vai de E (fraco) até SS (melhor).</div>
+    <div><b>Simulador</b>: programa fora do jogo que calcula lutas de mentira para testar os números antes.</div>
+    <div><b>Opção 380</b>: bônus de PvP que só os itens de nível 380 podem ganhar.</div>
+  </div></details>
 </div></header>
 
 <nav class="menu"><div class="wrap" id="menu">
@@ -256,7 +280,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <div class="l k1">[Incomum] Aumenta Mana máx +4% <span class="fx">(2 a 5)</span></div>
         <div class="l k3">[Épico] Aumenta HP máx +5% <span class="fx">(3 a 6)</span></div>
         <div class="l k3">[Épico] Refletir dano +3% <span class="fx">(2 a 6)</span></div>
-        <div class="l k4">[Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div>
+        <div class="l k4">▸ [Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div>
         </div>
       </div>
       <div class="tipcap"><span class="tag t-sug">Novo</span> rascunho</div>
@@ -275,6 +299,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <li>O número da opção é o <b>valor que o item tem</b>. Ao lado, em cinza, aparece <b>até onde aquela opção pode chegar</b>. Exemplo: <span class="k4">Redução de dano +4%</span> <span class="fx">(2 a 5)</span> quer dizer que o anel <b>tem 4%</b>, e que essa opção sai entre 2% (pior) e 5% (melhor). Então ele está quase no máximo, e a Harmony ainda pode subir para 5%.</li>
         <li>As cores e as classes de opção continuam iguais.</li>
         <li>A opção adicional da Life vira <b>uma das opções excellent</b> (ver Parte 2).</li>
+        <li>A <b>Recuperação de HP</b>, que hoje é a linha azul da Life, passa para a lista de opções excellent, com faixa como as outras.</li>
+        <li>O <b>SCORE</b> muda um pouco (386 → 380) porque passa a contar o valor de cada opção dentro da faixa: opção no máximo vale mais, opção no mínimo vale menos (Parte 8).</li>
         <li>O layout da descrição (cabeçalho, RANK, cards, SCORE) continua o mesmo.</li>
       </ul>
     </div>
@@ -368,12 +394,14 @@ svg text{font-family:Inter,system-ui,sans-serif}
 
   <h3>Catálogo de opções (rascunho) <span class="tag t-sug">sugestão</span></h3>
   <p style="color:var(--mut);font-size:.9em">Os valores são só exemplo: os números finais saem do simulador. Marquem no campo abaixo quais ficam, quais saem e quais faltam.</p>
+  <div class="dica"><b>Como ler as tabelas:</b> é a lista de <b>todas as opções que podem sair</b> naquele tipo de item. Um item tem <b>no máximo 6</b> delas, sorteadas.<br>
+  <b>Faixa</b> = do pior ao melhor valor que a opção pode ter. <b>Classe</b> = quão forte e rara ela é: [Normal] sai muito e vale pouco no score, [Lendário] sai pouco e vale muito. <b>Vem de</b> = onde esse efeito já existe hoje no jogo (por isso não precisa programar efeito novo).</div>
   <div class="grid g2">
     <div class="card"><h4>⚔️ Armas e pingentes (ataque)</h4>
       <div class="scroll"><table class="tb">
         <tr><th>Opção</th><th>Faixa</th><th>Classe</th><th>Vem de</th></tr>
         <tr><td>Dano +%</td><td>1–4%</td><td>Épico</td><td>excellent</td></tr>
-        <tr><td>Dano por nível</td><td>/20 a /10</td><td>Épico</td><td>excellent</td></tr>
+        <tr><td>Dano por nível do personagem</td><td>+1 a cada 20 níveis até +1 a cada 10</td><td>Épico</td><td>excellent</td></tr>
         <tr><td>Chance de dano excelente</td><td>4–10%</td><td>Lendário</td><td>excellent</td></tr>
         <tr><td>Velocidade de ataque</td><td>+3 a +7</td><td>Épico</td><td>excellent</td></tr>
         <tr><td>Vida / Mana ao matar</td><td>pequena</td><td>Normal</td><td>excellent</td></tr>
@@ -502,7 +530,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <div class="band c-gg">Excellent Option</div>
         <div class="mark" style="margin:0 6px">
         <div class="l k1">[Incomum] Defesa adicional +24 <span class="fx">(12 a 28)</span></div>
-        <div class="l k3">[Épico] Aumenta HP máx +4% <span class="fx">(3 a 6)</span></div>
+        <div class="l k3">▸ [Épico] Aumenta HP máx +4% <span class="fx">(3 a 6)</span></div>
         </div>
         <div class="band c-ye">Ancient Option</div>
         <div class="mark" style="margin:0 6px">
@@ -519,7 +547,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       <div class="tipcap"><span class="tag t-sug">Novo</span> rascunho, com 3 das 5 peças</div>
     </div>
   </div>
-  <p style="color:var(--mut);font-size:.88em;text-align:center">No tooltip de hoje, as linhas do bloco ancient são as reais do Vicious. Os títulos ("Peças do set", "Opções do set") estão traduzidos de forma aproximada. No novo, os números são só exemplo.</p>
+  <p style="color:var(--mut);font-size:.88em;text-align:center">No tooltip de hoje, as linhas do bloco ancient são as reais do Vicious. Os títulos ("Peças do set", "Opções do set") estão traduzidos de forma aproximada. No novo, os números são só exemplo.<br><b>Como ler o novo:</b> a <b>Linha ancient</b> é da própria peça e vale sempre, mesmo usando só ela. O <b>Bônus do set completo</b> só liga com as 5 peças; com 3 de 5, como no exemplo, ele aparece apagado.</p>
 
   <h3>E as armas, escudos, anéis, pingentes e asas?</h3>
   <div class="vs">
@@ -558,8 +586,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <div class="scroll"><table class="tb">
     <tr><th style="width:16%">Sistema</th><th style="width:42%">Hoje</th><th>Novo</th></tr>
     <tr><td><b>Jewel of Harmony</b></td><td>Adiciona uma opção de reforço (arma: 10 tipos; cajado: 8; armadura: 8), que sobe de nível junto com o item até +13. Chance de 50%. <b>Não funciona</b> em ancient, socket e Lucky.</td><td><span class="tag t-ok">Combinado</span> Passa a <b>aumentar a última opção</b> que entrou no item, um degrau por vez, até o máximo (Parte 6). Vira uma das joias mais importantes.<br><span class="tag t-ab">Falta decidir</span> O que acontece com as opções de Harmony que os itens já têm.</td></tr>
-    <tr><td><b>Refinaria</b> (Gemstone, Refining Stones)</td><td>Gemstone vira Jewel of Harmony (100%). As Refining Stones sobem o nível da opção de Harmony: Lower 50%, Higher 70%. Existe também mix para remover a opção.</td><td><span class="tag t-ok">Combinado</span> A Refinaria continua produzindo Harmony.<br><span class="tag t-sug">Sugestão</span> As Refining Stones passam a <b>aumentar a chance da Harmony</b> quando usadas junto (Lower +10%, Higher +20%). Assim a Refinaria e os eventos continuam fazendo sentido.</td></tr>
-    <tr><td><b>Opção 380</b></td><td>Itens de 380 ganham opções de PvP: taxa de ataque +10, dano +200, taxa de defesa +10, HP +200, SD +700 e outras. Mix de 40% ou 60%.</td><td><span class="tag t-sug">Sugestão</span> Manter como está na primeira fase e decidir depois, com o simulador, se ela continua ou vira opção excellent.</td></tr>
+    <tr><td><b>Refinaria</b> (Gemstone, Refining Stones)</td><td>Gemstone vira Jewel of Harmony (100%). As Refining Stones sobem o nível da opção de Harmony: Lower 50%, Higher 70%. Também existe uma combinação para remover a opção.</td><td><span class="tag t-ok">Combinado</span> A Refinaria continua produzindo Harmony.<br><span class="tag t-sug">Sugestão</span> As Refining Stones passam a <b>aumentar a chance da Harmony</b> quando usadas junto (Lower +10%, Higher +20%). Assim a Refinaria e os eventos continuam fazendo sentido.</td></tr>
+    <tr><td><b>Opção 380</b></td><td>Os itens de nível 380 podem ganhar opções de PvP: taxa de ataque +10, dano +200, taxa de defesa +10, HP +200, SD +700 e outras. É uma combinação na Chaos Machine, com 40% ou 60% de chance.</td><td><span class="tag t-sug">Sugestão</span> Manter como está na primeira fase e decidir depois, com o simulador, se ela continua ou vira opção excellent.</td></tr>
     <tr><td><b>Lucky</b></td><td>11 sets de armadura inteira, que não podem ser negociados e têm tabela de chances própria.</td><td><span class="tag t-sug">Sugestão</span> Continuam. Eles já seguem a regra nova de ancient.</td></tr>
     <tr><td><b>Socket</b></td><td><b>Ainda está ligado</b>: 106 tipos de item, só caem nos mapas 57 e 58. Seeds e spheres.</td><td><span class="tag t-ok">Combinado</span> <b>Sai do jogo.</b> Desligar o drop desses mapas e a Jewel of Socket custom.</td></tr>
     <tr><td><b>Asas</b></td><td>Opções excellent próprias por tipo de asa. Na Life, a asa sorteia qual será a opção adicional. Asa ancient ("Blue") +5%.</td><td><span class="tag t-sug">Sugestão</span> Opções iguais a hoje, com faixa de valor. Asa ancient vira ressonante.</td></tr>
@@ -611,7 +639,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
 
   <h3>As 4 joias que montam o item <span class="tag t-ok">combinado por enquanto</span></h3>
   <p class="lead">Cada joia faz <b>uma coisa só</b>, e tudo é <b>sorteado</b>: o jogador não escolhe a opção, só decide se fica com ela ou troca. A regra que deixa isso possível:</p>
-  <div class="dica"><b>A regra da "última opção":</b> as joias de trocar, remover e aumentar mexem sempre na <b>última opção que entrou</b> no item. Quando o jogador põe uma opção nova com a Life, a anterior <b>fica fixa para sempre</b>. Assim ele monta o item passo a passo, sem janela nenhuma: é só arrastar a joia no item, como já é hoje com Bless e Soul.</div>
+  <div class="dica"><b>A regra da "última opção":</b> as joias de trocar, remover e aumentar mexem sempre na <b>última opção que entrou</b> no item. Quando o jogador põe uma opção nova com a Life, a anterior <b>fica fixa para sempre</b>. Assim ele monta o item passo a passo, sem janela nenhuma: é só arrastar a joia no item, como já é hoje com Bless e Soul.<br><b>Qual é a "última"?</b> É sempre a <b>de baixo</b> na descrição do item, e ela aparece marcada com ▸. Se o item cair com 2 opções, a de baixo é a última, e a de cima já vem fixa.</div>
   <div class="scroll"><table class="tb" style="margin-top:12px">
     <tr><th style="width:22%">Joia</th><th style="width:38%">O que faz</th><th>Se falhar</th></tr>
     <tr><td>➕ <b>Life</b></td><td><b>Adiciona</b> uma opção nova, sorteada do catálogo do item</td><td>Só a joia se perde</td></tr>
@@ -623,7 +651,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
 
   <h3>Aumentar uma opção: no começo e no fim do jogo</h3>
   <div class="grid g2">
-    <div class="card"><h4>🌱 Começo e meio do jogo</h4><p><b>Chaos Machine</b>: item + Bless + Soul + zen sobe a última opção um degrau. Só vale para os <b>primeiros degraus</b> da faixa. Assim o jogador novo já melhora o item com o que tem, e as Bless e Soul que sobram ganham uso.</p></div>
+    <div class="card"><h4>🌱 Começo e meio do jogo</h4><p><b>Chaos Machine</b>: item + Bless + Soul + zen sobe a última opção um degrau. Só vale até a <b>metade da faixa</b> (exemplo: HP máx que vai de 2 a 6 sobe pela Chaos Machine só até 4%; daí para cima, só com Harmony). Assim o jogador novo já melhora o item com o que tem, e as Bless e Soul que sobram ganham uso.</p></div>
     <div class="card"><h4>🏆 Fim de jogo</h4><p><b>Harmony</b> direto no item, com chance melhor, <b>até o máximo</b> da faixa. As <b>Refining Stones</b> da Refinaria aumentam essa chance (Lower +10%, Higher +20%).</p></div>
   </div>
   <div class="scroll"><table class="tb" style="text-align:center;margin-top:12px">
@@ -748,6 +776,18 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <div class="card"><b style="color:#ff8a8a">BK Crítico</b><ul class="lista"><li>Árvore: ramo de crítico e velocidade</li><li>Itens: opções de crítico</li><li><b>No PvP:</b> mata rápido, mas morre rápido</li></ul></div>
     <div class="card"><b style="color:#8ab8ff">BK Tanque</b><ul class="lista"><li>Árvore: ramo de vida e defesa</li><li>Itens: opções de vida e redução de dano</li><li><b>No PvP:</b> demora para matar, mas quase não morre</li></ul></div>
   </div>
+  <h3>O que deixa cada classe diferente</h3>
+  <p style="color:#c9d2df">A conta do dano passa a ser igual para todos, como uma régua: todo mundo é medido do mesmo jeito. <b>O que cada classe coloca na régua continua bem diferente.</b> Hoje a diferença está escondida na fórmula; no novo, fica onde o jogador vê:</p>
+  <div class="scroll"><table class="tb">
+    <tr><th style="width:24%">De onde vem</th><th>O que dá a cada classe</th></tr>
+    <tr><td><b>Skills</b></td><td>As mesmas de hoje (Death Stab, Evil Spirit, Triple Shot, Fire Scream...), cada uma com o seu alcance, área, velocidade e efeito (congelar, envenenar, empurrar). É o que mais define como a classe joga.</td></tr>
+    <tr><td><b>Atributo principal</b></td><td>O BK cresce com Força, o DW com Energia, a Elf com Agilidade, o MG com Força e Energia, o DL com Força e Comando (Parte 11).</td></tr>
+    <tr><td><b>Canto na árvore</b></td><td>Cada classe começa na sua ponta da estrela. Os pontos perto dela são da cara da classe: o BK começa perto de vida e corpo a corpo, o DW perto de magia e mana.</td></tr>
+    <tr><td><b>Ascensão</b></td><td>Bônus <b>só da classe</b>, que mudam a skill. Exemplos: "Death Stab atravessa o alvo, mas bate 20% menos", "Evil Spirit solta mais espíritos com menos dano cada", "Ice Arrow congela por mais tempo".</td></tr>
+    <tr><td><b>Mecânica própria</b></td><td>O que só ela tem: Mana Shield do DW, buffs de cura e defesa da Elf, Dark Horse e Dark Raven do DL, o MG com espada e magia juntos, o Swell Life do BK.</td></tr>
+    <tr><td><b>Itens da classe</b></td><td>Cajados, arcos, livros e cetros continuam exclusivos.</td></tr>
+  </table></div>
+  <div class="dica"><b>A regra de ouro: toda vantagem tem um preço.</b> Mais dano custa vida, mais área custa dano num alvo só, mais velocidade custa força por golpe. Se uma escolha não custar nada, todo mundo pega e a build vira uma só.</div>
   <div class="opiniao" data-sec="arvore"></div>
 </section>
 
@@ -769,9 +809,9 @@ svg text{font-family:Inter,system-ui,sans-serif}
       <p style="margin:0 0 6px"><span class="tag t-sug">Recomendado</span> <b>Caminho B: manter a distribuição</b></p>
       <ul class="lista">
         <li>O jogador continua distribuindo pontos, como sempre fez.</li>
-        <li>Os atributos rendem <b>cada vez menos depois de um certo ponto</b>, em curva suave, sem salto entre faixas.</li>
+        <li>Os atributos rendem <b>cada vez menos depois de um certo ponto</b>, em curva suave, sem salto entre faixas. Exemplo: os primeiros 10.000 de Força dão o dano cheio, de 10.000 a 20.000 rendem metade, e depois um quarto. Quem tem mais reset continua mais forte, mas sem disparar.</li>
         <li>Cada nível ou reset também dá <b>pontos de árvore</b>.</li>
-        <li><b>Os atributos valem igual para todas as classes.</b> A diferença entre as classes fica nas skills e na árvore.</li>
+        <li><b>A regra é a mesma para todas as classes</b>: o atributo principal de cada uma rende do mesmo jeito (o BK com Força, o DW com Energia...). Acabam as contas escondidas, como "defesa do BK = Agilidade÷3 e da Elf = Agilidade÷10". A diferença entre as classes fica nas skills, na árvore e na ascensão (Parte 9).</li>
       </ul>
       <p style="margin:12px 0 6px"><span class="tag t-ab">Alternativa</span> <b>Caminho A: igual ao Path of Exile</b></p>
       <ul class="lista"><li>Acaba a distribuição manual. Os atributos vêm só da árvore e dos itens. Muda mais a cara do MU.</li></ul>
@@ -880,7 +920,30 @@ svg text{font-family:Inter,system-ui,sans-serif}
     </div>
   </div>
   <div class="dica"><b>Para o jogador entender na hora:</b> "quanto mais Resistência elemental, menos eu fico preso". Um número, uma regra.</div>
-  <div class="dica"><b>Com segurança:</b> o dano novo entra primeiro <b>só no PvP</b> (arena e duelo), com chave de liga e desliga. O PvE só muda depois de provado.</div>
+  <h3>Novo: como cada classe cresce (uma regra só)</h3>
+  <div class="dica" style="font-size:1.02em"><b>Dano base</b> = dano da arma + atributo principal ÷ 8<br><b>Dano da skill</b> = dano base × força da skill</div>
+  <div class="scroll"><table class="tb">
+    <tr><th>Classe</th><th>Atributo principal</th><th>Atributo de apoio</th><th>Ponto forte</th></tr>
+    <tr><td><b>BK</b></td><td>Força</td><td>Vitalidade (vida)</td><td>Mais vida e mais defesa</td></tr>
+    <tr><td><b>DW</b></td><td>Energia</td><td>Energia (mana)</td><td>Mais dano em área, menos vida</td></tr>
+    <tr><td><b>Elf</b></td><td>Agilidade</td><td>Energia (buffs)</td><td>Distância, velocidade, congelar</td></tr>
+    <tr><td><b>MG</b></td><td>Força + Energia</td><td>—</td><td>Faz um pouco de tudo</td></tr>
+    <tr><td><b>DL</b></td><td>Força + Comando</td><td>Comando (pets)</td><td>Dano em grupo, controle</td></tr>
+  </table></div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h4>⚔️ BK com 10.000 de Força, arma de 200</h4><p>Dano base = 200 + 10.000÷8 = <b>1.450</b>.<br>Death Stab, força 160%, 1 alvo: <b>2.320</b> por golpe.</p></div>
+    <div class="card"><h4>🔮 DW com 10.000 de Energia, cajado de 200</h4><p>Dano base = 200 + 10.000÷8 = <b>1.450</b>.<br>Evil Spirit, força 90%, vários alvos: <b>1.305</b> em cada um.</p></div>
+  </div>
+  <p style="color:var(--mut);font-size:.9em">Números só de exemplo. O BK bate mais forte em um alvo, o DW bate em vários. Para ajustar uma classe, mexe-se em um número visível (a força da skill), e não numa tabela de 240 números.</p>
+
+  <h3>O que impede de desbalancear</h3>
+  <div class="grid g2">
+    <div class="card"><h4>1. Tetos que ninguém passa</h4><p>Crítico no máximo 50%, redução de dano no máximo 75%, Resistência elemental no máximo 60%. Nada multiplica em cima de nada, então <b>nenhum golpe explode</b>.</p></div>
+    <div class="card"><h4>2. Cada ponto da árvore vale o mesmo</h4><p>"+5% de dano" custa o mesmo ponto que "+5% de vida". Ninguém pega só coisa forte: ganhar dano custa vida.</p></div>
+    <div class="card"><h4>3. Simulador antes de lançar</h4><p>Ele monta milhares de builds de todas as classes e coloca uma contra a outra. Se alguma passar muito das outras, aparece <b>antes</b> de chegar no jogo.</p></div>
+    <div class="card"><h4>4. Projeto separado</h4><p>O sistema novo é feito numa <b>cópia do jogo</b>, com servidor de teste próprio. O jogo de hoje continua intocado até o novo estar provado.</p></div>
+  </div>
+  <div class="dica"><b>A meta medida:</b> com o mesmo reset e equipamento parecido, a melhor build de cada classe mata a outra num tempo com <b>no máximo 15% de diferença</b>. Para ajustar, basta trocar números num arquivo de texto, sem recompilar o jogo.</div>
   <div class="opiniao" data-sec="dano"></div>
 </section>
 
@@ -890,17 +953,17 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <h2>Como vamos fazer, por etapas</h2>
   <p class="lead">Nada vai para o jogo antes de ser aprovado e testado. Primeiro o papel, depois o simulador, e só então o código.</p>
   <div class="tl">
-    <div class="et" data-n="0"><div class="card"><b>Medir o jogo de hoje.</b> Simulador com as fórmulas atuais, tabela "classe contra classe" e confirmação das configurações reais do servidor. Só leitura, nada muda.</div></div>
+    <div class="et" data-n="0"><div class="card"><b>Cópia do jogo:</b> uma cópia da source (servidor e cliente) e um servidor de teste próprio. O jogo de hoje segue normal, sem nenhuma mudança.<br><b>Medir o jogo de hoje.</b> Simulador com as fórmulas atuais, tabela "classe contra classe" e confirmação das configurações reais do servidor. Só leitura, nada muda.</div></div>
     <div class="et" data-n="1"><div class="card"><b>Regras e números no papel:</b> opções e faixas, sets e nomes, joias e chances, árvore. A gente aprova cada tabela.</div></div>
     <div class="et" data-n="2"><div class="card"><b>Simulador do sistema novo:</b> acertar os números até nenhum confronto ficar sem chance.</div></div>
-    <div class="et" data-n="3"><div class="card"><b>Dano novo no servidor</b>, primeiro só no PvP, com chave de liga e desliga.</div></div>
+    <div class="et" data-n="3"><div class="card"><b>Dano novo no servidor de teste</b>, começando pelo PvP.</div></div>
     <div class="et" data-n="4"><div class="card"><b>Itens:</b> opções com faixa, ancients novos, ressonantes e descrição do item no jogo.</div></div>
     <div class="et" data-n="5"><div class="card"><b>Joias:</b> Life, Harmony, Refining Stones, joias custom ajustadas, joias novas e receitas.</div></div>
     <div class="et" data-n="6"><div class="card"><b>Score novo</b>, calculado no servidor se for usado em ranking ou PvP.</div></div>
     <div class="et" data-n="7"><div class="card"><b>Árvore e ascensão:</b> janela no jogo, pontos e salvamento. Depois, as quests de ascensão.</div></div>
     <div class="et" data-n="8"><div class="card"><b>Itens únicos:</b> lista, efeitos e onde cada um cai.</div></div>
     <div class="et" data-n="9"><div class="card"><b>Passagem dos personagens e itens:</b> pontos devolvidos para redistribuir, e itens antigos convertidos (sets, harmony, socket, opção adicional).</div></div>
-    <div class="et" data-n="10"><div class="card"><b>Teste com a equipe</b> e ajustes. Depois, a versão final vai para o servidor.</div></div>
+    <div class="et" data-n="10"><div class="card"><b>Teste com a equipe</b> e ajustes. Quando estiver provado, o jogo novo substitui o de hoje (numa temporada nova ou numa passagem planejada).</div></div>
   </div>
   <div class="opiniao" data-sec="etapas"></div>
 </section>
@@ -954,9 +1017,9 @@ const PERGUNTAS=[
   {id:"atrib",t:"Atributos: qual caminho?",e:"Veja a Parte 10.",o:["Caminho B: manter a distribuição ★","Caminho A: só árvore e itens"]}
  ]],
  ["Dano e PvP",[
-  {id:"pvpfirst",t:"Começar o dano novo só pelo PvP e levar ao PvE depois?",e:"",o:["Sim, PvP primeiro ★","Tudo de uma vez"]},
-  {id:"imune",t:"3 segundos de imunidade depois de congelar, já agora?",e:"Mudança pequena no servidor; entra na próxima versão final.",o:["Sim, já agora ★","Só junto com o sistema novo"]},
-  {id:"dlfe",t:"Corrigir agora o DL contra Elf (20%) na tabela atual?",e:"Parece erro de digitação de 120%.",o:["Sim, corrigir para 120 ★","Está certo assim"]},
+  {id:"pvpfirst",t:"No servidor de teste, acertar primeiro o PvP e depois o PvE (monstros)?",e:"",o:["Sim, PvP primeiro ★","Tudo de uma vez"]},
+  {id:"imune",t:"Já colocar no jogo de hoje os 3 segundos sem poder ser congelado de novo?",e:"Mudança pequena no servidor; entraria na próxima versão final.",o:["Sim, já agora ★","Só junto com o sistema novo"]},
+  {id:"dlfe",t:"Corrigir já no jogo de hoje o DL contra Elf (20%)?",e:"Parece erro de digitação de 120%.",o:["Sim, corrigir para 120 ★","Está certo assim"]},
   {id:"builds",t:"Builds típicas para o simulador",e:"Escreva abaixo como cada classe costuma distribuir os pontos e que equipamento usa em cada faixa de reset (ou deixe que eu monte builds padrão).",o:["Vou escrever abaixo","Monte builds padrão ★"]}
  ]]
 ];
