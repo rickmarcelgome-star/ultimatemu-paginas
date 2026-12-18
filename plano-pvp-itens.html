@@ -86,10 +86,10 @@ ul.lista{margin:6px 0 0;padding-left:20px}ul.lista li{margin:5px 0;color:#c9d2df
 .tb.cmp th:nth-child(2){color:#ff9a9a}
 .tb.cmp th:nth-child(3){color:#7ff0bd}
 .tb.cmp td:first-child{font-weight:600;color:#e9edf3}
-.tb.cmp tr:has(td.muda) td{background:#2b1416;color:#f3dede}
-.tb.cmp tr:has(td.muda) td:first-child{box-shadow:inset 4px 0 0 var(--red)}
-.tb.cmp tr:has(td.igual) td{background:#10281d;color:#d3efe1}
-.tb.cmp tr:has(td.igual) td:first-child{box-shadow:inset 4px 0 0 var(--green)}
+.tb.cmp tr.r-muda td{background:#2b1416 !important;color:#f3dede}
+.tb.cmp tr.r-muda td:first-child{box-shadow:inset 4px 0 0 #ff6b6b}
+.tb.cmp tr.r-igual td{background:#10281d !important;color:#d3efe1}
+.tb.cmp tr.r-igual td:first-child{box-shadow:inset 4px 0 0 #3ecf8e}
 .leg-cmp{font-size:.82em;color:var(--mut);margin:-2px 0 10px;display:flex;gap:14px;flex-wrap:wrap}
 .leg-cmp i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .scroll{overflow-x:auto}
@@ -325,11 +325,11 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <p class="lead">Bless, Soul e Chaos Machine <b>continuam iguais</b>. A única que muda é a <b>Life</b>.</p>
   <div class="scroll"><table class="tb cmp">
     <tr><th style="width:18%">Joia / sistema</th><th style="width:44%">Hoje</th><th>Novo</th></tr>
-    <tr><td><b>Nível máximo</b></td><td>+13 (as tabelas vão até 15, mas o jogo corta em 13)</td><td class="igual">Igual a hoje: +13</td></tr>
-    <tr><td><b>Bless</b></td><td>+1 até +6, sempre funciona</td><td class="igual">Igual a hoje</td></tr>
-    <tr><td><b>Soul</b></td><td>+7 até +9. Chance de 50% (75% com Luck). Se falhar do +7 para cima, o item <b>volta a +0</b>; abaixo disso perde 1 nível</td><td class="igual">Igual a hoje</td></tr>
-    <tr><td><b>Chaos Machine</b></td><td>+10/+11/+12/+13 com 70/65/55/45% (VIP 80/75/65/55%), +20% com Luck. Se falhar, o item é destruído (salvo com Chaos Amulet)</td><td class="igual">Igual a hoje</td></tr>
-    <tr><td><b>Life</b></td><td>Sobe a linha azul "adicional" de +4 em +4, até +28. Chance de 60%; se falhar, a linha desce um degrau</td><td class="muda">Adiciona uma <b>opção excellent nova</b>, sorteada. Se falhar, só a joia se perde (explicação logo abaixo)</td></tr>
+    <tr class="r-igual"><td><b>Nível máximo</b></td><td>+13 (as tabelas vão até 15, mas o jogo corta em 13)</td><td class="igual">Igual a hoje: +13</td></tr>
+    <tr class="r-igual"><td><b>Bless</b></td><td>+1 até +6, sempre funciona</td><td class="igual">Igual a hoje</td></tr>
+    <tr class="r-igual"><td><b>Soul</b></td><td>+7 até +9. Chance de 50% (75% com Luck). Se falhar do +7 para cima, o item <b>volta a +0</b>; abaixo disso perde 1 nível</td><td class="igual">Igual a hoje</td></tr>
+    <tr class="r-igual"><td><b>Chaos Machine</b></td><td>+10/+11/+12/+13 com 70/65/55/45% (VIP 80/75/65/55%), +20% com Luck. Se falhar, o item é destruído (salvo com Chaos Amulet)</td><td class="igual">Igual a hoje</td></tr>
+    <tr class="r-muda"><td><b>Life</b></td><td>Sobe a linha azul "adicional" de +4 em +4, até +28. Chance de 60%; se falhar, a linha desce um degrau</td><td class="muda">Adiciona uma <b>opção excellent nova</b>, sorteada. Se falhar, só a joia se perde (explicação logo abaixo)</td></tr>
   </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
 
   <h3>A Life, explicada com exemplo</h3>
@@ -360,10 +360,10 @@ svg text{font-family:Inter,system-ui,sans-serif}
   </div>
   <div class="scroll"><table class="tb cmp">
     <tr><th style="width:18%">O quê</th><th style="width:41%">Hoje</th><th>Novo</th></tr>
-    <tr><td><b>O que faz</b></td><td>Sobe a mesma linha: +4, +8... até +28</td><td class="muda">Adiciona uma opção excellent nova</td></tr>
-    <tr><td><b>Chance</b></td><td>Sempre 60%</td><td class="muda">Começa em 100% e cai a cada opção</td></tr>
-    <tr><td><b>Se falhar</b></td><td>A linha desce um degrau</td><td class="muda">Só a joia se perde, o item não muda</td></tr>
-    <tr><td><b>A linha +4 até +28</b></td><td>Linha azul separada</td><td class="muda">Vira uma das opções excellent possíveis</td></tr>
+    <tr class="r-muda"><td><b>O que faz</b></td><td>Sobe a mesma linha: +4, +8... até +28</td><td class="muda">Adiciona uma opção excellent nova</td></tr>
+    <tr class="r-muda"><td><b>Chance</b></td><td>Sempre 60%</td><td class="muda">Começa em 100% e cai a cada opção</td></tr>
+    <tr class="r-muda"><td><b>Se falhar</b></td><td>A linha desce um degrau</td><td class="muda">Só a joia se perde, o item não muda</td></tr>
+    <tr class="r-muda"><td><b>A linha +4 até +28</b></td><td>Linha azul separada</td><td class="muda">Vira uma das opções excellent possíveis</td></tr>
   </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
   <div class="opiniao" data-sec="nivel"></div>
 </section>
@@ -595,14 +595,14 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <p class="lead">Todos os outros sistemas de item que existem hoje, e o que acontece com cada um.</p>
   <div class="scroll"><table class="tb cmp">
     <tr><th style="width:16%">Sistema</th><th style="width:42%">Hoje</th><th>Novo</th></tr>
-    <tr><td><b>Jewel of Harmony</b></td><td>Adiciona uma opção de reforço (arma: 10 tipos; cajado: 8; armadura: 8), que sobe de nível junto com o item até +13. Chance de 50%. <b>Não funciona</b> em ancient, socket e Lucky.</td><td class="muda"><span class="tag t-ok">Combinado</span> Passa a <b>subir um degrau numa linha sorteada</b> do item, até o máximo, com chance alta (Parte 6). Vira uma das joias mais importantes.<br><span class="tag t-ab">Falta decidir</span> O que acontece com as opções de Harmony que os itens já têm.</td></tr>
-    <tr><td><b>Refinaria</b> (Gemstone, Refining Stones)</td><td>Gemstone vira Jewel of Harmony (100%). As Refining Stones sobem o nível da opção de Harmony: Lower 50%, Higher 70%. Também existe uma combinação para remover a opção.</td><td class="muda"><span class="tag t-ok">Combinado</span> A Refinaria continua produzindo Harmony.<br><span class="tag t-sug">Sugestão</span> As Refining Stones passam a ajudar a Harmony: a <b>Higher deixa escolher a linha</b>, a <b>Lower dá +10% de chance</b>. Assim a Refinaria e os eventos continuam fazendo sentido.</td></tr>
-    <tr><td><b>Opção 380</b></td><td>Os itens de nível 380 podem ganhar opções de PvP: taxa de ataque +10, dano +200, taxa de defesa +10, HP +200, SD +700 e outras. É uma combinação na Chaos Machine, com 40% ou 60% de chance.</td><td class="igual"><span class="tag t-sug">Sugestão</span> Manter como está na primeira fase e decidir depois, com o simulador, se ela continua ou vira opção excellent.</td></tr>
-    <tr><td><b>Lucky</b></td><td>11 sets de armadura inteira, que não podem ser negociados e têm tabela de chances própria.</td><td class="igual"><span class="tag t-sug">Sugestão</span> Continuam. Eles já seguem a regra nova de ancient.</td></tr>
-    <tr><td><b>Socket</b></td><td><b>Ainda está ligado</b>: 106 tipos de item, só caem nos mapas 57 e 58. Seeds e spheres.</td><td class="muda"><span class="tag t-ok">Combinado</span> <b>Sai do jogo.</b> Desligar o drop desses mapas e a Jewel of Socket custom.</td></tr>
-    <tr><td><b>Asas</b></td><td>Opções excellent próprias por tipo de asa. Na Life, a asa sorteia qual será a opção adicional. Asa ancient ("Blue") +5%.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Opções iguais a hoje, com faixa de valor. Asa ancient vira ressonante.</td></tr>
-    <tr><td><b>Anéis e pingentes</b> (stats custom)</td><td>Ganham defesa ou ataque base por nível, com teto.</td><td class="igual"><span class="tag t-sug">Sugestão</span> Continua.</td></tr>
-    <tr><td><b>Pets</b></td><td>Mexem direto no dano: Satan +30%, Demon +40%, Angel −20%, Maria −30%...</td><td class="muda"><span class="tag t-sug">Sugestão</span> Os números entram no novo cálculo de dano (Parte 11), somando em vez de multiplicar.</td></tr>
+    <tr class="r-muda"><td><b>Jewel of Harmony</b></td><td>Adiciona uma opção de reforço (arma: 10 tipos; cajado: 8; armadura: 8), que sobe de nível junto com o item até +13. Chance de 50%. <b>Não funciona</b> em ancient, socket e Lucky.</td><td class="muda"><span class="tag t-ok">Combinado</span> Passa a <b>subir um degrau numa linha sorteada</b> do item, até o máximo, com chance alta (Parte 6). Vira uma das joias mais importantes.<br><span class="tag t-ab">Falta decidir</span> O que acontece com as opções de Harmony que os itens já têm.</td></tr>
+    <tr class="r-muda"><td><b>Refinaria</b> (Gemstone, Refining Stones)</td><td>Gemstone vira Jewel of Harmony (100%). As Refining Stones sobem o nível da opção de Harmony: Lower 50%, Higher 70%. Também existe uma combinação para remover a opção.</td><td class="muda"><span class="tag t-ok">Combinado</span> A Refinaria continua produzindo Harmony.<br><span class="tag t-sug">Sugestão</span> As Refining Stones passam a ajudar a Harmony: a <b>Higher deixa escolher a linha</b>, a <b>Lower dá +10% de chance</b>. Assim a Refinaria e os eventos continuam fazendo sentido.</td></tr>
+    <tr class="r-igual"><td><b>Opção 380</b></td><td>Os itens de nível 380 podem ganhar opções de PvP: taxa de ataque +10, dano +200, taxa de defesa +10, HP +200, SD +700 e outras. É uma combinação na Chaos Machine, com 40% ou 60% de chance.</td><td class="igual"><span class="tag t-sug">Sugestão</span> Manter como está na primeira fase e decidir depois, com o simulador, se ela continua ou vira opção excellent.</td></tr>
+    <tr class="r-igual"><td><b>Lucky</b></td><td>11 sets de armadura inteira, que não podem ser negociados e têm tabela de chances própria.</td><td class="igual"><span class="tag t-sug">Sugestão</span> Continuam. Eles já seguem a regra nova de ancient.</td></tr>
+    <tr class="r-muda"><td><b>Socket</b></td><td><b>Ainda está ligado</b>: 106 tipos de item, só caem nos mapas 57 e 58. Seeds e spheres.</td><td class="muda"><span class="tag t-ok">Combinado</span> <b>Sai do jogo.</b> Desligar o drop desses mapas e a Jewel of Socket custom.</td></tr>
+    <tr class="r-muda"><td><b>Asas</b></td><td>Opções excellent próprias por tipo de asa. Na Life, a asa sorteia qual será a opção adicional. Asa ancient ("Blue") +5%.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Opções iguais a hoje, com faixa de valor. Asa ancient vira ressonante.</td></tr>
+    <tr class="r-igual"><td><b>Anéis e pingentes</b> (stats custom)</td><td>Ganham defesa ou ataque base por nível, com teto.</td><td class="igual"><span class="tag t-sug">Sugestão</span> Continua.</td></tr>
+    <tr class="r-muda"><td><b>Pets</b></td><td>Mexem direto no dano: Satan +30%, Demon +40%, Angel −20%, Maria −30%...</td><td class="muda"><span class="tag t-sug">Sugestão</span> Os números entram no novo cálculo de dano (Parte 11), somando em vez de multiplicar.</td></tr>
   </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
 
   <h3>Drops, eventos e caixas: como nada quebra</h3>
@@ -638,13 +638,13 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <p class="lead">O jogo já tem várias joias custom, todas com 100% de chance. Algumas fazem parte do que a proposta precisa, outras se sobrepõem a ela. Proposta para cada uma:</p>
   <div class="scroll"><table class="tb cmp">
     <tr><th style="width:20%">Joia</th><th style="width:36%">Hoje</th><th>Novo</th></tr>
-    <tr><td><b>Jewel of Excellent</b></td><td>+1 opção excellent sorteada, até 6. Também funciona em item comum.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Passa a <b>só transformar item comum em excellent</b> com 1 opção. A Life cuida das opções seguintes.</td></tr>
-    <tr><td><b>Ancient 1 e Ancient 2</b></td><td>Transformam o item no set A ou no set B, com +5.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Viram uma só <b>Jewel of Ancient</b>, já que cada base vai ter um set só.</td></tr>
-    <tr><td><b>Additional</b></td><td>Leva a opção adicional direto a +28.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Sai, porque a opção adicional vira uma opção excellent.</td></tr>
-    <tr><td><b>Socket</b></td><td>+1 socket vazio.</td><td class="muda"><span class="tag t-ok">Combinado</span> Sai junto com o socket.</td></tr>
-    <tr><td><b>Level, Skill e Luck</b></td><td>Level: item vai direto a +13. Skill e Luck: adicionam a opção.</td><td class="muda"><span class="tag t-ab">Falta decidir</span> Continuam como estão?</td></tr>
-    <tr><td><b>Full</b></td><td>Tudo de uma vez: +13, Skill, Luck, +28 e 6 excellent.</td><td class="muda"><span class="tag t-ab">Falta decidir</span> Continua (por exemplo, só para evento ou GM) ou sai?</td></tr>
-    <tr><td><b>Jewel of Store</b></td><td>Pacotes e banco de joias.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Continua, e ganha as joias novas.</td></tr>
+    <tr class="r-muda"><td><b>Jewel of Excellent</b></td><td>+1 opção excellent sorteada, até 6. Também funciona em item comum.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Passa a <b>só transformar item comum em excellent</b> com 1 opção. A Life cuida das opções seguintes.</td></tr>
+    <tr class="r-muda"><td><b>Ancient 1 e Ancient 2</b></td><td>Transformam o item no set A ou no set B, com +5.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Viram uma só <b>Jewel of Ancient</b>, já que cada base vai ter um set só.</td></tr>
+    <tr class="r-muda"><td><b>Additional</b></td><td>Leva a opção adicional direto a +28.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Sai, porque a opção adicional vira uma opção excellent.</td></tr>
+    <tr class="r-muda"><td><b>Socket</b></td><td>+1 socket vazio.</td><td class="muda"><span class="tag t-ok">Combinado</span> Sai junto com o socket.</td></tr>
+    <tr class="r-muda"><td><b>Level, Skill e Luck</b></td><td>Level: item vai direto a +13. Skill e Luck: adicionam a opção.</td><td class="muda"><span class="tag t-ab">Falta decidir</span> Continuam como estão?</td></tr>
+    <tr class="r-muda"><td><b>Full</b></td><td>Tudo de uma vez: +13, Skill, Luck, +28 e 6 excellent.</td><td class="muda"><span class="tag t-ab">Falta decidir</span> Continua (por exemplo, só para evento ou GM) ou sai?</td></tr>
+    <tr class="r-muda"><td><b>Jewel of Store</b></td><td>Pacotes e banco de joias.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Continua, e ganha as joias novas.</td></tr>
   </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
 
   <h3>As 4 joias que montam o item <span class="tag t-ok">combinado por enquanto</span></h3>
