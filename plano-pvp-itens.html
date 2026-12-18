@@ -1,0 +1,163 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plano: novo PvP, árvore, ancients e joias</title>
+<style>
+body{margin:0;background:#15181c;color:#e6eaee;font:16px/1.55 system-ui,sans-serif}
+main{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+h1{font-size:1.5em;margin:.2em 0 .1em}
+h2{font-size:1.2em;margin:1.8em 0 .5em;padding-top:.6em;border-top:1px solid #2c323a}
+h3{font-size:1.02em;margin:1.2em 0 .3em;color:#cfd6de}
+p,li{color:#d5dbe1}
+.sub{color:#9aa4ae;margin:0 0 1em}
+.tag{display:inline-block;font-size:.72em;font-weight:600;padding:1px 8px;border-radius:10px;margin-right:6px;vertical-align:2px}
+.ok{background:#1f4d33;color:#9fe0b8}
+.ab{background:#5a4613;color:#f3d27a}
+.pr{background:#23395f;color:#a9c4f5}
+.box{background:#1d2127;border:1px solid #2c323a;border-radius:10px;padding:12px 14px;margin:10px 0}
+table{border-collapse:collapse;width:100%;margin:8px 0;font-size:.93em}
+th,td{border:1px solid #2c323a;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#1d2127;color:#cfd6de}
+code{background:#262b33;padding:1px 5px;border-radius:4px;font-size:.9em}
+ol.etapas>li{margin-bottom:.7em}
+.leg{font-size:.9em;color:#9aa4ae}
+</style></head><body><main>
+
+<h1>Plano: novo PvP, árvore, ancients e joias</h1>
+<p class="sub">Atualizado em 18/12/2026. Rascunho para você ler e corrigir antes de começarmos. Nada foi alterado no jogo nem no servidor.</p>
+<p class="leg"><span class="tag ok">Decidido</span>você já aprovou na conversa &nbsp; <span class="tag pr">Proposta</span>sugestão minha, falta seu OK &nbsp; <span class="tag ab">Em aberto</span>precisa da sua decisão</p>
+
+<div class="box"><b>A ideia em uma frase:</b> trocar o sistema atual, em que tudo se multiplica e reset decide tudo, por um sistema em que <b>a árvore define a build</b>, os <b>itens são construídos com joias</b> e o <b>dano é fácil de balancear</b>, sem perder a cara do MU.</div>
+
+<h2>1. Como o item fica (3 camadas)</h2>
+<p>Todo item é: <b>base + opções + identidade (se tiver)</b>.</p>
+<table>
+<tr><th>Camada</th><th>O que é</th><th>Exemplo</th></tr>
+<tr><td><b>1. Base</b></td><td>O tipo e o nível do item, igual a hoje. Bless e Soul sobem o nível.</td><td>Espada do Dragão +13, com Luck e Skill</td></tr>
+<tr><td><b>2. Opções</b></td><td>Os números: até 4 opções excellent, trabalhadas com as joias.</td><td>+25% de dano, +8% de crítico</td></tr>
+<tr><td><b>3. Identidade</b></td><td>O que torna o item especial: ancient ou único.</td><td>Linha ancient, bônus de set, efeito do único</td></tr>
+</table>
+<ul>
+<li><span class="tag ok">Decidido</span><b>Socket sai</b> do jogo.</li>
+<li><span class="tag ok">Decidido</span><b>Ancient e excellent juntos:</b> um ancient também pode ter opções excellent.</li>
+<li><span class="tag pr">Proposta</span>Mais variedade de opções excellent, com <b>faixa de valor</b> (exemplo: +25% de dano [15–35]). O tooltip mostra a faixa, para o jogador saber se vale sortear de novo.</li>
+<li><span class="tag pr">Proposta</span>As opções dependem do tipo de item, como já é no MU: <b>arma e pingente = ataque</b>, <b>armadura, escudo e anel = defesa</b>, e algumas gerais em qualquer item.</li>
+</ul>
+
+<h2>2. Ancients</h2>
+<h3>Como é hoje (conferido nas tabelas do servidor)</h3>
+<ul>
+<li>São <b>49 sets</b> (<code>SetItemOption.txt</code>), com peças espalhadas sem regra (<code>SetItemType.txt</code>).</li>
+<li><b>Exemplo do Dragon:</b> <b>Hyon</b> = Lightning Sword + Elmo, Luva e Bota Dragon. <b>Vicious</b> = Elmo, Armadura e Calça Dragon + Ring of Earth. Ou seja, <b>o Dragon tem 2 ancients porque cada um pega só um pedaço da armadura</b>, e nenhum dos dois é a armadura inteira.</li>
+<li>Há sets de 1 a 7 peças (o Karis tem só 1), misturando arma, anel e pingente.</li>
+<li>Os 11 sets <b>[Lucky]</b> (Moros, Dione, Hades, Ophion, Meter, Hegaton, Castol, Taros e Nemesis com 5 peças; Amis e Trite com 4) já seguem a regra de "armadura inteira". São o modelo a seguir.</li>
+<li>Nas tabelas, a maioria das armaduras não tem set. Falta conferir quais delas estão <b>de fato habilitadas</b> no UltimateMU (etapa 0).</li>
+</ul>
+
+<h3>Regras novas</h3>
+<ul>
+<li><span class="tag ok">Decidido</span><b>Um só ancient por base.</b> Acabam os duplicados como Hyon/Vicious.</li>
+<li><span class="tag ok">Decidido</span><b>Set = as 5 peças da armadura</b> (Elmo, Armadura, Calça, Luva, Bota). O MG fecha com 4, sem elmo.</li>
+<li><span class="tag ok">Decidido</span><b>Cada peça ancient tem a sua própria linha, que vale sempre</b>, mesmo sozinha. Nenhum ancient fica "morto".</li>
+<li><span class="tag ok">Decidido</span><b>Sem bônus parcial</b> (2, 3, 4 peças). Existe <b>uma linha bônus forte, que só ativa com o set completo</b>. É o motivo para fechar o set.</li>
+<li><span class="tag ok">Decidido</span><b>Os outros equipamentos ancient</b> (arma, escudo, anel, pingente e asa) <b>não têm nome de set</b>: são <b>ressonantes</b>, com a sua linha própria.</li>
+<li><span class="tag ok">Decidido</span><b>Nomes dos sets que faltam:</b> eu crio o rascunho em lote (nome, peças, linhas e bônus) e você aprova.</li>
+</ul>
+<div class="box">
+<b>Exemplo:</b> BK com as 5 peças do set Dragon + espada ancient + anel ancient.<br>
+• Cada peça da armadura dá a sua linha (exemplo: +20 de Força no elmo).<br>
+• As 5 juntas ativam a <b>linha bônus do set completo</b> (forte).<br>
+• A espada e o anel dão as suas linhas próprias, com ou sem set.
+</div>
+
+<h3>Em aberto</h3>
+<ul>
+<li><span class="tag ab">Em aberto</span><b>As ressonantes fazem algo a mais com o set completo,</b> ou valem só pela linha própria? Hoje está "só a linha própria". Se você quiser, a gente pensa num jeito de elas combinarem com o set, sem as regras que você recusou.</li>
+<li><span class="tag ab">Em aberto</span><b>Qual nome fica em cada base que hoje tem 2 sets</b> (Hyon ou Vicious no Dragon, por exemplo)? <span class="tag pr">Proposta</span>Eu monto uma lista "base → nome que fica" para você escolher.</li>
+<li><span class="tag ab">Em aberto</span><b>O que acontece com as peças antigas que os jogadores já têm</b> (as que ficam sem set ou mudam de nome)? Ver a etapa 9.</li>
+</ul>
+
+<h2>3. Joias</h2>
+<table>
+<tr><th>Joia</th><th>Função</th><th></th></tr>
+<tr><td><b>Bless</b></td><td>+1 no item, até +6. <b>Igual a hoje.</b></td><td><span class="tag ok">Decidido</span></td></tr>
+<tr><td><b>Soul</b></td><td>+7 até +9, com chance (a Luck ajuda). <b>Igual a hoje.</b></td><td><span class="tag ok">Decidido</span></td></tr>
+<tr><td><b>Life</b></td><td><b>Adiciona 1 opção excellent</b>, até 4. Chance de 100%, 75%, 50% e 25%. Se falhar, só a joia se perde.</td><td><span class="tag ok">Decidido</span></td></tr>
+<tr><td><b>Harmony</b></td><td><b>Sorteia de novo os valores</b> das opções, sem trocar quais são. A Refinaria e os eventos continuam produzindo Harmony.</td><td><span class="tag ok">Decidido</span></td></tr>
+<tr><td><b>Chaos e Creation</b></td><td>Continuam com os usos de hoje (Chaos Machine, frutos...).</td><td><span class="tag ok">Decidido</span></td></tr>
+<tr><td><b>Fate</b> (nova)</td><td>Sorteia de novo <b>quais</b> são as opções.</td><td><span class="tag pr">Proposta</span></td></tr>
+<tr><td><b>Purity</b> (nova)</td><td>Remove 1 opção sorteada.</td><td><span class="tag pr">Proposta</span></td></tr>
+<tr><td><b>Seal</b> (nova)</td><td>Trava 1 opção para ela não mudar no próximo sorteio.</td><td><span class="tag pr">Proposta</span></td></tr>
+<tr><td><b>Awakening</b> (nova, opcional)</td><td>Transforma item normal em excellent com 1 opção.</td><td><span class="tag pr">Proposta</span></td></tr>
+</table>
+<ul>
+<li><span class="tag pr">Proposta</span><b>Como conseguir as joias novas:</b> drop em bosses e eventos, receitas na Chaos Machine com as joias antigas (exemplo: 10 Bless + 10 Soul + 1 Creation = 1 Fate) e recompensa de quest.</li>
+<li><span class="tag ab">Em aberto</span><b>A opção adicional antiga da Life</b> (+4 até +28): <span class="tag pr">Proposta</span>vira uma das opções excellent possíveis.</li>
+<li><span class="tag ab">Em aberto</span><b>As opções de Harmony que já estão nos itens hoje:</b> converter em opção excellent, ou manter até o item ser trabalhado de novo? Mexe na Refinaria, então vamos estudar antes de decidir.</li>
+<li><span class="tag ab">Em aberto</span>Os nomes Fate, Purity, Seal e Awakening são só sugestão.</li>
+</ul>
+<p class="leg">No servidor já existe <code>CustomJewel.cpp</code> (joias customizadas) e a lógica de arrastar a joia para o item, como a Bless. As joias novas entram por ali. Ícones e modelos podem vir das joias do Mega, nas seções novas do Item.txt já planejadas.</p>
+
+<h2>4. Itens únicos</h2>
+<ul>
+<li><span class="tag ok">Decidido</span>O único traz um <b>efeito especial</b> que nenhuma opção dá (exemplo: "ao matar, o inimigo explode"). As joias mexem nos números; o único muda o jeito de jogar.</li>
+<li><span class="tag ok">Decidido</span><b>Não aceita Life, Harmony nem as joias novas de opção.</b> Bless e Soul continuam valendo.</li>
+<li><span class="tag ok">Decidido</span><b>Origem fixa:</b> cada único cai de um boss ou evento específico.</li>
+<li><span class="tag ab">Em aberto</span>A lista de únicos e os efeitos. <span class="tag pr">Proposta</span>Eu faço o rascunho depois que o resto estiver fechado.</li>
+</ul>
+
+<h2>5. Árvore de habilidades e ascensão</h2>
+<ul>
+<li><span class="tag ok">Decidido</span><b>Uma árvore de habilidades, sem keystones.</b></li>
+<li><span class="tag ok">Decidido</span><b>Pontos de ascensão no centro da árvore,</b> que só vêm de quests.</li>
+<li><span class="tag pr">Proposta</span>Uma árvore <b>compartilhada</b>, em que cada classe começa no seu canto. A parte de fora usa os pontos de nível e reset; o centro usa só os pontos de ascensão.</li>
+<li><span class="tag pr">Proposta</span>Os pontos de ascensão são <b>limitados</b> (exemplo: 20 no total). Todo mundo consegue completar com o tempo, o que é bom com poucos jogadores.</li>
+<li><span class="tag pr">Proposta</span>A árvore e os números ficam em tabelas no servidor: balancear é editar um arquivo, sem recompilar.</li>
+<li><span class="tag ab">Em aberto</span><b>A árvore de maestria atual (tecla A)</b>, que já existe (<code>MasterSkillTree.cpp</code>): a árvore nova substitui ela, ou nasce a partir dela?</li>
+<li><span class="tag ab">Em aberto</span><b>Quais quests dão ascensão:</b> as que já existem, novas, ou as duas?</li>
+</ul>
+
+<h2>6. Atributos e resets</h2>
+<ul>
+<li><span class="tag ab">Em aberto</span><b>Caminho B</b> <span class="tag pr">Proposta</span>: a distribuição de Força, Agilidade, Vitalidade, Energia e Comando continua, mas com <b>retorno decrescente</b> (quem tem 50 resets não fica 50 vezes mais forte). Cada nível ou reset também dá pontos de árvore.</li>
+<li><span class="tag ab">Em aberto</span><b>Caminho A</b> (igual ao PoE): os atributos deixam de ser distribuídos e vêm só da árvore e dos itens. Muda mais a cara do MU.</li>
+</ul>
+
+<h2>7. Novo cálculo de dano (PvP)</h2>
+<ul>
+<li><span class="tag pr">Proposta</span><b>Um caminho único de dano para todas as classes:</b> dano base (skill + arma) + dano fixo adicional × (1 + <b>soma</b> dos "aumentado %") × crítico → defesa → coeficiente de PvP. A maioria dos bônus <b>soma</b> em vez de multiplicar, e é isso que torna o sistema balanceável.</li>
+<li><span class="tag pr">Proposta</span><b>Defesa com retorno decrescente:</b> nunca zera o dano e nunca deixa matar de um golpe.</li>
+<li><span class="tag pr">Proposta</span><b>Meta de tempo para matar no PvP</b> (exemplo: de 5 a 10 segundos entre builds equivalentes), conferida num simulador antes de ir para o jogo.</li>
+<li><span class="tag ab">Em aberto</span><b>Tipos de dano e resistências</b> (físico, fogo, gelo, raio, veneno): entram já, ou numa segunda fase?</li>
+<li><span class="tag ab">Em aberto</span><b>Alcance:</b> <span class="tag pr">Proposta</span>começar só pelo PvP (arena e duelo) atrás de uma chave, e levar para o PvE depois de provado.</li>
+</ul>
+<p class="leg">O servidor já tem um sistema próprio de balanceamento de PvP (<code>PvpBalance.cpp</code>, <code>PvpBalanceMatrix.cpp</code>, <code>PvpCombatBalance.cpp</code>), além de <code>Attack.cpp</code>, <code>CustomAttack.cpp</code> e <code>SkillDamage.cpp</code>. A etapa 0 mapeia tudo isso antes de mexer.</p>
+
+<h2>8. Etapas</h2>
+<ol class="etapas" start="0">
+<li><b>Levantamento (só leitura).</b> Como o dano é calculado hoje no servidor, o que o balanceamento de PvP faz, quais itens e armaduras estão habilitados de fato, que quests existem e o que ainda sobra do Socket.</li>
+<li><b>Regras e números no papel.</b> Este plano vira o documento de regras com as tabelas: opções excellent e faixas, sets novos e nomes, linhas ancient, joias e chances, árvore. Você aprova cada tabela.</li>
+<li><b>Simulador de builds.</b> Uma calculadora que coloca builds uma contra a outra e mostra o tempo para matar. Os números são ajustados aqui, antes do código.</li>
+<li><b>Novo cálculo de dano no servidor,</b> atrás de uma chave, primeiro no PvP. O sistema antigo continua disponível para comparar.</li>
+<li><b>Ancient novo:</b> tabelas de set, linhas por peça, linha bônus do set completo, ressonantes e tooltip no cliente.</li>
+<li><b>Joias:</b> Life e Harmony com as funções novas, as joias novas e as receitas da Chaos Machine.</li>
+<li><b>Árvore e ascensão:</b> dados, pacotes, banco e janela no Canvas do Mega.</li>
+<li><b>Quests de ascensão.</b></li>
+<li><b>Itens únicos:</b> lista, efeitos e onde cada um cai.</li>
+<li><b>Migração:</b> personagens recebem os pontos de volta para redistribuir, e os itens antigos são convertidos para as regras novas.</li>
+<li><b>Teste com a equipe</b> e ajuste só nas tabelas. Depois disso, a remoção do Socket e o envio ao servidor da VPS, junto com a versão final.</li>
+</ol>
+<p class="leg">Cada etapa só termina com teste funcional no jogo. Os pacotes de servidor ficam acumulados para o envio da versão final na VPS, como já combinado.</p>
+
+<h2>9. Perguntas em aberto</h2>
+<ol>
+<li>As ressonantes valem só pela linha própria, ou fazem algo a mais com o set completo?</li>
+<li>Qual nome fica em cada base com 2 sets? (eu mando a lista)</li>
+<li>A opção +4 até +28 da Life vira uma opção excellent?</li>
+<li>O que fazer com as opções de Harmony que já estão nos itens hoje?</li>
+<li>A árvore nova substitui a de maestria (tecla A), ou nasce a partir dela?</li>
+<li>Quais quests dão pontos de ascensão?</li>
+<li>Atributos: caminho B (mantém a distribuição, com retorno decrescente) ou caminho A (só árvore e itens)?</li>
+<li>Tipos de dano e resistências: já, ou numa segunda fase?</li>
+<li>Começar só pelo PvP e depois levar para o PvE?</li>
+<li>Os nomes das joias novas.</li>
+</ol>
+
+</main></body></html>
