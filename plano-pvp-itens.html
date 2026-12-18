@@ -85,9 +85,11 @@ ul.lista{margin:6px 0 0;padding-left:20px}ul.lista li{margin:5px 0;color:#c9d2df
 .tb td{color:#c9d2df}
 .tb.cmp th:nth-child(2){color:#ff9a9a}
 .tb.cmp th:nth-child(3){color:#7ff0bd}
-.tb.cmp td:first-child{font-weight:600;color:#e9edf3;background:#161b24}
-.tb.cmp td.muda{background:linear-gradient(90deg,#3a1518,#2a1416);box-shadow:inset 3px 0 0 var(--red);color:#f3dede}
-.tb.cmp td.igual{color:#8a93a3}
+.tb.cmp td:first-child{font-weight:600;color:#e9edf3}
+.tb.cmp tr:has(td.muda) td{background:#2b1416;color:#f3dede}
+.tb.cmp tr:has(td.muda) td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+.tb.cmp tr:has(td.igual) td{background:#10281d;color:#d3efe1}
+.tb.cmp tr:has(td.igual) td:first-child{box-shadow:inset 4px 0 0 var(--green)}
 .leg-cmp{font-size:.82em;color:var(--mut);margin:-2px 0 10px;display:flex;gap:14px;flex-wrap:wrap}
 .leg-cmp i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .scroll{overflow-x:auto}
@@ -328,7 +330,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><td><b>Soul</b></td><td>+7 até +9. Chance de 50% (75% com Luck). Se falhar do +7 para cima, o item <b>volta a +0</b>; abaixo disso perde 1 nível</td><td class="igual">Igual a hoje</td></tr>
     <tr><td><b>Chaos Machine</b></td><td>+10/+11/+12/+13 com 70/65/55/45% (VIP 80/75/65/55%), +20% com Luck. Se falhar, o item é destruído (salvo com Chaos Amulet)</td><td class="igual">Igual a hoje</td></tr>
     <tr><td><b>Life</b></td><td>Sobe a linha azul "adicional" de +4 em +4, até +28. Chance de 60%; se falhar, a linha desce um degrau</td><td class="muda">Adiciona uma <b>opção excellent nova</b>, sorteada. Se falhar, só a joia se perde (explicação logo abaixo)</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#3a1518;box-shadow:inset 3px 0 0 #ff6b6b"></i>Fundo vermelho: muda em relação a hoje</span><span><i style="background:#161b24;border:1px solid #2a3140"></i>Sem cor: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
 
   <h3>A Life, explicada com exemplo</h3>
   <div class="vs">
@@ -362,7 +364,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><td><b>Chance</b></td><td>Sempre 60%</td><td class="muda">Começa em 100% e cai a cada opção</td></tr>
     <tr><td><b>Se falhar</b></td><td>A linha desce um degrau</td><td class="muda">Só a joia se perde, o item não muda</td></tr>
     <tr><td><b>A linha +4 até +28</b></td><td>Linha azul separada</td><td class="muda">Vira uma das opções excellent possíveis</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#3a1518;box-shadow:inset 3px 0 0 #ff6b6b"></i>Fundo vermelho: muda em relação a hoje</span><span><i style="background:#161b24;border:1px solid #2a3140"></i>Sem cor: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
   <div class="opiniao" data-sec="nivel"></div>
 </section>
 
@@ -601,7 +603,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><td><b>Asas</b></td><td>Opções excellent próprias por tipo de asa. Na Life, a asa sorteia qual será a opção adicional. Asa ancient ("Blue") +5%.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Opções iguais a hoje, com faixa de valor. Asa ancient vira ressonante.</td></tr>
     <tr><td><b>Anéis e pingentes</b> (stats custom)</td><td>Ganham defesa ou ataque base por nível, com teto.</td><td class="igual"><span class="tag t-sug">Sugestão</span> Continua.</td></tr>
     <tr><td><b>Pets</b></td><td>Mexem direto no dano: Satan +30%, Demon +40%, Angel −20%, Maria −30%...</td><td class="muda"><span class="tag t-sug">Sugestão</span> Os números entram no novo cálculo de dano (Parte 11), somando em vez de multiplicar.</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#3a1518;box-shadow:inset 3px 0 0 #ff6b6b"></i>Fundo vermelho: muda em relação a hoje</span><span><i style="background:#161b24;border:1px solid #2a3140"></i>Sem cor: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
 
   <h3>Drops, eventos e caixas: como nada quebra</h3>
   <div class="vs">
@@ -643,7 +645,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><td><b>Level, Skill e Luck</b></td><td>Level: item vai direto a +13. Skill e Luck: adicionam a opção.</td><td class="muda"><span class="tag t-ab">Falta decidir</span> Continuam como estão?</td></tr>
     <tr><td><b>Full</b></td><td>Tudo de uma vez: +13, Skill, Luck, +28 e 6 excellent.</td><td class="muda"><span class="tag t-ab">Falta decidir</span> Continua (por exemplo, só para evento ou GM) ou sai?</td></tr>
     <tr><td><b>Jewel of Store</b></td><td>Pacotes e banco de joias.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Continua, e ganha as joias novas.</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#3a1518;box-shadow:inset 3px 0 0 #ff6b6b"></i>Fundo vermelho: muda em relação a hoje</span><span><i style="background:#161b24;border:1px solid #2a3140"></i>Sem cor: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
 
   <h3>As 4 joias que montam o item <span class="tag t-ok">combinado por enquanto</span></h3>
   <p class="lead">Cada joia faz <b>uma coisa só</b>. O jogador nunca escolhe <b>qual opção sai</b>: isso é sempre sorteado.</p>
