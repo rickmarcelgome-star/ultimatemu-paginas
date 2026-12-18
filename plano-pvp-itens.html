@@ -8,629 +8,846 @@
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0d0f14; --bg2:#141821; --card:#191e29; --card2:#1f2533; --line:#2a3242;
+  --bg:#0d0f14; --card:#191e29; --card2:#1f2533; --line:#2a3242;
   --txt:#e9edf3; --mut:#9aa6b8; --gold:#e8b84a; --gold2:#ffd77a;
-  --green:#3ecf8e; --blue:#5aa2ff; --amber:#f5b94a; --red:#ff6b6b; --purple:#b48cff; --teal:#3fd6d0;
+  --green:#3ecf8e; --blue:#5aa2ff; --red:#ff6b6b; --teal:#3fd6d0;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--gold2)}
-.wrap{max-width:980px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+b{color:#fff}
 
-/* ---------- capa ---------- */
-.hero{position:relative;overflow:hidden;padding:70px 0 56px;text-align:center;
-  background:radial-gradient(ellipse at 50% -10%,#3a2a0c 0%,transparent 60%),radial-gradient(ellipse at 80% 120%,#0c2340 0%,transparent 55%),var(--bg)}
+/* capa */
+.hero{position:relative;padding:66px 0 50px;text-align:center;background:radial-gradient(ellipse at 50% -10%,#3a2a0c 0%,transparent 60%),radial-gradient(ellipse at 80% 120%,#0c2340 0%,transparent 55%),var(--bg)}
 .hero:after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
-.hero .sel{display:inline-block;font-size:.8em;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid #5a4416;border-radius:30px;padding:5px 14px;margin-bottom:18px}
-.hero h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(1.9em,5vw,3.1em);line-height:1.15;margin:0 0 14px;
-  background:linear-gradient(180deg,#fff3cf,#e8b84a 70%,#a87a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:680px;margin:0 auto;color:#c9d2df;font-size:1.08em}
-.nome{margin:28px auto 0;max-width:420px;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.sel{display:inline-block;font-size:.8em;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);border:1px solid #5a4416;border-radius:30px;padding:5px 14px;margin-bottom:18px}
+.hero h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(1.9em,5vw,3.1em);line-height:1.15;margin:0 0 14px;background:linear-gradient(180deg,#fff3cf,#e8b84a 70%,#a87a1e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:700px;margin:0 auto;color:#c9d2df;font-size:1.06em}
+.nome{margin:26px auto 0;max-width:420px;display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
 .nome label{color:var(--mut);font-size:.9em;white-space:nowrap}
-.nome input{flex:1;background:transparent;border:0;color:var(--txt);font:inherit;outline:none}
-.legenda{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px;font-size:.88em}
+.nome input{flex:1;min-width:0;background:transparent;border:0;color:var(--txt);font:inherit;outline:none}
+.legenda{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:20px;font-size:.88em}
+.comoler{max-width:760px;margin:26px auto 0;text-align:left;background:#141821;border:1px solid var(--line);border-radius:14px;padding:14px 18px;font-size:.95em;color:#c9d2df}
 
-/* ---------- etiquetas ---------- */
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:.78em;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap}
+/* etiquetas */
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.76em;font-weight:600;padding:3px 10px;border-radius:20px;white-space:nowrap}
 .t-ok{background:#0f3a29;color:#7ff0bd;border:1px solid #1c6b4b}
 .t-sug{background:#12294a;color:#a8cbff;border:1px solid #24508f}
 .t-ab{background:#3d2e0c;color:#ffd780;border:1px solid #7a5a16}
+.t-hj{background:#3a1416;color:#ffb3b3;border:1px solid #7a2a2a}
 
-/* ---------- menu ---------- */
-nav.menu{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+/* menu */
+nav.menu{position:sticky;top:0;z-index:20;background:rgba(13,15,20,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav.menu .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 18px;scrollbar-width:none}
-nav.menu a{flex:none;text-decoration:none;color:#c9d2df;font-size:.86em;font-weight:500;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 13px}
+nav.menu a{flex:none;text-decoration:none;color:#c9d2df;font-size:.84em;font-weight:500;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:7px 13px}
 nav.menu a:hover,nav.menu a.on{border-color:var(--gold);color:var(--gold2)}
 
-/* ---------- seções ---------- */
-section{padding:64px 0 10px}
+/* seções */
+section{padding:60px 0 6px}
 .num{font-family:Cinzel,serif;color:var(--gold);font-size:.95em;letter-spacing:.14em}
-h2{font-family:Cinzel,serif;font-size:clamp(1.5em,3.6vw,2.1em);margin:4px 0 6px;line-height:1.2}
-.lead{color:#c3ccd9;font-size:1.05em;margin:0 0 22px;max-width:760px}
+h2{font-family:Cinzel,serif;font-size:clamp(1.45em,3.5vw,2.05em);margin:4px 0 6px;line-height:1.2}
+.lead{color:#c3ccd9;font-size:1.04em;margin:0 0 20px;max-width:800px}
 h3{font-size:1.08em;margin:26px 0 10px}
 .grid{display:grid;gap:14px}
-.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
-.g3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.g4{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .card h4{margin:6px 0 6px;font-size:1.02em}
 .card p{margin:0;color:#c3ccd9;font-size:.95em}
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.4em;background:var(--card2);border:1px solid var(--line)}
+.card p+p{margin-top:8px}
 .dica{border-left:3px solid var(--gold);background:linear-gradient(90deg,#2a2210,transparent);padding:14px 16px;border-radius:0 12px 12px 0;margin:18px 0;color:#e6dcc0}
 .dica b{color:var(--gold2)}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:700px){.vs{grid-template-columns:1fr}}
-.vs .card.hoje{border-color:#5a2a2a;background:linear-gradient(180deg,#221518,var(--card))}
-.vs .card.novo{border-color:#1c6b4b;background:linear-gradient(180deg,#10241c,var(--card))}
-.rot{font-size:.75em;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
-.hoje .rot{color:var(--red)} .novo .rot{color:var(--green)}
-ul.lista{margin:8px 0 0;padding-left:20px} ul.lista li{margin:4px 0;color:#c9d2df}
+.alerta{border-left:3px solid var(--red);background:linear-gradient(90deg,#2a1214,transparent);padding:14px 16px;border-radius:0 12px 12px 0;margin:18px 0;color:#f0d2d2}
+
+/* hoje x novo */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:760px){.vs{grid-template-columns:1fr}}
+.lado{border-radius:16px;padding:18px;border:1px solid var(--line);background:var(--card)}
+.lado.hoje{border-color:#5a2a2a;background:linear-gradient(180deg,#221518 0,var(--card) 160px)}
+.lado.novo{border-color:#1c6b4b;background:linear-gradient(180deg,#10241c 0,var(--card) 160px)}
+.rot{font-size:.74em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:6px}
+.hoje .rot{color:#ff8a8a}.novo .rot{color:#5fe0a6}
+.lado h4{margin:0 0 8px;font-size:1.02em}
+ul.lista{margin:6px 0 0;padding-left:20px}ul.lista li{margin:5px 0;color:#c9d2df;font-size:.95em}
 .st{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--line)}
-.st:last-child{border-bottom:0}
-.st .tag{margin-top:3px}
+.st:last-child{border-bottom:0}.st .tag{margin-top:3px}
+@media(max-width:560px){.st{flex-direction:column;gap:4px}}
 
-/* ---------- tooltip de item estilo MU ---------- */
-.itemtip{background:#06070b;border:1px solid #3b4252;border-radius:8px;padding:14px 16px;font-size:.92em;text-align:center;max-width:340px;margin:0 auto;box-shadow:0 10px 40px #0008}
-.itemtip .nm{font-weight:700;font-size:1.05em}
-.itemtip .ln{margin:3px 0}
-.itemtip hr{border:0;border-top:1px solid #2a2f3a;margin:8px 0}
-.c-base{color:#e9edf3}.c-exc{color:#6de08a}.c-anc{color:#5ad1ff}.c-set{color:#ffd77a}.c-uni{color:#ff9a3c}.c-mut{color:#7d8696}
-.camada{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:12px;background:var(--card2);margin-bottom:10px}
-.camada .n{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+/* tabelas */
+.tb{width:100%;border-collapse:collapse;font-size:.9em;margin:8px 0}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tb th{background:#1d2230;color:#dfe5ee;font-weight:600}
+.tb td{color:#c9d2df}
+.scroll{overflow-x:auto}
 
-/* ---------- ancient: peças ---------- */
+/* ===== TOOLTIP NO ESTILO DO JOGO ===== */
+.tips{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:14px 0}
+.mt{--acc:#E6A23C;position:relative;width:300px;max-width:100%;background:rgba(9,9,11,.995);border:1px solid rgba(51,49,44,.65);border-top:0;font:12.6px/1.38 Tahoma,Arial,sans-serif;color:#fff;text-align:center;padding:0 0 10px;box-shadow:0 14px 40px #000a}
+.mt:before{content:"";position:absolute;left:0;right:0;top:0;height:110px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 34%,transparent),transparent);pointer-events:none}
+.mt:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--acc)}
+.mt .dia{position:absolute;left:50%;top:-5px;width:9px;height:9px;background:var(--acc);transform:translateX(-50%) rotate(45deg);z-index:2}
+.mt .hd{position:relative;display:flex;justify-content:space-between;padding:12px 16px 0;font-weight:700}
+.mt .lv{color:#EDD391;font-size:1.12em}
+.mt .rk{color:var(--acc)}
+.mt .ic{position:relative;width:78px;height:62px;margin:2px auto 4px;display:grid;place-items:center;font-size:30px;filter:drop-shadow(0 0 10px var(--acc))}
+.mt .nm{position:relative;font-weight:700;margin:2px 10px 8px}
+.mt .nm.anc{display:inline-block;background:rgb(60,60,200);color:#00ff00;padding:0 6px}
+.mt .cards{display:flex;gap:6px;margin:0 14px}
+.mt .cd{flex:1;border:1px solid rgba(160,160,160,.6);padding:5px 2px}
+.mt .cd small{display:block;font-size:.82em;letter-spacing:.04em}
+.mt .cd b{font-size:1.02em}
+.mt .sc{margin:8px 0 6px}
+.mt .sc span{opacity:.85;color:var(--acc)}.mt .sc b{color:var(--acc);margin-left:6px}
+.mt .sep{height:1px;background:rgba(92,82,59,.4);margin:0 16px 8px}
+.mt .l{padding:0 10px}
+.mt .gap{height:8px}
+.mt .band{background:rgb(20,20,24);margin:6px 4px;padding:8px;font-weight:700}
+.c-w{color:#fff}.c-bl{color:#7FB2FF}.c-gr{color:#19C81C}.c-gg{color:#3fe06a}.c-ye{color:#FFCC19}.c-gy{color:#8d8d8d}.c-rd{color:#FF3319}.c-vi{color:#B266FF}.c-or{color:#ff9a3c}.c-tl{color:#4fe3d8}
+.k0{color:#D0D0D0}.k1{color:#70C779}.k2{color:#68A9FF}.k3{color:#BE80FF}.k4{color:#FFAB45}
+.fx{color:#8a8f99;font-size:.9em}
+.tipcap{width:300px;max-width:100%;text-align:center;font-size:.85em;color:var(--mut);margin-top:6px}
+.tipbox{display:flex;flex-direction:column;align-items:center}
+.mark{outline:2px dashed #5fe0a6;outline-offset:1px}
+
+/* peças */
 .pecas{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
-.pc{width:72px;text-align:center;font-size:.76em;color:#c9d2df}
-.pc .q{height:62px;border-radius:10px;display:grid;place-items:center;font-size:1.6em;border:2px solid var(--line);background:#0f131b;margin-bottom:4px}
+.pc{width:72px;text-align:center;font-size:.74em;color:#c9d2df}
+.pc .q{height:58px;border-radius:10px;display:grid;place-items:center;font-size:1.5em;border:2px solid var(--line);background:#0f131b;margin-bottom:4px}
 .pc.h .q{border-color:#3fb6ff;box-shadow:0 0 12px #3fb6ff44}
 .pc.v .q{border-color:#ff7ab8;box-shadow:0 0 12px #ff7ab844}
-.pc.hv .q{border-image:linear-gradient(135deg,#3fb6ff,#ff7ab8) 1;}
-.pc.x .q{opacity:.35}
+.pc.hv .q{border-color:#c08cff;box-shadow:0 0 12px #c08cff55}
 .pc.n .q{border-color:#e8b84a;box-shadow:0 0 14px #e8b84a55}
 .pc.r .q{border-color:#3fd6d0;border-style:dashed}
 .legp{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;font-size:.82em;color:var(--mut)}
 .legp i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.banner{margin-top:12px;text-align:center;padding:12px;border-radius:12px;background:linear-gradient(90deg,#3a2a0c,#5a4416,#3a2a0c);color:#ffe7a8;font-weight:600}
+.banner{margin-top:10px;text-align:center;padding:10px;border-radius:12px;background:linear-gradient(90deg,#3a2a0c,#5a4416,#3a2a0c);color:#ffe7a8;font-weight:600;font-size:.95em}
 
-/* ---------- joias ---------- */
-.joia{display:flex;gap:14px;align-items:flex-start}
-.gem{flex:none;width:46px;height:46px;transform:rotate(45deg);border-radius:9px;margin:6px 8px 0 4px;box-shadow:inset -6px -6px 12px #0006,inset 4px 4px 10px #fff5,0 0 18px var(--gc)}
-.gem.b{background:#5aa2ff;--gc:#5aa2ff66}.gem.s{background:#b48cff;--gc:#b48cff66}.gem.l{background:#ff5a7a;--gc:#ff5a7a66}
-.gem.h{background:#ffd34a;--gc:#ffd34a66}.gem.c{background:#8f8f9f;--gc:#ffffff22}.gem.f{background:#3fd6d0;--gc:#3fd6d066}
-.gem.p{background:#f2f2f7;--gc:#ffffff55}.gem.se{background:#ff9a3c;--gc:#ff9a3c66}.gem.a{background:#6de08a;--gc:#6de08a66}
-.barras{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:12px}
-.bx{text-align:center;font-size:.82em;color:var(--mut)}
-.bx .b{height:110px;background:#0f131b;border:1px solid var(--line);border-radius:10px;display:flex;align-items:flex-end;overflow:hidden;margin-bottom:6px}
-.bx .b span{display:block;width:100%;background:linear-gradient(180deg,#ff8aa0,#ff5a7a);border-radius:8px 8px 0 0}
-.bx b{color:var(--txt);font-size:1.1em}
+/* cadeia de multiplicadores */
+.cadeia{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.cadeia span{background:#2a1416;border:1px solid #6a2a2a;color:#ffc9c9;border-radius:8px;padding:4px 9px;font-size:.84em}
+.cadeia i{color:#ff8a8a;font-style:normal;font-weight:700}
+.cadeia.ok span{background:#10241c;border-color:#1c6b4b;color:#bdf5d9}.cadeia.ok i{color:#5fe0a6}
+.rankchips{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
+.rankchips span{font-size:.78em;font-weight:700;border-radius:6px;padding:2px 7px;background:#11141b;border:1px solid currentColor}
 
-/* ---------- jornada ---------- */
-.jornada{counter-reset:p;display:grid;gap:12px}
-.passo{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start}
-.passo .bol{width:44px;height:44px;border-radius:50%;background:var(--card2);border:2px solid var(--gold);display:grid;place-items:center;font-weight:700;color:var(--gold2)}
-.passo .card{padding:14px}
-
-/* ---------- conta do dano ---------- */
-.conta{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:700px){.conta{grid-template-columns:1fr}}
-.linha-conta{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px dashed var(--line);font-size:.95em}
-.res{font-size:1.5em;font-weight:700;text-align:center;margin-top:10px}
-
-/* ---------- etapas ---------- */
-.tl{position:relative;padding-left:28px}
-.tl:before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),#2a3242)}
-.et{position:relative;margin-bottom:14px}
-.et:before{content:attr(data-n);position:absolute;left:-28px;top:12px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);color:var(--gold2);font-size:.72em;font-weight:700;display:grid;place-items:center}
-.et .card{padding:14px 16px}
-
-/* ---------- comentários ---------- */
-.opiniao{margin:28px 0 10px;background:linear-gradient(180deg,#171c27,#131722);border:1px solid #33405a;border-radius:16px;padding:16px}
-.opiniao .tt{font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+/* comentários */
+.opiniao{margin:28px 0 8px;background:linear-gradient(180deg,#171c27,#131722);border:1px solid #33405a;border-radius:16px;padding:16px}
+.opiniao .tt{font-weight:600;margin-bottom:10px}
 .reac{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .reac button,.op button{font:inherit;font-size:.9em;background:var(--card2);color:#d6dde8;border:1px solid var(--line);border-radius:22px;padding:8px 14px;cursor:pointer}
 .reac button.on[data-v="gostei"]{background:#0f3a29;border-color:#3ecf8e;color:#9ff5cd}
 .reac button.on[data-v="duvida"]{background:#12294a;border-color:#5aa2ff;color:#bcd7ff}
 .reac button.on[data-v="naogostei"]{background:#3a1416;border-color:#ff6b6b;color:#ffb3b3}
-textarea{width:100%;min-height:90px;resize:vertical;background:#0c0f15;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:.95em;outline:none}
+textarea{width:100%;min-height:86px;resize:vertical;background:#0c0f15;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:.95em;outline:none}
 textarea:focus{border-color:var(--gold)}
 .salvo{font-size:.78em;color:var(--mut);margin-top:6px;min-height:1.2em}
-
-/* ---------- decisões ---------- */
-.q{margin-bottom:16px}
-.q .card{padding:16px}
-.q h4{margin:0 0 4px;font-size:1.02em}
-.q .exp{color:#aeb8c8;font-size:.92em;margin:0 0 12px}
+.q{margin-bottom:14px}.q h4{margin:0 0 4px;font-size:1.01em}.q .exp{color:#aeb8c8;font-size:.92em;margin:0 0 12px}
 .op{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
 .op button.on{background:#3d2e0c;border-color:var(--gold);color:#ffe7a8}
-.op button .rec{font-size:.78em;color:var(--gold2);margin-left:4px}
-.q textarea{min-height:60px}
+.op .rec{font-size:.8em;color:var(--gold2);margin-left:4px}
+.q textarea{min-height:56px}
+.grupo{font-family:Cinzel,serif;color:var(--gold);margin:26px 0 10px;font-size:1.05em}
 
-/* ---------- rodapé ---------- */
+/* etapas */
+.tl{position:relative;padding-left:30px}
+.tl:before{content:"";position:absolute;left:10px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--gold),#2a3242)}
+.et{position:relative;margin-bottom:12px}
+.et:before{content:attr(data-n);position:absolute;left:-30px;top:13px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);color:var(--gold2);font-size:.72em;font-weight:700;display:grid;place-items:center}
+.et .card{padding:13px 16px}
+
+/* final */
 .final{margin:60px 0 0;padding:40px 0 70px;background:linear-gradient(180deg,transparent,#1a1407);border-top:1px solid #3a2c10;text-align:center}
-.final .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .btn{font:inherit;font-weight:600;border-radius:14px;padding:13px 20px;cursor:pointer;border:1px solid var(--gold);background:linear-gradient(180deg,#f0c35c,#c8902a);color:#1b1305}
 .btn.sec{background:var(--card);color:var(--txt);border-color:var(--line)}
 .prog{color:var(--mut);font-size:.92em;margin-top:8px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:#0f3a29;color:#b8f7d9;border:1px solid #3ecf8e;border-radius:12px;padding:12px 18px;transition:.3s;z-index:50}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:#0f3a29;color:#b8f7d9;border:1px solid #3ecf8e;border-radius:12px;padding:12px 18px;transition:.3s;z-index:50}
 .toast.on{transform:translateX(-50%) translateY(0)}
 svg text{font-family:Inter,system-ui,sans-serif}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="sel">UltimateMU · Proposta para os sócios</div>
-    <h1>O novo sistema de<br>combate e itens</h1>
-    <p>Uma forma nova de montar personagem, itens e PvP: <b>mais escolhas, mais estratégia e muito mais fácil de equilibrar</b>, sem perder a cara do MU que a gente gosta.</p>
-    <div class="nome"><label for="nome">Seu nome:</label><input id="nome" placeholder="digite aqui para assinar seus comentários"></div>
-    <div class="legenda">
-      <span class="tag t-ok">✔ Combinado</span>
-      <span class="tag t-sug">💡 Sugestão (falta aprovar)</span>
-      <span class="tag t-ab">❓ Falta decidir</span>
-    </div>
-    <p style="margin-top:18px;font-size:.92em;color:var(--mut)">Em cada tópico tem um espaço para você dizer o que achou. Tudo fica salvo neste aparelho. No final da página, toque em <b>"Copiar meus comentários"</b> e mande no WhatsApp.</p>
+<header class="hero"><div class="wrap">
+  <div class="sel">UltimateMU · Proposta para os sócios</div>
+  <h1>O novo sistema de<br>combate e itens</h1>
+  <p>Para cada parte do jogo, esta página mostra <b>como funciona hoje</b> (tirado do código do nosso jogo) e <b>como vai ficar</b> na proposta nova.</p>
+  <div class="nome"><label for="nome">Seu nome:</label><input id="nome" placeholder="para assinar seus comentários"></div>
+  <div class="legenda">
+    <span class="tag t-hj">● Hoje</span>
+    <span class="tag t-ok">✔ Combinado</span>
+    <span class="tag t-sug">💡 Sugestão (falta aprovar)</span>
+    <span class="tag t-ab">❓ Falta decidir</span>
   </div>
-</header>
+  <div class="comoler"><b>Como ler:</b> em cada tópico, o quadro <span style="color:#ff8a8a">vermelho</span> é <b>como é hoje</b> e o <span style="color:#5fe0a6">verde</span> é <b>como fica</b>. As caixas pretas imitam a descrição de item que aparece no jogo, com as mesmas cores e a mesma ordem de linhas. No fim de cada tópico há um espaço para dar sua opinião, e no fim da página um botão junta tudo para mandar no WhatsApp.</div>
+</div></header>
 
 <nav class="menu"><div class="wrap" id="menu">
-  <a href="#porque">Por que mudar</a>
-  <a href="#item">O item</a>
-  <a href="#ancient">Ancients</a>
-  <a href="#joias">Joias</a>
-  <a href="#unicos">Itens únicos</a>
-  <a href="#arvore">Árvore</a>
-  <a href="#atributos">Atributos</a>
-  <a href="#dano">Dano e PvP</a>
-  <a href="#etapas">Etapas</a>
-  <a href="#decidir">Falta decidir</a>
-  <a href="#enviar">Enviar</a>
+  <a href="#porque">Por que mudar</a><a href="#tooltip">O item</a><a href="#nivel">Nível e joias</a><a href="#exc">Excellent</a><a href="#ancient">Ancients</a><a href="#outros">Harmony, 380, Socket...</a><a href="#custom">Joias custom e novas</a><a href="#unicos">Únicos</a><a href="#score">Score</a><a href="#arvore">Árvore</a><a href="#atributos">Atributos</a><a href="#dano">Dano e PvP</a><a href="#etapas">Etapas</a><a href="#decidir">Falta decidir</a><a href="#enviar">Enviar</a>
 </div></nav>
 
 <main class="wrap">
 
-<!-- ============ 0. POR QUE MUDAR ============ -->
+<!-- ================= 0 ================= -->
 <section id="porque">
   <div class="num">PARTE 0</div>
   <h2>Por que mudar?</h2>
-  <p class="lead">O sistema do MU foi feito há mais de 20 anos, com regras coladas umas nas outras. Ele tem quatro problemas grandes:</p>
-  <div class="grid g2">
-    <div class="card"><div class="ico">✖️</div><h4>Tudo se multiplica</h4><p>Atributo × excellent × ancient × asa × pet... Cada bônus novo <b>multiplica</b> os outros, o dano explode e ninguém consegue equilibrar.</p></div>
-    <div class="card"><div class="ico">🔁</div><h4>Reset decide tudo</h4><p>Quem tem muito reset fica 10, 20, 50 vezes mais forte. Não tem estratégia que vença isso.</p></div>
-    <div class="card"><div class="ico">🧩</div><h4>Ancient bagunçado</h4><p>Cada set tem um número diferente de peças, mistura anel com arma, e tem armadura com dois sets pela metade (veja o caso do Dragon mais abaixo).</p></div>
-    <div class="card"><div class="ico">👯</div><h4>Todo mundo igual</h4><p>Dois BKs com os mesmos resets e itens são o mesmo personagem. Não existe "a minha build".</p></div>
+  <p class="lead">Hoje, dois personagens de classes diferentes com o mesmo reset podem ser muito mais fortes ou muito mais fracos um que o outro. O jogo só diferencia por <b>itens e resets</b>, e por isso foi preciso criar uma tabela enorme de balanceamento, que mesmo assim não fica boa. O motivo está na estrutura do sistema:</p>
+  <div class="grid g3">
+    <div class="card"><h4>✖️ Mais de 15 multiplicações por golpe</h4><p>O dano passa por asa de quem bate, asa de quem apanha, pets, redução %, multiplicador da classe, skill, duplo/triplo e mais três camadas de PvP. Mexer em uma muda todas.</p></div>
+    <div class="card"><h4>⚖️ Cada classe tem uma conta diferente</h4><p>O BK multiplica a skill por até <b>×5 só pela Energia</b>, o DW depende do cajado, a Elf tem defesa de Agilidade÷10 e o BK de Agilidade÷3. Não existe base comum.</p></div>
+    <div class="card"><h4>📋 240 números ajustados à mão</h4><p>8 faixas de reset × 5 classes, mais os confrontos 5×5. Cada faixa só fica certa para um personagem "médio", e tudo muda de uma vez na troca de faixa.</p></div>
+    <div class="card"><h4>🛡️ A defesa quase não conta</h4><p>No exemplo real mais abaixo, a defesa tira só <b>14%</b> do dano. Quem decide a luta são asa e pet.</p></div>
+    <div class="card"><h4>🎲 A sorte pesa demais</h4><p>Excellent, duplo e triplo podem acontecer juntos, e um golpe sai até <b>3 vezes maior</b>. Não dá para equilibrar uma média que varia tanto.</p></div>
+    <div class="card"><h4>👯 Todo mundo igual</h4><p>Dois BKs com os mesmos resets e itens são o mesmo personagem. Não existe "a minha build".</p></div>
   </div>
-  <div class="dica"><b>A ideia em uma frase:</b> a <b>árvore de habilidades</b> define a build, os <b>itens são construídos com joias</b>, e o dano passa a <b>somar em vez de multiplicar</b>, o que deixa o jogo fácil de equilibrar.</div>
-
+  <div class="dica"><b>A proposta em uma frase:</b> a <b>árvore de habilidades</b> define a build, o jogador <b>constrói o item com joias</b>, e o dano passa a <b>somar em vez de multiplicar</b>, com regras que impedem qualquer coisa de explodir.</div>
   <div class="opiniao" data-sec="porque"></div>
 </section>
 
-<!-- ============ 1. O ITEM ============ -->
-<section id="item">
+<!-- ================= 1 TOOLTIP ================= -->
+<section id="tooltip">
   <div class="num">PARTE 1</div>
-  <h2>Como o item passa a funcionar</h2>
-  <p class="lead">Todo item fica dividido em <b>3 camadas</b>, como um bolo. É fácil de entender olhando a descrição do item:</p>
-  <div class="grid g2" style="align-items:center">
-    <div class="itemtip">
-      <div class="nm c-exc">Excellent Dragon Armor +13</div>
-      <div class="ln c-mut">Defesa: 320 · Durabilidade: 68/68</div>
-      <div class="ln c-base">Luck · Skill</div>
-      <hr>
-      <div class="ln c-exc">+8% de vida</div>
-      <div class="ln c-exc">+5% de redução de dano</div>
-      <div class="ln c-exc">+12% de defesa <span class="c-mut">[faixa 6–15]</span></div>
-      <div class="ln c-mut">(espaço livre para a 4ª opção)</div>
-      <hr>
-      <div class="ln c-anc">Linha ancient: +20 de Vitalidade</div>
-      <div class="ln c-set">Set completo (5/5): bônus forte do set</div>
+  <h2>O item: a descrição de hoje e a nova</h2>
+  <p class="lead">À esquerda, a descrição de um item como ela aparece <b>hoje no nosso jogo</b> (cópia do Excellent Ring of Ice +13 que foi testado). À direita, o <b>mesmo item no modelo novo</b>. O que muda está marcado com tracejado verde.</p>
+  <div class="tips">
+    <div class="tipbox">
+      <div class="mt" style="--acc:#E6A23C">
+        <div class="dia"></div>
+        <div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
+        <div class="ic">💍</div>
+        <div class="nm c-gg">Excellent Ring of Ice</div>
+        <div class="cards"><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>97/97</b></div></div>
+        <div class="sc"><span>SCORE</span><b>386</b></div>
+        <div class="sep"></div>
+        <div class="l c-bl">Defense: 40</div><div class="l">Ice resistance: 14</div><div class="l">Minimum level required: 0</div>
+        <div class="gap"></div>
+        <div class="l c-bl">Luck (taxa de sucesso com Jewel of Soul +25%)</div><div class="l c-bl">Luck (taxa de dano crítico +5%)</div><div class="l c-bl">Recuperação automática de HP 1%</div>
+        <div class="band c-gg">Excellent Option</div>
+        <div class="l k0">[Normal] Taxa de sucesso de defesa +10%</div>
+        <div class="l k0">[Normal] Aumenta a taxa de drop de Zen em +30%</div>
+        <div class="l k1">[Incomum] Aumenta Mana máx +4%</div>
+        <div class="l k3">[Épico] Aumenta HP máx +4%</div>
+        <div class="l k3">[Épico] Refletir dano +5%</div>
+        <div class="l k4">[Lendário] Redução de dano +4%</div>
+      </div>
+      <div class="tipcap"><span class="tag t-hj">Hoje</span> igual ao jogo</div>
     </div>
-    <div>
-      <div class="camada"><div class="n" style="background:#2a3242">1</div><div><b>Base:</b> o que o item é e o nível dele (+0 até +15). <b>Igual a hoje.</b> Bless e Soul continuam subindo o nível.</div></div>
-      <div class="camada"><div class="n" style="background:#0f3a29;color:#9ff5cd">2</div><div><b>Opções</b> <span class="c-exc">(verde)</span>: até <b>4 opções excellent</b>. São os números do item, e o jogador trabalha neles com as joias.</div></div>
-      <div class="camada"><div class="n" style="background:#12304a;color:#9fe0ff">3</div><div><b>Identidade</b> <span class="c-anc">(azul</span>/<span class="c-set">dourado)</span>: o que torna o item especial. Pode ser <b>ancient</b> ou <b>único</b>. Item comum não tem essa camada.</div></div>
+    <div class="tipbox">
+      <div class="mt" style="--acc:#E6A23C">
+        <div class="dia"></div>
+        <div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
+        <div class="ic">💍</div>
+        <div class="nm c-gg">Excellent Ring of Ice</div>
+        <div class="cards"><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>97/97</b></div></div>
+        <div class="sc"><span>SCORE</span><b>380</b></div>
+        <div class="sep"></div>
+        <div class="l c-bl">Defense: 40</div><div class="l">Ice resistance: 14</div><div class="l">Minimum level required: 0</div>
+        <div class="gap"></div>
+        <div class="l c-bl">Luck (taxa de sucesso com Jewel of Soul +25%)</div><div class="l c-bl">Luck (taxa de dano crítico +5%)</div>
+        <div class="band c-gg">Excellent Option</div>
+        <div class="mark" style="margin:0 6px">
+        <div class="l k0">[Normal] Taxa de sucesso de defesa +8% <span class="fx">[5–10]</span></div>
+        <div class="l k1">[Incomum] Recuperação automática de HP 2% <span class="fx">[1–3]</span></div>
+        <div class="l k1">[Incomum] Aumenta Mana máx +4% <span class="fx">[2–5]</span></div>
+        <div class="l k3">[Épico] Aumenta HP máx +5% <span class="fx">[3–6]</span></div>
+        <div class="l k3">[Épico] Refletir dano +3% <span class="fx">[2–6]</span></div>
+        <div class="l k4">[Lendário] Redução de dano +4% <span class="fx">[2–5]</span></div>
+        </div>
+      </div>
+      <div class="tipcap"><span class="tag t-sug">Novo</span> rascunho</div>
     </div>
   </div>
-
-  <h3>O que já está combinado</h3>
-  <div class="card">
-    <div class="st"><span class="tag t-ok">✔ Combinado</span><div><b>O Socket sai do jogo.</b> As joias novas fazem o papel de "escolher as opções".</div></div>
-    <div class="st"><span class="tag t-ok">✔ Combinado</span><div><b>Ancient e excellent juntos:</b> o mesmo item pode ter as opções verdes e a linha ancient.</div></div>
-    <div class="st"><span class="tag t-sug">💡 Sugestão</span><div><b>Mais variedade de opções excellent, cada uma com uma faixa de valor.</b> Exemplo: "+12% de defesa [6–15]". O jogador vê se tirou um valor bom ou se vale sortear de novo.</div></div>
-    <div class="st"><span class="tag t-sug">💡 Sugestão</span><div><b>As opções combinam com o tipo do item:</b> arma e pingente têm opções de <b>ataque</b>; armadura, escudo e anel, de <b>defesa</b>. Como já é no MU.</div></div>
+  <div class="vs">
+    <div class="lado hoje"><div class="rot">Hoje</div>
+      <ul class="lista">
+        <li>Cada opção excellent tem um <b>valor fixo</b>: toda "Redução de dano" é +4%.</li>
+        <li>As cores [Normal], [Incomum], [Raro], [Épico] e [Lendário] já existem e indicam o peso da opção no score.</li>
+        <li>A Recuperação de HP 1% é a opção "adicional" da Life nos anéis.</li>
+      </ul>
+    </div>
+    <div class="lado novo"><div class="rot">Novo</div>
+      <ul class="lista">
+        <li>Cada opção ganha uma <b>faixa de valor</b>, mostrada em cinza: <span class="c-gy">[2–5]</span>. Dois anéis com a mesma opção podem ter valores diferentes, e o jogador sabe se o dele está bom.</li>
+        <li>As cores e as classes de opção continuam iguais.</li>
+        <li>A opção adicional da Life vira <b>uma das opções excellent</b> (ver Parte 2).</li>
+        <li>O layout da descrição (cabeçalho, RANK, cards, SCORE) continua o mesmo.</li>
+      </ul>
+    </div>
   </div>
-
-  <div class="opiniao" data-sec="item"></div>
+  <div class="opiniao" data-sec="tooltip"></div>
 </section>
 
-<!-- ============ 2. ANCIENTS ============ -->
-<section id="ancient">
+<!-- ================= 2 NÍVEL E JOIAS BÁSICAS ================= -->
+<section id="nivel">
   <div class="num">PARTE 2</div>
-  <h2>Ancients: organizados de verdade</h2>
-  <p class="lead">Hoje o servidor tem <b>49 sets</b>, cada um com uma regra diferente: de 1 até 7 peças, misturando armadura, anel, pingente e arma. O Dragon mostra bem o problema:</p>
+  <h2>Nível do item e joias do dia a dia</h2>
+  <p class="lead">Bless, Soul e Chaos Machine <b>continuam iguais</b>. A única que muda é a <b>Life</b>.</p>
+  <div class="scroll"><table class="tb">
+    <tr><th>Joia / sistema</th><th>Hoje</th><th>Novo</th></tr>
+    <tr><td><b>Nível máximo</b></td><td>+13 (as tabelas vão até 15, mas o jogo corta em 13)</td><td><span class="tag t-ok">igual</span> +13</td></tr>
+    <tr><td><b>Bless</b></td><td>+1 até +6, sempre funciona</td><td><span class="tag t-ok">igual</span></td></tr>
+    <tr><td><b>Soul</b></td><td>+7 até +9. Chance de 50% (75% com Luck). Se falhar do +7 para cima, o item <b>volta a +0</b>; abaixo disso perde 1 nível</td><td><span class="tag t-ok">igual</span></td></tr>
+    <tr><td><b>Chaos Machine</b></td><td>+10/+11/+12/+13 com 70/65/55/45% (VIP 80/75/65/55%), +20% com Luck. Se falhar, o item é destruído (salvo com Chaos Amulet)</td><td><span class="tag t-ok">igual</span></td></tr>
+    <tr><td><b>Life</b></td><td>Adiciona a "opção adicional" de +4 em +4, até +28 (dano, defesa ou recuperação de HP). Chance de 60%; se falhar, perde um nível da opção</td><td><span class="tag t-ok">muda</span> <b>Adiciona uma opção excellent</b> nova no item, com chance menor a cada opção. Se falhar, só a joia se perde</td></tr>
+  </table></div>
+  <div class="opiniao" data-sec="nivel"></div>
+</section>
+
+<!-- ================= 3 EXCELLENT ================= -->
+<section id="exc">
+  <div class="num">PARTE 3</div>
+  <h2>Opções excellent</h2>
+  <div class="vs">
+    <div class="lado hoje"><div class="rot">Hoje</div>
+      <ul class="lista">
+        <li><b>Arma e pingente:</b> mana ao matar, vida ao matar, velocidade +7, dano +2%, dano por nível, taxa de dano excelente +10%.</li>
+        <li><b>Armadura, escudo e anel:</b> zen +30%, taxa de defesa +10%, refletir 5%, redução de dano 4%, mana +4%, HP +4%.</li>
+        <li><b>Asas:</b> cada tipo tem a sua lista (HP, MP, ignorar defesa, retorno de dano...).</li>
+        <li><b>No máximo 6 opções</b> por item (asas de 2 a 4).</li>
+        <li><b>Drop muito raro:</b> 0,1% de chance de cair excellent nos monstros, e ele cai com 1 opção (75%) ou 2 opções (25%).</li>
+        <li>Para ter mais opções, só a <b>Jewel of Excellent</b> custom (+1 opção, 100%).</li>
+      </ul>
+    </div>
+    <div class="lado novo"><div class="rot">Novo</div>
+      <ul class="lista">
+        <li><span class="tag t-sug">Sugestão</span> <b>Lista maior</b> de opções para cada tipo de item, sempre combinando com o tipo: arma e pingente com ataque; armadura, escudo e anel com defesa.</li>
+        <li><span class="tag t-sug">Sugestão</span> Cada opção tem uma <b>faixa de valor</b>.</li>
+        <li><span class="tag t-ok">Combinado</span> As classes [Normal] a [Lendário] continuam.</li>
+        <li><span class="tag t-ok">Combinado</span> O jogador <b>adiciona opções com a Life</b> e trabalha os valores com as outras joias (Parte 6).</li>
+        <li><span class="tag t-ab">Falta decidir</span> O máximo continua <b>6 opções</b> (como hoje) ou cai para 4?</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Life no modelo novo: chance para cada opção nova <span class="tag t-sug">sugestão</span></h3>
+  <div class="scroll"><table class="tb" style="text-align:center">
+    <tr><th>Opção</th><th>1ª</th><th>2ª</th><th>3ª</th><th>4ª</th><th>5ª</th><th>6ª</th></tr>
+    <tr><td><b>Chance</b></td><td>100%</td><td>80%</td><td>60%</td><td>40%</td><td>25%</td><td>10%</td></tr>
+  </table></div>
+  <p style="color:var(--mut);font-size:.9em">Um item com 6 opções fica raro e valioso, como um +13 hoje. Se a Life falhar, o item fica como estava e só a joia se perde.</p>
+  <div class="opiniao" data-sec="exc"></div>
+</section>
+
+<!-- ================= 4 ANCIENT ================= -->
+<section id="ancient">
+  <div class="num">PARTE 4</div>
+  <h2>Ancients</h2>
+  <p class="lead">Hoje o jogo tem <b>49 sets</b>, de 1 até 7 peças, misturando armadura, arma, anel e pingente. <b>55 itens</b> podem cair em dois sets diferentes. O Dragon mostra bem o problema:</p>
 
   <div class="vs">
-    <div class="card hoje">
-      <div class="rot">Hoje: Dragon</div>
-      <h4>Dois sets, e nenhum é a armadura inteira</h4>
+    <div class="lado hoje"><div class="rot">Hoje · Dragon</div>
+      <h4>Dois sets, e nenhum deles é a armadura inteira</h4>
       <div class="pecas">
-        <div class="pc hv"><div class="q">⛑️</div>Elmo<br>Hyon e Vicious</div>
-        <div class="pc v"><div class="q">🛡️</div>Armadura<br>só Vicious</div>
-        <div class="pc v"><div class="q">👖</div>Calça<br>só Vicious</div>
-        <div class="pc h"><div class="q">🧤</div>Luva<br>só Hyon</div>
-        <div class="pc h"><div class="q">👢</div>Bota<br>só Hyon</div>
+        <div class="pc hv"><div class="q">⛑️</div>Elmo<br>os dois</div>
+        <div class="pc v"><div class="q">🛡️</div>Armadura<br>Vicious</div>
+        <div class="pc v"><div class="q">👖</div>Calça<br>Vicious</div>
+        <div class="pc h"><div class="q">🧤</div>Luva<br>Hyon</div>
+        <div class="pc h"><div class="q">👢</div>Bota<br>Hyon</div>
         <div class="pc h"><div class="q">⚔️</div>Lightning Sword<br>Hyon</div>
         <div class="pc v"><div class="q">💍</div>Ring of Earth<br>Vicious</div>
       </div>
-      <div class="legp"><span><i style="background:#3fb6ff"></i>Hyon</span><span><i style="background:#ff7ab8"></i>Vicious</span></div>
-      <p style="margin-top:10px">Para "fechar" um set, o jogador precisa de uma espada ou de um anel específicos, e a armadura fica dividida em dois pedaços.</p>
+      <div class="legp"><span><i style="background:#3fb6ff"></i>Hyon</span><span><i style="background:#ff7ab8"></i>Vicious</span><span><i style="background:#c08cff"></i>os dois</span></div>
+      <ul class="lista">
+        <li>Para fechar o Hyon, o jogador precisa de uma <b>Lightning Sword</b> ancient. Para fechar o Vicious, de um <b>Ring of Earth</b> ancient.</li>
+        <li>Os bônus vão ativando por quantidade de peças: 2 peças ativam a 1ª linha, 3 peças a 2ª linha, e assim por diante. O set completo ativa a linha final.</li>
+        <li>Cada peça também dá <b>+5 ou +10</b> num atributo fixo (Dragon Armor: Vitalidade).</li>
+        <li><b>Quase não cai:</b> ancient só sai de monstro num mapa (0,5%) e em bags de evento.</li>
+      </ul>
     </div>
-    <div class="card novo">
-      <div class="rot">Novo: Dragon</div>
-      <h4>Um set, que é a armadura inteira</h4>
+    <div class="lado novo"><div class="rot">Novo · Dragon</div>
+      <h4>Um set só, que é a armadura inteira</h4>
       <div class="pecas">
-        <div class="pc n"><div class="q">⛑️</div>Elmo</div>
-        <div class="pc n"><div class="q">🛡️</div>Armadura</div>
-        <div class="pc n"><div class="q">👖</div>Calça</div>
-        <div class="pc n"><div class="q">🧤</div>Luva</div>
-        <div class="pc n"><div class="q">👢</div>Bota</div>
+        <div class="pc n"><div class="q">⛑️</div>Elmo</div><div class="pc n"><div class="q">🛡️</div>Armadura</div><div class="pc n"><div class="q">👖</div>Calça</div><div class="pc n"><div class="q">🧤</div>Luva</div><div class="pc n"><div class="q">👢</div>Bota</div>
       </div>
       <div class="banner">✨ 5 de 5 peças: ativa a linha bônus do set completo</div>
-      <p style="margin-top:10px">Cada peça já vale sozinha, e as 5 juntas ativam um bônus forte.</p>
+      <ul class="lista">
+        <li><span class="tag t-ok">Combinado</span> <b>1 set por armadura</b>, com um nome só.</li>
+        <li><span class="tag t-ok">Combinado</span> <b>Set = as 5 peças da armadura.</b> O MG fecha com 4, porque não usa elmo.</li>
+        <li><span class="tag t-ok">Combinado</span> <b>Cada peça tem a sua linha própria, que vale sempre</b>, mesmo sozinha.</li>
+        <li><span class="tag t-ok">Combinado</span> <b>Sem bônus pela metade.</b> Uma linha <b>forte</b> só com o set completo.</li>
+        <li><span class="tag t-ok">Combinado</span> <b>Ancient e excellent juntos</b> no mesmo item.</li>
+      </ul>
     </div>
   </div>
 
-  <h3>As regras novas, uma por uma</h3>
-  <div class="grid g2">
-    <div class="card"><span class="tag t-ok">✔ Combinado</span><h4>1 set por armadura</h4><p>Acabam os sets duplicados como Hyon e Vicious. Cada armadura tem um único set, com um nome só.</p></div>
-    <div class="card"><span class="tag t-ok">✔ Combinado</span><h4>Set = as 5 peças da armadura</h4><p>Elmo, armadura, calça, luva e bota. O MG, que não usa elmo, fecha o set com 4.</p></div>
-    <div class="card"><span class="tag t-ok">✔ Combinado</span><h4>Cada peça vale sozinha</h4><p>Toda peça ancient tem a sua <b>linha própria</b>, que funciona sempre. Hoje o ancient quase não vale nada se o set não estiver completo, e isso acaba.</p></div>
-    <div class="card"><span class="tag t-ok">✔ Combinado</span><h4>O prêmio é o set completo</h4><p>Não existe mais bônus pela metade (2, 3 ou 4 peças). Só com <b>as 5 peças</b> ativa uma <b>linha bônus bem forte</b>, e é por ela que o jogador vai querer fechar o set.</p></div>
+  <h3>A descrição do item ancient: hoje e no modelo novo</h3>
+  <div class="tips">
+    <div class="tipbox">
+      <div class="mt" style="--acc:#9B59B6">
+        <div class="dia"></div>
+        <div class="hd"><span class="lv">+13</span><span class="rk">RANK B</span></div>
+        <div class="ic">🛡️</div>
+        <div class="nm anc">Dragon Armor</div>
+        <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div>
+        <div class="sc"><span>SCORE</span><b>276</b></div>
+        <div class="sep"></div>
+        <div class="l">Strength requeriment: 120</div>
+        <div class="l c-gr">Pode ser equipado por Blade Knight</div>
+        <div class="gap"></div>
+        <div class="l c-bl">Vitalidade +10</div>
+        <div class="l c-bl">Luck (taxa de sucesso com Jewel of Soul +25%)</div><div class="l c-bl">Luck (taxa de dano crítico +5%)</div>
+        <div class="l c-bl">Defesa adicional +28</div>
+        <div class="band c-ye">Ancient Option</div>
+        <div class="l c-ye"><b>Peças do set</b></div>
+        <div class="l c-gr"><b>Vicious</b></div>
+        <div class="l c-gr">Vicious Dragon Helm</div><div class="l c-gr">Vicious Dragon Armor</div><div class="l c-gy">Vicious Dragon Pants</div><div class="l c-gy">Vicious Ring of Earth</div>
+        <div class="gap"></div>
+        <div class="l c-ye"><b>Opções do set</b></div>
+        <div class="l c-gr">2 peças</div><div class="l c-bl">Dano de skill +15</div>
+        <div class="l c-gr">3 peças</div><div class="l c-gy">Dano físico +15</div>
+        <div class="l c-gr">Set completo</div><div class="l c-gy">Dano físico mínimo +20</div><div class="l c-gy">Dano físico máximo +30</div><div class="l c-gy">Ignorar defesa +5%</div>
+      </div>
+      <div class="tipcap"><span class="tag t-hj">Hoje</span> com 2 das 4 peças equipadas</div>
+    </div>
+    <div class="tipbox">
+      <div class="mt" style="--acc:#E6A23C">
+        <div class="dia"></div>
+        <div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
+        <div class="ic">🛡️</div>
+        <div class="nm anc">Dragon Armor</div>
+        <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div>
+        <div class="sc"><span>SCORE</span><b>356</b></div>
+        <div class="sep"></div>
+        <div class="l">Strength requeriment: 120</div>
+        <div class="l c-gr">Pode ser equipado por Blade Knight</div>
+        <div class="gap"></div>
+        <div class="l c-bl">Luck (taxa de sucesso com Jewel of Soul +25%)</div><div class="l c-bl">Luck (taxa de dano crítico +5%)</div>
+        <div class="band c-gg">Excellent Option</div>
+        <div class="mark" style="margin:0 6px">
+        <div class="l k1">[Incomum] Defesa adicional +24 <span class="fx">[12–28]</span></div>
+        <div class="l k3">[Épico] Aumenta HP máx +4% <span class="fx">[3–6]</span></div>
+        </div>
+        <div class="band c-ye">Ancient Option</div>
+        <div class="mark" style="margin:0 6px">
+        <div class="l c-bl"><b>Linha ancient:</b> Vitalidade +10 e Defesa +5%</div>
+        <div class="gap"></div>
+        <div class="l c-ye"><b>Peças do set</b></div>
+        <div class="l c-gr"><b>Vicious</b> (3/5)</div>
+        <div class="l c-gr">Elmo ✔</div><div class="l c-gr">Armadura ✔</div><div class="l c-gr">Calça ✔</div><div class="l c-gy">Luva</div><div class="l c-gy">Bota</div>
+        <div class="gap"></div>
+        <div class="l c-ye"><b>Bônus do set completo</b></div>
+        <div class="l c-gy">Redução de dano +8%</div><div class="l c-gy">Dano físico +10%</div>
+        </div>
+      </div>
+      <div class="tipcap"><span class="tag t-sug">Novo</span> rascunho, com 3 das 5 peças</div>
+    </div>
   </div>
+  <p style="color:var(--mut);font-size:.88em;text-align:center">No tooltip de hoje, as linhas do bloco ancient são as reais do Vicious. Os títulos ("Peças do set", "Opções do set") estão traduzidos de forma aproximada. No novo, os números são só exemplo.</p>
 
   <h3>E as armas, escudos, anéis, pingentes e asas?</h3>
-  <div class="card">
-    <div class="pecas">
-      <div class="pc r"><div class="q">⚔️</div>Arma</div>
-      <div class="pc r"><div class="q">🛡</div>Escudo</div>
-      <div class="pc r"><div class="q">💍</div>Anel</div>
-      <div class="pc r"><div class="q">📿</div>Pingente</div>
-      <div class="pc r"><div class="q">🪽</div>Asa</div>
+  <div class="vs">
+    <div class="lado hoje"><div class="rot">Hoje</div>
+      <ul class="lista">
+        <li>Algumas armas, anéis e pingentes fazem parte de sets específicos (a Lightning Sword é do Hyon).</li>
+        <li><b>Asa ancient</b> aparece como "Blue" (ex.: "Blue Wings of Storm") e ganha +5% de dano e +5% de absorção.</li>
+        <li>Duas armas iguais ou dois anéis iguais contam como uma peça só.</li>
+      </ul>
     </div>
-    <p style="text-align:center">Quando são ancient, viram <b style="color:var(--teal)">ressonantes</b>: <b>não têm nome de set</b> e cada uma tem a sua linha ancient própria.<br>Combinam com qualquer set, então ninguém fica preso a "precisar do anel X".</p>
-    <div class="st" style="margin-top:8px"><span class="tag t-ok">✔ Combinado</span><div>Ressonantes sem nome de set, com linha própria.</div></div>
-    <div class="st"><span class="tag t-ab">❓ Falta decidir</span><div>Elas fazem <b>algo a mais</b> quando o jogador está com o set completo, ou valem só pela linha delas? (veja em "Falta decidir")</div></div>
+    <div class="lado novo"><div class="rot">Novo</div>
+      <div class="pecas"><div class="pc r"><div class="q">⚔️</div>Arma</div><div class="pc r"><div class="q">🛡</div>Escudo</div><div class="pc r"><div class="q">💍</div>Anel</div><div class="pc r"><div class="q">📿</div>Pingente</div><div class="pc r"><div class="q">🪽</div>Asa</div></div>
+      <ul class="lista">
+        <li><span class="tag t-ok">Combinado</span> Quando são ancient, viram <b style="color:var(--teal)">ressonantes</b>: <b>sem nome de set</b>, cada uma com a sua linha ancient própria.</li>
+        <li>Combinam com qualquer set, então ninguém fica preso a "precisar do anel X".</li>
+        <li><span class="tag t-ab">Falta decidir</span> Elas fazem algo a mais quando o jogador está com o set completo?</li>
+      </ul>
+    </div>
   </div>
 
-  <h3>E os sets que ainda não existem?</h3>
+  <h3>Sets que faltam</h3>
   <div class="card">
-    <div class="st"><span class="tag t-ok">✔ Combinado</span><div>Muitas armaduras ainda não têm ancient. Eu crio <b>todos os sets que faltam</b> (nome no estilo MU, linhas e bônus) e a gente aprova juntos, como foi feito com as skills.</div></div>
-    <div class="st"><span class="tag t-ab">❓ Falta decidir</span><div>Nas armaduras que hoje têm dois sets (como o Dragon), <b>qual nome fica</b>: Hyon ou Vicious? Eu mando uma lista para escolher.</div></div>
+    <div class="st"><span class="tag t-ok">Combinado</span><div>Muitas armaduras não têm ancient hoje. Eu crio <b>todos os sets que faltam</b> (nome no estilo MU, linhas e bônus) e a gente aprova juntos.</div></div>
+    <div class="st"><span class="tag t-ab">Falta decidir</span><div>Nas armaduras que hoje têm dois sets, <b>qual nome fica</b> (Hyon ou Vicious, por exemplo)? Eu mando a lista completa para escolher.</div></div>
+    <div class="st"><span class="tag t-sug">Sugestão</span><div><b>Ancient mais fácil de conseguir:</b> hoje ele quase não cai. Com poucos jogadores, o drop e a Jewel of Ancient precisam de ajuste.</div></div>
   </div>
-
-  <div class="dica"><b>Modelo pronto:</b> os 11 sets <b>[Lucky]</b> que o servidor já tem são quase todos "a armadura inteira": 9 têm as 5 peças. Ou seja, a regra nova já existe em parte do jogo. É só aplicar em todos.</div>
-
+  <div class="dica"><b>Já existe um modelo pronto:</b> os 11 sets <b>[Lucky]</b> do jogo (Moros, Hegaton, Taros...) já são quase todos "a armadura inteira". A regra nova só aplica isso a todos.</div>
   <div class="opiniao" data-sec="ancient"></div>
 </section>
 
-<!-- ============ 3. JOIAS ============ -->
-<section id="joias">
-  <div class="num">PARTE 3</div>
-  <h2>Joias: o jogador constrói o próprio item</h2>
-  <p class="lead">Hoje o item bom depende de sorte no drop. No sistema novo, o jogador <b>trabalha o item com joias</b> até ficar do jeito que quer. Isso é essencial num servidor com poucos jogadores.</p>
-
-  <h3>As joias que já existem</h3>
-  <div class="grid g2">
-    <div class="card joia"><div class="gem b"></div><div><span class="tag t-ok">✔ Igual a hoje</span><h4>Bless</h4><p>Sobe o item +1, até +6.</p></div></div>
-    <div class="card joia"><div class="gem s"></div><div><span class="tag t-ok">✔ Igual a hoje</span><h4>Soul</h4><p>Sobe de +7 a +9, com chance de falhar (a Luck ajuda).</p></div></div>
-    <div class="card joia"><div class="gem l"></div><div><span class="tag t-ok">✔ Função nova</span><h4>Life</h4><p><b>Adiciona uma opção excellent</b> no item, até 4 opções.</p></div></div>
-    <div class="card joia"><div class="gem h"></div><div><span class="tag t-ok">✔ Função nova</span><h4>Harmony</h4><p><b>Sorteia de novo os valores</b> das opções, sem trocar quais são. A Refinaria continua produzindo Harmony, e ela vira uma das joias mais importantes.</p></div></div>
-    <div class="card joia"><div class="gem c"></div><div><span class="tag t-ok">✔ Igual a hoje</span><h4>Chaos e Creation</h4><p>Continuam com os usos de hoje (Chaos Machine, frutos...).</p></div></div>
-  </div>
-
-  <h3>Life: quanto mais opções, mais difícil</h3>
-  <div class="card">
-    <p>A Life tem cada vez menos chance a cada opção nova. Se falhar, <b>só a joia se perde</b> e o item fica como estava. Um item com 4 opções vira algo raro e valioso, como um +15 hoje.</p>
-    <div class="barras">
-      <div class="bx"><div class="b"><span style="height:100%"></span></div><b>100%</b><br>1ª opção</div>
-      <div class="bx"><div class="b"><span style="height:75%"></span></div><b>75%</b><br>2ª opção</div>
-      <div class="bx"><div class="b"><span style="height:50%"></span></div><b>50%</b><br>3ª opção</div>
-      <div class="bx"><div class="b"><span style="height:25%"></span></div><b>25%</b><br>4ª opção</div>
-    </div>
-  </div>
-
-  <h3>Joias novas</h3>
-  <div class="grid g2">
-    <div class="card joia"><div class="gem f"></div><div><span class="tag t-sug">💡 Sugestão</span><h4>Fate</h4><p>Sorteia de novo <b>quais</b> são as opções do item.</p></div></div>
-    <div class="card joia"><div class="gem p"></div><div><span class="tag t-sug">💡 Sugestão</span><h4>Purity</h4><p><b>Remove</b> uma opção sorteada, para abrir espaço e tentar outra com a Life.</p></div></div>
-    <div class="card joia"><div class="gem se"></div><div><span class="tag t-sug">💡 Sugestão</span><h4>Seal</h4><p><b>Trava</b> uma opção boa para ela não mudar no próximo sorteio.</p></div></div>
-    <div class="card joia"><div class="gem a"></div><div><span class="tag t-sug">💡 Sugestão (opcional)</span><h4>Awakening</h4><p>Transforma um item comum em excellent com 1 opção.</p></div></div>
-  </div>
-  <p style="color:var(--mut);font-size:.9em;margin-top:8px">Os nomes são só sugestão. Como conseguir: drop de bosses e eventos, receitas na Chaos Machine usando as joias antigas (por exemplo, 10 Bless + 10 Soul + 1 Creation = 1 Fate) e recompensa de quests.</p>
-
-  <h3>Exemplo: um jogador montando a armadura dele</h3>
-  <div class="jornada">
-    <div class="passo"><div class="bol">1</div><div class="card"><b>Dropou</b> uma Dragon Armor excellent com 2 opções: vida e defesa.</div></div>
-    <div class="passo"><div class="bol">2</div><div class="card">Usou <b>Bless e Soul</b> até +13, igual a hoje.</div></div>
-    <div class="passo"><div class="bol">3</div><div class="card">Usou <b>Life</b> (50% de chance) e ganhou a 3ª opção: redução de dano.</div></div>
-    <div class="passo"><div class="bol">4</div><div class="card">A defesa saiu +7% numa faixa de 6 a 15. Usou <b>Harmony</b> para sortear de novo e tirou +12%.</div></div>
-    <div class="passo"><div class="bol">5</div><div class="card">Tentou a 4ª opção com <b>Life</b> (25%) e falhou. Vai juntar mais joias. <b>A armadura é dele, construída aos poucos.</b></div></div>
-  </div>
-
-  <div class="opiniao" data-sec="joias"></div>
+<!-- ================= 5 OUTROS SISTEMAS ================= -->
+<section id="outros">
+  <div class="num">PARTE 5</div>
+  <h2>Harmony, Refinaria, 380, Lucky, Socket e os outros</h2>
+  <p class="lead">Todos os outros sistemas de item que existem hoje, e o que acontece com cada um.</p>
+  <div class="scroll"><table class="tb">
+    <tr><th style="width:16%">Sistema</th><th style="width:42%">Hoje</th><th>Novo</th></tr>
+    <tr><td><b>Jewel of Harmony</b></td><td>Adiciona uma opção de reforço (arma: 10 tipos; cajado: 8; armadura: 8), que sobe de nível junto com o item até +13. Chance de 50%. <b>Não funciona</b> em ancient, socket e Lucky.</td><td><span class="tag t-ok">Combinado</span> Passa a <b>sortear de novo os valores</b> das opções excellent, sem trocar quais são. Vira uma das joias mais importantes.<br><span class="tag t-ab">Falta decidir</span> O que acontece com as opções de Harmony que os itens já têm.</td></tr>
+    <tr><td><b>Refinaria</b> (Gemstone, Refining Stones)</td><td>Gemstone vira Jewel of Harmony (100%). As Refining Stones sobem o nível da opção de Harmony: Lower 50%, Higher 70%. Existe também mix para remover a opção.</td><td><span class="tag t-ok">Combinado</span> A Refinaria continua produzindo Harmony.<br><span class="tag t-sug">Sugestão</span> As Refining Stones passam a <b>melhorar o valor de uma opção</b> dentro da faixa (Lower: pouco, 50%; Higher: mais, 70%). Assim a Refinaria e os eventos continuam fazendo sentido.</td></tr>
+    <tr><td><b>Opção 380</b></td><td>Itens de 380 ganham opções de PvP: taxa de ataque +10, dano +200, taxa de defesa +10, HP +200, SD +700 e outras. Mix de 40% ou 60%.</td><td><span class="tag t-sug">Sugestão</span> Manter como está na primeira fase e decidir depois, com o simulador, se ela continua ou vira opção excellent.</td></tr>
+    <tr><td><b>Lucky</b></td><td>11 sets de armadura inteira, que não podem ser negociados e têm tabela de chances própria.</td><td><span class="tag t-sug">Sugestão</span> Continuam. Eles já seguem a regra nova de ancient.</td></tr>
+    <tr><td><b>Socket</b></td><td><b>Ainda está ligado</b>: 106 tipos de item, só caem nos mapas 57 e 58. Seeds e spheres.</td><td><span class="tag t-ok">Combinado</span> <b>Sai do jogo.</b> Desligar o drop desses mapas e a Jewel of Socket custom.</td></tr>
+    <tr><td><b>Asas</b></td><td>Opções excellent próprias por tipo de asa. Na Life, a asa sorteia qual será a opção adicional. Asa ancient ("Blue") +5%.</td><td><span class="tag t-sug">Sugestão</span> Opções iguais a hoje, com faixa de valor. Asa ancient vira ressonante.</td></tr>
+    <tr><td><b>Anéis e pingentes</b> (stats custom)</td><td>Ganham defesa ou ataque base por nível, com teto.</td><td><span class="tag t-sug">Sugestão</span> Continua.</td></tr>
+    <tr><td><b>Pets</b></td><td>Mexem direto no dano: Satan +30%, Demon +40%, Angel −20%, Maria −30%...</td><td><span class="tag t-sug">Sugestão</span> Os números entram no novo cálculo de dano (Parte 11), somando em vez de multiplicar.</td></tr>
+  </table></div>
+  <div class="opiniao" data-sec="outros"></div>
 </section>
 
-<!-- ============ 4. ÚNICOS ============ -->
-<section id="unicos">
-  <div class="num">PARTE 4</div>
-  <h2>Itens únicos</h2>
-  <p class="lead">Se dá para montar qualquer item com joias, qual a graça do único? <b>As joias mexem nos números; o único muda o jeito de jogar.</b></p>
-  <div class="vs">
-    <div class="card">
-      <div class="rot" style="color:var(--green)">Item montado com joias</div>
-      <div class="itemtip" style="margin-top:10px">
-        <div class="nm c-exc">Excellent Lightning Sword +15</div><hr>
-        <div class="ln c-exc">+30% de dano</div>
-        <div class="ln c-exc">+10% de crítico</div>
-        <div class="ln c-exc">+15% de velocidade</div>
-        <div class="ln c-exc">+80 de vida</div>
-      </div>
-      <p style="margin-top:10px;text-align:center">Mais forte em <b>números</b>.</p>
-    </div>
-    <div class="card">
-      <div class="rot" style="color:#ff9a3c">Item único</div>
-      <div class="itemtip" style="margin-top:10px">
-        <div class="nm c-uni">Lâmina de Kundun +15</div>
-        <div class="ln c-mut">Cai só do Kundun</div><hr>
-        <div class="ln c-base">+100 a 200 de dano físico</div>
-        <div class="ln c-uni">Ao matar, o inimigo explode e causa dano em área</div>
-      </div>
-      <p style="margin-top:10px;text-align:center">Tem um <b>efeito</b> que nenhuma joia dá.</p>
-    </div>
-  </div>
-  <div class="card" style="margin-top:14px">
-    <div class="st"><span class="tag t-ok">✔ Combinado</span><div><b>Efeito especial</b> que muda o jeito de jogar.</div></div>
-    <div class="st"><span class="tag t-ok">✔ Combinado</span><div><b>Não aceita Life, Harmony nem as joias novas.</b> O efeito é fixo, e é isso que o torna único. Bless e Soul valem normalmente.</div></div>
-    <div class="st"><span class="tag t-ok">✔ Combinado</span><div><b>Cada único cai de um lugar certo</b> (um boss ou evento), para o jogador saber onde farmar.</div></div>
-    <div class="st"><span class="tag t-ab">❓ Falta decidir</span><div>A lista de únicos e os efeitos. Eu faço o rascunho depois que o resto estiver fechado.</div></div>
-  </div>
+<!-- ================= 6 JOIAS CUSTOM E NOVAS ================= -->
+<section id="custom">
+  <div class="num">PARTE 6</div>
+  <h2>As joias custom que já existem e as novas</h2>
+  <p class="lead">O jogo já tem várias joias custom, todas com 100% de chance. Algumas fazem parte do que a proposta precisa, outras se sobrepõem a ela. Proposta para cada uma:</p>
+  <div class="scroll"><table class="tb">
+    <tr><th style="width:20%">Joia</th><th style="width:36%">Hoje</th><th>Novo</th></tr>
+    <tr><td><b>Jewel of Excellent</b></td><td>+1 opção excellent sorteada, até 6. Também funciona em item comum.</td><td><span class="tag t-sug">Sugestão</span> Passa a <b>só transformar item comum em excellent</b> com 1 opção. A Life cuida das opções seguintes.</td></tr>
+    <tr><td><b>Ancient 1 e Ancient 2</b></td><td>Transformam o item no set A ou no set B, com +5.</td><td><span class="tag t-sug">Sugestão</span> Viram uma só <b>Jewel of Ancient</b>, já que cada base vai ter um set só.</td></tr>
+    <tr><td><b>Additional</b></td><td>Leva a opção adicional direto a +28.</td><td><span class="tag t-sug">Sugestão</span> Sai, porque a opção adicional vira uma opção excellent.</td></tr>
+    <tr><td><b>Socket</b></td><td>+1 socket vazio.</td><td><span class="tag t-ok">Combinado</span> Sai junto com o socket.</td></tr>
+    <tr><td><b>Level, Skill e Luck</b></td><td>Level: item vai direto a +13. Skill e Luck: adicionam a opção.</td><td><span class="tag t-ab">Falta decidir</span> Continuam como estão?</td></tr>
+    <tr><td><b>Full</b></td><td>Tudo de uma vez: +13, Skill, Luck, +28 e 6 excellent.</td><td><span class="tag t-ab">Falta decidir</span> Continua (por exemplo, só para evento ou GM) ou sai?</td></tr>
+    <tr><td><b>Jewel of Store</b></td><td>Pacotes e banco de joias.</td><td><span class="tag t-sug">Sugestão</span> Continua, e ganha as joias novas.</td></tr>
+  </table></div>
 
+  <h3>Joias novas <span class="tag t-sug">sugestão</span></h3>
+  <div class="grid g3">
+    <div class="card"><h4>🔄 Fate</h4><p>Sorteia de novo <b>quais</b> são as opções do item, mantendo a quantidade.</p></div>
+    <div class="card"><h4>🧹 Purity</h4><p><b>Remove</b> uma opção sorteada, para abrir espaço e tentar outra com a Life.</p></div>
+    <div class="card"><h4>🔒 Seal</h4><p><b>Trava</b> uma opção boa para ela não mudar no próximo sorteio.</p></div>
+  </div>
+  <p style="color:var(--mut);font-size:.9em;margin-top:10px">Os nomes são só sugestão. Como conseguir: drop de bosses e eventos, receitas na Chaos Machine usando as joias antigas e recompensa de quests. A ideia da "Awakening" foi retirada, porque a Jewel of Excellent já faz esse papel.</p>
+
+  <h3>Exemplo: um jogador montando a armadura dele</h3>
+  <div class="tl">
+    <div class="et" data-n="1"><div class="card"><b>Dropou</b> uma Dragon Armor comum e usou <b>Jewel of Excellent</b>: agora ela é excellent com 1 opção (HP máx +4%).</div></div>
+    <div class="et" data-n="2"><div class="card">Usou <b>Bless e Soul</b> até +9 e a <b>Chaos Machine</b> até +13, igual a hoje.</div></div>
+    <div class="et" data-n="3"><div class="card">Usou <b>Life</b> (80%) e ganhou a 2ª opção: Redução de dano +2% <span style="color:var(--mut)">[2–5]</span>. O valor saiu baixo.</div></div>
+    <div class="et" data-n="4"><div class="card">Usou <b>Harmony</b> para sortear os valores de novo: a redução de dano foi para +5%.</div></div>
+    <div class="et" data-n="5"><div class="card">Tentou a 3ª opção com <b>Life</b> (60%) e falhou. Vai juntar mais joias. <b>A armadura é dele, construída aos poucos.</b></div></div>
+  </div>
+  <div class="opiniao" data-sec="custom"></div>
+</section>
+
+<!-- ================= 7 ÚNICOS ================= -->
+<section id="unicos">
+  <div class="num">PARTE 7</div>
+  <h2>Itens únicos (novo)</h2>
+  <p class="lead">As joias mexem nos <b>números</b>. O único traz um <b>efeito</b> que muda o jeito de jogar.</p>
+  <div class="tips">
+    <div class="tipbox">
+      <div class="mt" style="--acc:#E74C3C">
+        <div class="dia"></div>
+        <div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
+        <div class="ic">🗡️</div>
+        <div class="nm c-or">Lâmina de Kundun</div>
+        <div class="cards"><div class="cd" style="color:#E8A078"><small>DANO</small><b>180 - 240</b></div><div class="cd" style="color:#E5C76B"><small>VELOCIDADE</small><b>40</b></div></div>
+        <div class="sc"><span>SCORE</span><b>440</b></div>
+        <div class="sep"></div>
+        <div class="l c-gy">Item único · cai só do Kundun</div>
+        <div class="gap"></div>
+        <div class="l c-bl">Luck (taxa de dano crítico +5%)</div>
+        <div class="band c-or">Efeito único</div>
+        <div class="l c-or">Ao matar, o inimigo explode e causa dano em área</div>
+      </div>
+      <div class="tipcap"><span class="tag t-sug">Novo</span> exemplo</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="st"><span class="tag t-ok">Combinado</span><div><b>Efeito especial</b> que nenhuma opção excellent dá.</div></div>
+    <div class="st"><span class="tag t-ok">Combinado</span><div><b>Não aceita Life, Harmony nem as joias novas.</b> Bless, Soul e Chaos Machine valem normalmente.</div></div>
+    <div class="st"><span class="tag t-ok">Combinado</span><div><b>Cada único cai de um boss ou evento certo</b>, para o jogador saber onde farmar.</div></div>
+    <div class="st"><span class="tag t-ab">Falta decidir</span><div>A lista de únicos e os efeitos. O rascunho vem depois que o resto estiver fechado.</div></div>
+  </div>
   <div class="opiniao" data-sec="unicos"></div>
 </section>
 
-<!-- ============ 5. ÁRVORE ============ -->
+<!-- ================= 8 SCORE ================= -->
+<section id="score">
+  <div class="num">PARTE 8</div>
+  <h2>Score de itens</h2>
+  <div class="vs">
+    <div class="lado hoje"><div class="rot">Hoje</div>
+      <p style="color:#c9d2df;font-size:.95em;margin:0 0 8px"><b>Score do item = base + estado + nível + opções</b> (+ harmony e socket)</p>
+      <ul class="lista">
+        <li><b>Base:</b> pelo nível exigido do item (90 a 180) ou pelo tipo de asa ou montaria.</li>
+        <li><b>Estado:</b> excellent +30, ancient +70.</li>
+        <li><b>Nível:</b> +0 vale 0 e +13 vale 92.</li>
+        <li><b>Opções:</b> [Normal] 3, [Incomum] 8, [Raro] 16, [Épico] 28, [Lendário] 40. Luck +16, opção 380 +16.</li>
+        <li><b>Não conta:</b> o bônus do set, o set completo e o +5/+10 do ancient.</li>
+        <li>Calculado <b>só no jogo de cada um</b>, não no servidor. Hoje não serve para ranking nem PvP.</li>
+      </ul>
+      <div class="rankchips"><span style="color:#9A9A9A">E</span><span style="color:#4CAF50">D</span><span style="color:#3B82F6">C</span><span style="color:#9B59B6">B</span><span style="color:#E6A23C">A</span><span style="color:#E74C3C">S</span><span style="color:#FFD700">SS 500+</span></div>
+      <p style="color:var(--mut);font-size:.85em;margin:0">O personagem também tem rank, pela soma dos itens equipados (até SS com 5.600).</p>
+    </div>
+    <div class="lado novo"><div class="rot">Novo</div>
+      <ul class="lista">
+        <li><span class="tag t-sug">Sugestão</span> <b>Mesma ideia e mesmos ranks</b>, para o jogador não estranhar.</li>
+        <li><span class="tag t-sug">Sugestão</span> As opções passam a contar <b>pelo valor dentro da faixa</b>: um +5% numa faixa de [2–5] vale mais que um +2%.</li>
+        <li><span class="tag t-sug">Sugestão</span> Passam a contar a <b>linha ancient</b> de cada peça, o <b>set completo</b> e os <b>itens únicos</b>.</li>
+        <li><span class="tag t-sug">Sugestão</span> Socket sai da conta, e Harmony sai como opção própria.</li>
+        <li><span class="tag t-ab">Falta decidir</span> O score vai servir para ranking ou para formar partidas de PvP? Se sim, precisa ser calculado no servidor, para ninguém conseguir trapacear.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="opiniao" data-sec="score"></div>
+</section>
+
+<!-- ================= 9 ÁRVORE ================= -->
 <section id="arvore">
-  <div class="num">PARTE 5</div>
+  <div class="num">PARTE 9</div>
   <h2>Árvore de habilidades e ascensão</h2>
-  <p class="lead">É aqui que dois personagens da mesma classe ficam <b>diferentes de verdade</b>. Cada ponto gasto na árvore é uma escolha.</p>
-  <div class="card" style="padding:10px">
-  <svg viewBox="0 0 600 420" width="100%" role="img" aria-label="Desenho da árvore">
-    <defs>
-      <radialGradient id="cg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#5a4416"/><stop offset="100%" stop-color="#1a1407" stop-opacity="0"/></radialGradient>
-    </defs>
-    <circle cx="300" cy="210" r="120" fill="url(#cg)"/>
-    <g stroke="#2f3a4f" stroke-width="3">
-      <line x1="300" y1="210" x2="300" y2="60"/><line x1="300" y1="210" x2="455" y2="150"/><line x1="300" y1="210" x2="410" y2="345"/>
-      <line x1="300" y1="210" x2="190" y2="345"/><line x1="300" y1="210" x2="145" y2="150"/>
-    </g>
-    <g fill="#5aa2ff">
-      <circle cx="300" cy="60" r="7"/><circle cx="300" cy="95" r="7"/><circle cx="300" cy="125" r="7"/>
-      <circle cx="455" cy="150" r="7"/><circle cx="420" cy="163" r="7"/><circle cx="388" cy="176" r="7"/>
-      <circle cx="410" cy="345" r="7"/><circle cx="385" cy="314" r="7"/><circle cx="360" cy="283" r="7"/>
-      <circle cx="190" cy="345" r="7"/><circle cx="215" cy="314" r="7"/><circle cx="240" cy="283" r="7"/>
-      <circle cx="145" cy="150" r="7"/><circle cx="180" cy="163" r="7"/><circle cx="212" cy="176" r="7"/>
-    </g>
-    <circle cx="300" cy="210" r="62" fill="none" stroke="#e8b84a" stroke-width="2" stroke-dasharray="5 6"/>
-    <g fill="#ffd77a" stroke="#fff3cf" stroke-width="1.5">
-      <polygon points="300,170 309,182 300,194 291,182"/><polygon points="338,198 347,210 338,222 329,210"/>
-      <polygon points="300,226 309,238 300,250 291,238"/><polygon points="262,198 271,210 262,222 253,210"/>
-      <polygon points="300,198 308,210 300,222 292,210"/>
-    </g>
-    <g font-size="15" font-weight="700" fill="#e9edf3" text-anchor="middle">
-      <text x="300" y="40">BK</text><text x="500" y="146">DW</text><text x="440" y="378">Elf</text><text x="160" y="378">MG</text><text x="100" y="146">DL</text>
-    </g>
-    <text x="300" y="326" font-size="13" font-weight="600" fill="#ffd77a" text-anchor="middle">Centro: ascensão</text>
+  <div class="vs">
+    <div class="lado hoje"><div class="rot">Hoje</div>
+      <ul class="lista">
+        <li>O personagem é definido só por <b>atributos, itens e reset</b>.</li>
+        <li>Existe a janela da <b>árvore de maestria</b> (tecla A), com as skills de maestria do Mega.</li>
+        <li>Na configuração de servidor que eu tenho, o <b>nível de maestria está desligado</b> (preso no 400). Vou confirmar na etapa 0.</li>
+      </ul>
+    </div>
+    <div class="lado novo"><div class="rot">Novo</div>
+      <ul class="lista">
+        <li><span class="tag t-ok">Combinado</span> <b>Uma árvore de habilidades</b>, sem regras complicadas.</li>
+        <li><span class="tag t-ok">Combinado</span> O <b>centro da árvore</b> só abre com <b>pontos de ascensão</b>, que vêm <b>só de quests</b>.</li>
+        <li><span class="tag t-sug">Sugestão</span> Uma árvore só para todas as classes, cada uma começando no seu canto.</li>
+        <li><span class="tag t-sug">Sugestão</span> Pontos de ascensão com limite (exemplo: 20), para todo mundo completar com o tempo.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:14px;padding:10px">
+  <svg viewBox="0 0 600 400" width="100%" role="img" aria-label="Desenho da árvore">
+    <defs><radialGradient id="cg"><stop offset="0%" stop-color="#5a4416"/><stop offset="100%" stop-color="#1a1407" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="300" cy="200" r="120" fill="url(#cg)"/>
+    <g stroke="#2f3a4f" stroke-width="3"><line x1="300" y1="200" x2="300" y2="50"/><line x1="300" y1="200" x2="455" y2="140"/><line x1="300" y1="200" x2="410" y2="335"/><line x1="300" y1="200" x2="190" y2="335"/><line x1="300" y1="200" x2="145" y2="140"/></g>
+    <g fill="#5aa2ff"><circle cx="300" cy="50" r="7"/><circle cx="300" cy="85" r="7"/><circle cx="300" cy="115" r="7"/><circle cx="455" cy="140" r="7"/><circle cx="420" cy="153" r="7"/><circle cx="388" cy="166" r="7"/><circle cx="410" cy="335" r="7"/><circle cx="385" cy="304" r="7"/><circle cx="360" cy="273" r="7"/><circle cx="190" cy="335" r="7"/><circle cx="215" cy="304" r="7"/><circle cx="240" cy="273" r="7"/><circle cx="145" cy="140" r="7"/><circle cx="180" cy="153" r="7"/><circle cx="212" cy="166" r="7"/></g>
+    <circle cx="300" cy="200" r="62" fill="none" stroke="#e8b84a" stroke-width="2" stroke-dasharray="5 6"/>
+    <g fill="#ffd77a" stroke="#fff3cf" stroke-width="1.5"><polygon points="300,160 309,172 300,184 291,172"/><polygon points="338,188 347,200 338,212 329,200"/><polygon points="300,216 309,228 300,240 291,228"/><polygon points="262,188 271,200 262,212 253,200"/><polygon points="300,188 308,200 300,212 292,200"/></g>
+    <g font-size="15" font-weight="700" fill="#e9edf3" text-anchor="middle"><text x="300" y="30">BK</text><text x="500" y="136">DW</text><text x="440" y="368">Elf</text><text x="160" y="368">MG</text><text x="100" y="136">DL</text></g>
+    <text x="300" y="318" font-size="13" font-weight="600" fill="#ffd77a" text-anchor="middle">Centro: ascensão</text>
   </svg>
-  <div class="legp" style="margin-bottom:6px"><span><i style="background:#5aa2ff;border-radius:50%"></i>Pontos normais (nível e reset)</span><span><i style="background:#ffd77a"></i>Pontos de ascensão (só por quests)</span></div>
-  <p style="text-align:center;color:var(--mut);font-size:.85em;margin:0">Desenho ilustrativo, com 5 classes de exemplo.</p>
+  <div class="legp"><span><i style="background:#5aa2ff;border-radius:50%"></i>Pontos normais (nível e reset)</span><span><i style="background:#ffd77a"></i>Pontos de ascensão (só por quests)</span></div>
   </div>
-
-  <div class="card" style="margin-top:14px">
-    <div class="st"><span class="tag t-ok">✔ Combinado</span><div><b>Uma árvore de habilidades</b>, sem regras complicadas.</div></div>
-    <div class="st"><span class="tag t-ok">✔ Combinado</span><div><b>O centro da árvore só abre com pontos de ascensão</b>, e esses pontos <b>só vêm de quests</b>. É lá que ficam os nós mais fortes.</div></div>
-    <div class="st"><span class="tag t-sug">💡 Sugestão</span><div><b>Uma árvore só para todas as classes</b>, cada uma começando no seu canto. Todas podem chegar ao centro, cada uma pelo seu caminho.</div></div>
-    <div class="st"><span class="tag t-sug">💡 Sugestão</span><div><b>Pontos de ascensão com limite</b> (exemplo: 20 no total). Com o tempo todo mundo completa, e o jogador novo tem um objetivo claro, sem ficar para sempre atrás dos antigos.</div></div>
-    <div class="st"><span class="tag t-ab">❓ Falta decidir</span><div>O que acontece com a <b>árvore de maestria atual (tecla A)</b>, e <b>quais quests</b> dão ascensão.</div></div>
-  </div>
-
   <h3>Exemplo: dois BKs com os mesmos resets</h3>
   <div class="vs">
-    <div class="card"><div class="rot" style="color:var(--red)">BK Crítico</div><ul class="lista"><li>Árvore: ramo de crítico e velocidade</li><li>Itens: opções de crítico</li><li><b>No PvP:</b> mata rápido, mas morre rápido</li></ul></div>
-    <div class="card"><div class="rot" style="color:var(--blue)">BK Tanque</div><ul class="lista"><li>Árvore: ramo de vida e defesa</li><li>Itens: opções de vida e redução de dano</li><li><b>No PvP:</b> demora para matar, mas quase não morre</li></ul></div>
+    <div class="card"><b style="color:#ff8a8a">BK Crítico</b><ul class="lista"><li>Árvore: ramo de crítico e velocidade</li><li>Itens: opções de crítico</li><li><b>No PvP:</b> mata rápido, mas morre rápido</li></ul></div>
+    <div class="card"><b style="color:#8ab8ff">BK Tanque</b><ul class="lista"><li>Árvore: ramo de vida e defesa</li><li>Itens: opções de vida e redução de dano</li><li><b>No PvP:</b> demora para matar, mas quase não morre</li></ul></div>
   </div>
-
   <div class="opiniao" data-sec="arvore"></div>
 </section>
 
-<!-- ============ 6. ATRIBUTOS ============ -->
+<!-- ================= 10 ATRIBUTOS ================= -->
 <section id="atributos">
-  <div class="num">PARTE 6</div>
+  <div class="num">PARTE 10</div>
   <h2>Atributos e resets</h2>
-  <p class="lead">Hoje cada reset dá pontos para colocar em Força, Agilidade, Vitalidade e Energia, e isso cresce sem limite. Existem dois caminhos:</p>
   <div class="vs">
-    <div class="card" style="border-color:#7a5a16">
-      <span class="tag t-sug">💡 Recomendado</span>
-      <h4>Caminho B: manter a distribuição</h4>
+    <div class="lado hoje"><div class="rot">Hoje</div>
       <ul class="lista">
-        <li>O jogador continua distribuindo pontos, como sempre fez no MU.</li>
-        <li>Os atributos <b>rendem menos depois de um certo ponto</b>, então 50 resets não deixam ninguém 50 vezes mais forte.</li>
-        <li>Cada nível ou reset também dá <b>pontos de árvore</b>.</li>
+        <li><b>180 pontos por reset</b> (210 nas contas VIP), além de 5 ou 7 por nível.</li>
+        <li><b>Teto de 32.767 por atributo.</b> Com uns 180 resets o atributo principal já chega no máximo.</li>
+        <li>A partir daí, quem tem mais reset só fica mais forte porque a <b>tabela de PvP</b> muda de faixa. É um poder que não vem do personagem.</li>
+        <li>Cada classe usa os atributos de um jeito: dano do BK = Força÷8 a Força÷4, defesa do BK = Agilidade÷3, defesa da Elf = Agilidade÷10, HP do BK = 3 por ponto de Vitalidade (os outros, 2).</li>
+        <li>Master Reset com 400 resets: dá 5.000 pontos.</li>
       </ul>
-      <p style="margin-top:8px"><b>Resumo:</b> o atributo é a base, e a árvore é a build.</p>
     </div>
-    <div class="card">
-      <span class="tag t-ab">Alternativa</span>
-      <h4>Caminho A: igual ao Path of Exile</h4>
+    <div class="lado novo"><div class="rot">Novo · dois caminhos</div>
+      <p style="margin:0 0 6px"><span class="tag t-sug">Recomendado</span> <b>Caminho B: manter a distribuição</b></p>
       <ul class="lista">
-        <li>Acaba a distribuição manual de pontos.</li>
-        <li>Os atributos vêm <b>só da árvore e dos itens</b>.</li>
-        <li>Muda mais a cara do MU.</li>
+        <li>O jogador continua distribuindo pontos, como sempre fez.</li>
+        <li>Os atributos rendem <b>cada vez menos depois de um certo ponto</b>, em curva suave, sem salto entre faixas.</li>
+        <li>Cada nível ou reset também dá <b>pontos de árvore</b>.</li>
+        <li><b>Os atributos valem igual para todas as classes.</b> A diferença entre as classes fica nas skills e na árvore.</li>
       </ul>
+      <p style="margin:12px 0 6px"><span class="tag t-ab">Alternativa</span> <b>Caminho A: igual ao Path of Exile</b></p>
+      <ul class="lista"><li>Acaba a distribuição manual. Os atributos vêm só da árvore e dos itens. Muda mais a cara do MU.</li></ul>
     </div>
   </div>
-
   <div class="opiniao" data-sec="atributos"></div>
 </section>
 
-<!-- ============ 7. DANO ============ -->
+<!-- ================= 11 DANO ================= -->
 <section id="dano">
-  <div class="num">PARTE 7</div>
+  <div class="num">PARTE 11</div>
   <h2>O dano e o PvP</h2>
-  <p class="lead">A grande virada é <b>somar em vez de multiplicar</b>. Veja a diferença com os mesmos 4 bônus de +50%:</p>
-  <div class="conta">
-    <div class="card hoje" style="border-color:#5a2a2a">
-      <div class="rot" style="color:var(--red)">Hoje: multiplica</div>
-      <div class="linha-conta"><span>Dano base</span><b>1.000</b></div>
-      <div class="linha-conta"><span>× 1,5 (atributo)</span><b>1.500</b></div>
-      <div class="linha-conta"><span>× 1,5 (excellent)</span><b>2.250</b></div>
-      <div class="linha-conta"><span>× 1,5 (ancient)</span><b>3.375</b></div>
-      <div class="linha-conta"><span>× 1,5 (asa)</span><b>5.062</b></div>
-      <div class="res" style="color:var(--red)">5.062 (5 vezes mais)</div>
+  <h3>Hoje: o caminho de um golpe</h3>
+  <div class="cadeia">
+    <span>Dano dos atributos + arma</span><i>→</i><span>crítico / excellent ×1,2</span><i>→</i><span>− defesa (só metade no PvP)</span><i>→</i><span>× redução %</span><i>→</i><span>× asa de quem bate</span><i>→</i><span>× asa de quem apanha</span><i>→</i><span>× pets</span><i>→</i><span>× multiplicador da classe (até ×5)</span><i>→</i><span>× taxa da skill</span><i>→</i><span>× duplo / triplo</span><i>→</i><span>× geral (faixa)</span><i>→</i><span>× classe (faixa)</span><i>→</i><span>× confronto (faixa)</span><i>→</i><span>× duelo / evento</span><i>→</i><span>82% no SD, 18% no HP</span>
+  </div>
+
+  <h3>Exemplo real com os números do jogo</h3>
+  <p style="color:#c9d2df;font-size:.95em">BK com 500 resets (30.000 de Força, 5.000 de Energia, asa 3ª +15) dando Death Stab num DW (5.000 de Agilidade, asa 3ª +15):</p>
+  <div class="scroll"><table class="tb">
+    <tr><th>Passo</th><th>Conta</th><th>Dano</th></tr>
+    <tr><td>Dano médio do BK</td><td>Força÷8 a Força÷4 + arma</td><td>5.850</td></tr>
+    <tr><td>Defesa do DW</td><td>1.650, cortada pela metade no PvP: −825</td><td>5.025 <span style="color:var(--mut)">(a defesa tirou só 14%)</span></td></tr>
+    <tr><td>Asa do BK</td><td>× 169%</td><td>8.492</td></tr>
+    <tr><td>Asa do DW</td><td>× 31%</td><td>2.632</td></tr>
+    <tr><td>Multiplicador do BK pela Energia</td><td>× 5 (já no teto)</td><td>13.162</td></tr>
+    <tr><td>Death Stab</td><td>× 122%</td><td>16.058</td></tr>
+    <tr><td>Tabela: classe BK na faixa 450–549</td><td>× 114%</td><td>18.306</td></tr>
+    <tr><td>Tabela: BK contra DW na faixa</td><td>× 122%</td><td><b>≈ 22.333</b></td></tr>
+  </table></div>
+  <p style="color:var(--mut);font-size:.9em">Se o golpe sair excellent e com dano duplo, fica por volta de <b>3 vezes</b> isso.</p>
+
+  <h3>Hoje: a tabela de balanceamento (só a parte "classe", % do dano)</h3>
+  <div class="scroll"><table class="tb" style="text-align:center">
+    <tr><th>Resets</th><th>DW</th><th>BK</th><th>Elf</th><th>MG</th><th>DL</th></tr>
+    <tr><td>0–99</td><td>145</td><td>98</td><td>132</td><td>90</td><td>76</td></tr>
+    <tr><td>200–299</td><td>128</td><td>94</td><td>114</td><td>116</td><td>96</td></tr>
+    <tr><td>450–549</td><td>114</td><td>114</td><td>95</td><td>102</td><td>112</td></tr>
+    <tr><td>700+</td><td>112</td><td>122</td><td>90</td><td>100</td><td>118</td></tr>
+  </table></div>
+  <div class="alerta">Além desta tabela existe a de <b>confronto</b> (cada classe contra cada classe, em cada faixa). Na faixa mais alta, <b>DL contra Elf está em 20%</b>, enquanto os vizinhos estão entre 80% e 96%. Parece erro de digitação de 120%. Vale corrigir mesmo antes do sistema novo.</div>
+
+  <h3>Hoje x novo</h3>
+  <div class="vs">
+    <div class="lado hoje"><div class="rot">Hoje</div>
+      <div class="cadeia"><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span><span>×</span></div>
+      <ul class="lista">
+        <li>Mais de 15 multiplicações, e cada classe com uma conta diferente.</li>
+        <li>Uns <b>240 números</b> de tabela tentando igualar as classes por faixa de reset.</li>
+        <li>A defesa quase não conta, e asa e pet decidem a luta.</li>
+        <li>A sorte multiplica o dano por até 3.</li>
+        <li>Mexer em um número quebra outro.</li>
+      </ul>
     </div>
-    <div class="card novo" style="border-color:#1c6b4b">
-      <div class="rot" style="color:var(--green)">Novo: soma</div>
-      <div class="linha-conta"><span>Dano base</span><b>1.000</b></div>
-      <div class="linha-conta"><span>+50% atributo</span><b>+50%</b></div>
-      <div class="linha-conta"><span>+50% excellent</span><b>+50%</b></div>
-      <div class="linha-conta"><span>+50% ancient</span><b>+50%</b></div>
-      <div class="linha-conta"><span>+50% asa</span><b>= +200%</b></div>
-      <div class="res" style="color:var(--green)">3.000 (3 vezes mais)</div>
+    <div class="lado novo"><div class="rot">Novo</div>
+      <div class="cadeia ok"><span>dano base</span><i>+</i><span>soma dos bônus %</span><i>→</i><span>crítico</span><i>→</i><span>defesa %</span><i>→</i><span>fator PvP</span></div>
+      <ul class="lista">
+        <li><b>Uma conta só para todas as classes.</b> A maioria dos bônus <b>soma</b>.</li>
+        <li><b>Defesa em %, com retorno decrescente:</b> passa a contar de verdade, sem nunca zerar o dano.</li>
+        <li><b>Crítico com valor fixo e com teto</b>, sem duplo e triplo juntos.</li>
+        <li><b>Umas 20 a 30 alavancas</b>, cada uma fazendo uma coisa só.</li>
+        <li>Curva suave por reset, <b>sem tabela por faixa</b>.</li>
+      </ul>
     </div>
   </div>
-  <p style="color:var(--mut);font-size:.92em;margin-top:10px">Com 4 bônus a diferença já é grande. No jogo real, com 10 ou 15 bônus, o sistema de hoje fica impossível de controlar, e o novo continua previsível.</p>
 
-  <div class="grid g3" style="margin-top:14px">
-    <div class="card"><div class="ico">🛡️</div><h4>Defesa que não quebra</h4><p>A defesa reduz cada vez menos quanto mais você tem. <b>Nunca zera o dano</b> e <b>nunca deixa matar de um golpe só</b>.</p></div>
-    <div class="card"><div class="ico">⏱️</div><h4>Meta de tempo no PvP</h4><p>Exemplo: entre builds do mesmo nível, uma luta leva <b>de 5 a 10 segundos</b>. A gente acerta isso num simulador antes de colocar no jogo.</p></div>
-    <div class="card"><div class="ico">🔥</div><h4>Tipos de dano</h4><p>Físico, fogo, gelo, raio e veneno, cada um com resistência. Cria "contra-build". <span class="tag t-ab">❓ Falta decidir</span></p></div>
+  <h3>Por que balancear vira outra coisa</h3>
+  <div class="vs">
+    <div class="lado hoje"><div class="rot">Hoje</div>
+      <p>Todo personagem da mesma classe é igual: só muda item e reset. Balancear é <b>igualar uma classe contra a outra em cada faixa de reset</b>. Se o BK de 500 resets bate mais que o DW de 500 resets, não tem saída, e a tabela tenta remendar.</p>
+    </div>
+    <div class="lado novo"><div class="rot">Novo</div>
+      <p>Cada classe tem <b>várias builds</b>. O objetivo passa a ser:</p>
+      <ul class="lista">
+        <li><b>Nenhuma build dominar todas as outras.</b></li>
+        <li><b>Toda classe ter builds que funcionam.</b></li>
+        <li><b>Vantagem e desvantagem são normais, desde que tenham resposta</b>, como pedra, papel e tesoura. O BK crítico perde do BK tanque e ganha de um DW de vida baixa.</li>
+        <li>O equilíbrio vem das <b>regras</b> (limites e retorno decrescente), não de uma tabela à mão.</li>
+      </ul>
+    </div>
   </div>
-  <div class="dica"><b>Com segurança:</b> o dano novo entra primeiro <b>só no PvP</b> (arena e duelo), com uma chave de liga e desliga. O PvE só muda depois de provado.</div>
-
+  <div class="dica"><b>Medir antes de mudar:</b> na etapa 0, eu monto um <b>simulador com as fórmulas de hoje</b>, exatamente as do servidor, e gero a tabela "classe contra classe, em cada faixa de reset": quantos golpes e quantos segundos para matar. Assim todos <b>veem em números</b> o quão desequilibrado está. Depois o mesmo simulador mostra o sistema novo lado a lado. Para isso preciso das <b>builds típicas</b> de cada classe (distribuição de pontos e equipamento por faixa de reset). Se puder, escreva no campo abaixo.</div>
+  <div class="dica"><b>Com segurança:</b> o dano novo entra primeiro <b>só no PvP</b> (arena e duelo), com chave de liga e desliga. O PvE só muda depois de provado.</div>
   <div class="opiniao" data-sec="dano"></div>
 </section>
 
-<!-- ============ 8. ETAPAS ============ -->
+<!-- ================= 12 ETAPAS ================= -->
 <section id="etapas">
-  <div class="num">PARTE 8</div>
+  <div class="num">PARTE 12</div>
   <h2>Como vamos fazer, por etapas</h2>
   <p class="lead">Nada vai para o jogo antes de ser aprovado e testado. Primeiro o papel, depois o simulador, e só então o código.</p>
   <div class="tl">
-    <div class="et" data-n="0"><div class="card"><b>Levantamento.</b> Ler como o jogo calcula o dano hoje, quais itens existem de fato e que quests temos. Só leitura, nada muda.</div></div>
-    <div class="et" data-n="1"><div class="card"><b>Regras e números no papel.</b> Todas as tabelas (opções, sets, joias, árvore) para a gente aprovar.</div></div>
-    <div class="et" data-n="2"><div class="card"><b>Simulador de builds.</b> Uma calculadora que coloca builds uma contra a outra. Os números são acertados aqui.</div></div>
+    <div class="et" data-n="0"><div class="card"><b>Medir o jogo de hoje.</b> Simulador com as fórmulas atuais, tabela "classe contra classe" e confirmação das configurações reais do servidor. Só leitura, nada muda.</div></div>
+    <div class="et" data-n="1"><div class="card"><b>Regras e números no papel:</b> opções e faixas, sets e nomes, joias e chances, árvore. A gente aprova cada tabela.</div></div>
+    <div class="et" data-n="2"><div class="card"><b>Simulador do sistema novo:</b> acertar os números até nenhum confronto ficar sem chance.</div></div>
     <div class="et" data-n="3"><div class="card"><b>Dano novo no servidor</b>, primeiro só no PvP, com chave de liga e desliga.</div></div>
-    <div class="et" data-n="4"><div class="card"><b>Ancients novos:</b> sets, linhas por peça, bônus do set completo e ressonantes.</div></div>
-    <div class="et" data-n="5"><div class="card"><b>Joias:</b> Life e Harmony com as funções novas, as joias novas e as receitas da Chaos Machine.</div></div>
-    <div class="et" data-n="6"><div class="card"><b>Árvore e ascensão:</b> a janela no jogo, os pontos e o salvamento.</div></div>
-    <div class="et" data-n="7"><div class="card"><b>Quests de ascensão.</b></div></div>
+    <div class="et" data-n="4"><div class="card"><b>Itens:</b> opções com faixa, ancients novos, ressonantes e descrição do item no jogo.</div></div>
+    <div class="et" data-n="5"><div class="card"><b>Joias:</b> Life, Harmony, Refining Stones, joias custom ajustadas, joias novas e receitas.</div></div>
+    <div class="et" data-n="6"><div class="card"><b>Score novo</b>, calculado no servidor se for usado em ranking ou PvP.</div></div>
+    <div class="et" data-n="7"><div class="card"><b>Árvore e ascensão:</b> janela no jogo, pontos e salvamento. Depois, as quests de ascensão.</div></div>
     <div class="et" data-n="8"><div class="card"><b>Itens únicos:</b> lista, efeitos e onde cada um cai.</div></div>
-    <div class="et" data-n="9"><div class="card"><b>Passagem dos personagens:</b> cada um recebe os pontos de volta para redistribuir, e os itens antigos são convertidos.</div></div>
+    <div class="et" data-n="9"><div class="card"><b>Passagem dos personagens e itens:</b> pontos devolvidos para redistribuir, e itens antigos convertidos (sets, harmony, socket, opção adicional).</div></div>
     <div class="et" data-n="10"><div class="card"><b>Teste com a equipe</b> e ajustes. Depois, a versão final vai para o servidor.</div></div>
   </div>
-
   <div class="opiniao" data-sec="etapas"></div>
 </section>
 
-<!-- ============ 9. DECIDIR ============ -->
+<!-- ================= 13 DECIDIR ================= -->
 <section id="decidir">
-  <div class="num">PARTE 9</div>
+  <div class="num">PARTE 13</div>
   <h2>O que falta decidir</h2>
-  <p class="lead">Escolha uma opção em cada pergunta (ou nenhuma, se não tiver opinião) e escreva o motivo se quiser. A opção marcada com ★ é a que eu recomendo.</p>
+  <p class="lead">Escolha uma opção em cada pergunta (ou deixe sem escolha, se não tiver opinião) e explique se quiser. A opção com ★ é a que eu recomendo.</p>
   <div id="perguntas"></div>
 </section>
-
 </main>
 
-<!-- ============ ENVIAR ============ -->
-<footer class="final" id="enviar">
-  <div class="wrap">
-    <h2>Terminou de ler?</h2>
-    <p class="lead" style="margin:0 auto">Seus comentários já estão salvos neste aparelho. Toque em <b>Copiar</b> e cole no WhatsApp do grupo.</p>
-    <div class="prog" id="prog"></div>
-    <div class="btns">
-      <button class="btn" id="copiar">📋 Copiar meus comentários</button>
-      <button class="btn sec" id="baixar">⬇️ Baixar em arquivo</button>
-      <button class="btn sec" id="limpar">🗑️ Apagar meus comentários</button>
-    </div>
+<footer class="final" id="enviar"><div class="wrap">
+  <h2>Terminou de ler?</h2>
+  <p class="lead" style="margin:0 auto">Seus comentários já estão salvos neste aparelho. Toque em <b>Copiar</b> e cole no WhatsApp do grupo.</p>
+  <div class="prog" id="prog"></div>
+  <div class="btns">
+    <button class="btn" id="copiar">📋 Copiar meus comentários</button>
+    <button class="btn sec" id="baixar">⬇️ Baixar em arquivo</button>
+    <button class="btn sec" id="limpar">🗑️ Apagar meus comentários</button>
   </div>
-</footer>
+</div></footer>
 <div class="toast" id="toast"></div>
 
 <script>
-const SECOES={porque:"Por que mudar",item:"Como o item funciona",ancient:"Ancients",joias:"Joias",unicos:"Itens únicos",arvore:"Árvore e ascensão",atributos:"Atributos e resets",dano:"Dano e PvP",etapas:"Etapas"};
+const SECOES={porque:"Por que mudar",tooltip:"O item: descrição",nivel:"Nível e joias do dia a dia",exc:"Opções excellent",ancient:"Ancients",outros:"Harmony, 380, Socket e outros",custom:"Joias custom e novas",unicos:"Itens únicos",score:"Score de itens",arvore:"Árvore e ascensão",atributos:"Atributos e resets",dano:"Dano e PvP",etapas:"Etapas"};
 const PERGUNTAS=[
- {id:"resson",t:"As ressonantes (arma, escudo, anel, pingente, asa) fazem algo a mais com o set completo?",e:"Hoje está combinado que cada uma tem a sua linha própria. A dúvida é se elas ganham algo a mais quando o jogador fecha as 5 peças do set.",o:["Valem só pela linha própria ★","Ganham algo a mais com o set completo"]},
- {id:"nomes",t:"Nas armaduras com dois sets hoje (como o Dragon), qual nome fica?",e:"Eu mando uma lista com cada armadura e os dois nomes para escolher. Ou dá para criar um nome novo.",o:["Escolher um dos dois nomes antigos ★","Criar um nome novo"]},
- {id:"life",t:"A opção adicional antiga da Life (+4 até +28) vira uma das opções excellent?",e:"Com a Life adicionando opções excellent, a opção antiga ficaria repetida.",o:["Vira uma opção excellent ★","Some do jogo","Continua separada"]},
- {id:"harmony",t:"O que fazer com as opções de Harmony que os itens já têm hoje?",e:"Isso mexe na Refinaria e nos eventos, então vamos estudar com cuidado.",o:["Converter em opção excellent","Manter até o item ser trabalhado de novo","Estudar antes de decidir ★"]},
- {id:"maestria",t:"A árvore nova substitui a árvore de maestria atual (tecla A)?",e:"A árvore de maestria já existe no jogo. Dá para trocar por uma nova ou evoluir a atual.",o:["Nasce a partir da atual ★","Substitui por uma nova"]},
- {id:"quests",t:"Quais quests dão pontos de ascensão?",e:"",o:["As que já existem","Quests novas","As duas ★"]},
- {id:"atrib",t:"Atributos: qual caminho?",e:"Veja a Parte 6.",o:["Caminho B: manter a distribuição ★","Caminho A: só árvore e itens"]},
- {id:"tipos",t:"Tipos de dano e resistências (fogo, gelo, raio...): quando?",e:"",o:["Já no começo","Numa segunda fase ★","Não quero"]},
- {id:"pvpfirst",t:"Começar o dano novo só pelo PvP e levar ao PvE depois?",e:"",o:["Sim, PvP primeiro ★","Tudo de uma vez"]},
- {id:"nomesjoias",t:"Os nomes das joias novas (Fate, Purity, Seal, Awakening) estão bons?",e:"Se quiser outros nomes, escreva abaixo.",o:["Estão bons","Quero outros nomes"]}
+ ["Itens",[
+  {id:"maxexc",t:"Máximo de opções excellent por item",e:"Hoje são 6. Com a Life adicionando opções, dá para manter 6 ou cair para 4.",o:["Manter 6 ★","Cair para 4"]},
+  {id:"chlife",t:"Chances da Life para cada opção nova (100, 80, 60, 40, 25 e 10%)",e:"",o:["Estão boas ★","Mais fácil","Mais difícil"]},
+  {id:"jexc",t:"Jewel of Excellent custom",e:"Ela já adiciona +1 opção com 100%, o que se sobrepõe à Life nova.",o:["Só transforma comum em excellent ★","Continua como hoje","Sai do jogo"]},
+  {id:"add",t:"Opção adicional (+4 a +28) e Jewel of Additional",e:"",o:["Opção vira excellent e a joia sai ★","Continua como hoje"]},
+  {id:"lvlfull",t:"Jewels of Level, Skill, Luck e Full",e:"",o:["Continuam ★","Só para evento ou GM","Saem"]},
+  {id:"refino",t:"Refining Stones no sistema novo",e:"",o:["Melhoram o valor de uma opção ★","Saem"]},
+  {id:"harmant",t:"Opções de Harmony que os itens já têm hoje",e:"Mexe na Refinaria e nos eventos.",o:["Converter em opção excellent","Manter até o item ser trabalhado","Estudar antes de decidir ★"]},
+  {id:"o380",t:"Opção 380",e:"",o:["Manter na 1ª fase e decidir com o simulador ★","Vira opção excellent"]},
+  {id:"nomesjoias",t:"Nomes das joias novas (Fate, Purity, Seal)",e:"Se quiser outros nomes, escreva abaixo.",o:["Estão bons","Quero outros nomes"]}
+ ]],
+ ["Ancients",[
+  {id:"resson",t:"As ressonantes fazem algo a mais com o set completo?",e:"Hoje está combinado que cada uma tem a sua linha própria.",o:["Valem só pela linha própria ★","Ganham algo a mais com o set completo"]},
+  {id:"nomes",t:"Nas armaduras com dois sets hoje, qual nome fica?",e:"Eu mando a lista com cada armadura.",o:["Escolher um dos nomes antigos ★","Criar um nome novo"]},
+  {id:"dropanc",t:"Facilitar o drop de ancient (hoje só 0,5% num mapa e em bags)?",e:"",o:["Sim, facilitar ★","Deixar como está"]}
+ ]],
+ ["Score, árvore e atributos",[
+  {id:"scoreuso",t:"O score vai servir para ranking ou para PvP?",e:"Se sim, ele passa a ser calculado no servidor.",o:["Sim, ranking e PvP","Só para mostrar no item ★"]},
+  {id:"maestria",t:"A árvore nova substitui a árvore de maestria (tecla A)?",e:"",o:["Nasce a partir da atual ★","Substitui por uma nova"]},
+  {id:"quests",t:"Quais quests dão pontos de ascensão?",e:"",o:["As que já existem","Quests novas","As duas ★"]},
+  {id:"atrib",t:"Atributos: qual caminho?",e:"Veja a Parte 10.",o:["Caminho B: manter a distribuição ★","Caminho A: só árvore e itens"]}
+ ]],
+ ["Dano e PvP",[
+  {id:"tipos",t:"Tipos de dano e resistências (fogo, gelo, raio...): quando?",e:"",o:["Já no começo","Numa segunda fase ★","Não quero"]},
+  {id:"pvpfirst",t:"Começar o dano novo só pelo PvP e levar ao PvE depois?",e:"",o:["Sim, PvP primeiro ★","Tudo de uma vez"]},
+  {id:"dlfe",t:"Corrigir agora o DL contra Elf (20%) na tabela atual?",e:"Parece erro de digitação de 120%.",o:["Sim, corrigir para 120 ★","Está certo assim"]},
+  {id:"builds",t:"Builds típicas para o simulador",e:"Escreva abaixo como cada classe costuma distribuir os pontos e que equipamento usa em cada faixa de reset (ou deixe que eu monte builds padrão).",o:["Vou escrever abaixo","Monte builds padrão ★"]}
+ ]]
 ];
-const K="plano-pvp-itens-v2";
+const K="plano-pvp-itens-v3";
 let D={};try{D=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
 D.sec=D.sec||{};D.q=D.q||{};
 const salvar=()=>{try{localStorage.setItem(K,JSON.stringify(D))}catch(e){};prog();};
 const nome=document.getElementById('nome');nome.value=D.nome||'';nome.oninput=()=>{D.nome=nome.value;salvar();};
-
 document.querySelectorAll('.opiniao').forEach(box=>{
   const id=box.dataset.sec;const s=D.sec[id]=D.sec[id]||{r:'',t:''};
-  box.innerHTML=`<div class="tt">💬 O que você achou de "${SECOES[id]}"?</div>
-  <div class="reac"><button data-v="gostei">👍 Gostei</button><button data-v="duvida">🤔 Tenho dúvida</button><button data-v="naogostei">👎 Não gostei</button></div>
-  <textarea placeholder="Escreva aqui o que mudaria, o que não gostou ou o que não entendeu..."></textarea><div class="salvo"></div>`;
+  box.innerHTML=`<div class="tt">💬 O que você achou de "${SECOES[id]}"?</div><div class="reac"><button data-v="gostei">👍 Gostei</button><button data-v="duvida">🤔 Tenho dúvida</button><button data-v="naogostei">👎 Não gostei</button></div><textarea placeholder="O que mudaria, o que não gostou ou o que não entendeu..."></textarea><div class="salvo"></div>`;
   const ta=box.querySelector('textarea'),sv=box.querySelector('.salvo');ta.value=s.t;
   const marca=()=>box.querySelectorAll('.reac button').forEach(b=>b.classList.toggle('on',b.dataset.v===s.r));marca();
   box.querySelectorAll('.reac button').forEach(b=>b.onclick=()=>{s.r=s.r===b.dataset.v?'':b.dataset.v;marca();salvar();sv.textContent='✔ salvo';});
   let tm;ta.oninput=()=>{s.t=ta.value;clearTimeout(tm);tm=setTimeout(()=>{salvar();sv.textContent='✔ salvo';},400);};
 });
-
-const P=document.getElementById('perguntas');
-PERGUNTAS.forEach((q,i)=>{
-  const s=D.q[q.id]=D.q[q.id]||{o:'',t:''};
-  const d=document.createElement('div');d.className='q';
-  d.innerHTML=`<div class="card"><h4>${i+1}. ${q.t}</h4>${q.e?`<p class="exp">${q.e}</p>`:''}<div class="op">${q.o.map(o=>`<button data-o="${o.replace(' ★','')}">${o.replace(' ★','')}${o.includes('★')?'<span class="rec">★</span>':''}</button>`).join('')}</div><textarea placeholder="Comentário (opcional)"></textarea></div>`;
-  P.appendChild(d);
-  const ta=d.querySelector('textarea');ta.value=s.t;
-  const marca=()=>d.querySelectorAll('.op button').forEach(b=>b.classList.toggle('on',b.dataset.o===s.o));marca();
-  d.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{s.o=s.o===b.dataset.o?'':b.dataset.o;marca();salvar();});
-  let tm;ta.oninput=()=>{s.t=ta.value;clearTimeout(tm);tm=setTimeout(salvar,400);};
+const P=document.getElementById('perguntas');let n=0;const LISTA=[];
+PERGUNTAS.forEach(([g,qs])=>{
+  const h=document.createElement('div');h.className='grupo';h.textContent=g;P.appendChild(h);
+  qs.forEach(q=>{n++;q.n=n;LISTA.push(q);
+    const s=D.q[q.id]=D.q[q.id]||{o:'',t:''};
+    const d=document.createElement('div');d.className='q card';
+    d.innerHTML=`<h4>${n}. ${q.t}</h4>${q.e?`<p class="exp">${q.e}</p>`:''}<div class="op">${q.o.map(o=>{const c=o.replace(' ★','');return `<button data-o="${c}">${c}${o.includes('★')?'<span class="rec">★</span>':''}</button>`}).join('')}</div><textarea placeholder="Comentário (opcional)"></textarea>`;
+    P.appendChild(d);
+    const ta=d.querySelector('textarea');ta.value=s.t;
+    const marca=()=>d.querySelectorAll('.op button').forEach(b=>b.classList.toggle('on',b.dataset.o===s.o));marca();
+    d.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{s.o=s.o===b.dataset.o?'':b.dataset.o;marca();salvar();});
+    let tm;ta.oninput=()=>{s.t=ta.value;clearTimeout(tm);tm=setTimeout(salvar,400);};
+  });
 });
-
 const RE={gostei:'👍 Gostei',duvida:'🤔 Tenho dúvida',naogostei:'👎 Não gostei'};
 function texto(){
   let t=`📋 PLANO PvP E ITENS: comentários de ${D.nome||'(sem nome)'}\n\n`;
   for(const id in SECOES){const s=D.sec[id];if(s&&(s.r||s.t.trim()))t+=`■ ${SECOES[id]}: ${s.r?RE[s.r]:''}\n${s.t.trim()?s.t.trim()+'\n':''}\n`;}
-  let qq='';PERGUNTAS.forEach((q,i)=>{const s=D.q[q.id];if(s&&(s.o||s.t.trim()))qq+=`${i+1}. ${q.t}\n→ ${s.o||'(sem escolha)'}${s.t.trim()?'\n   '+s.t.trim():''}\n\n`;});
-  if(qq)t+=`━━ DECISÕES ━━\n\n`+qq;
-  return t.trim();
+  let qq='';LISTA.forEach(q=>{const s=D.q[q.id];if(s&&(s.o||s.t.trim()))qq+=`${q.n}. ${q.t}\n→ ${s.o||'(sem escolha)'}${s.t.trim()?'\n   '+s.t.trim():''}\n\n`;});
+  if(qq)t+=`━━ DECISÕES ━━\n\n`+qq;return t.trim();
 }
-function prog(){
-  const a=Object.keys(SECOES).filter(id=>D.sec[id]&&(D.sec[id].r||D.sec[id].t.trim())).length;
-  const b=PERGUNTAS.filter(q=>D.q[q.id]&&D.q[q.id].o).length;
-  document.getElementById('prog').textContent=`Você comentou ${a} de ${Object.keys(SECOES).length} tópicos e respondeu ${b} de ${PERGUNTAS.length} perguntas.`;
-}
+function prog(){const a=Object.keys(SECOES).filter(id=>D.sec[id]&&(D.sec[id].r||D.sec[id].t.trim())).length;const b=LISTA.filter(q=>D.q[q.id]&&D.q[q.id].o).length;
+  document.getElementById('prog').textContent=`Você comentou ${a} de ${Object.keys(SECOES).length} tópicos e respondeu ${b} de ${LISTA.length} perguntas.`;}
 prog();
 const toast=m=>{const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600);};
 document.getElementById('copiar').onclick=async()=>{const t=texto();try{await navigator.clipboard.writeText(t);toast('✔ Copiado! Agora é só colar no WhatsApp.');}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('✔ Copiado!');}};
 document.getElementById('baixar').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([texto()],{type:'text/plain'}));a.download=`comentarios-plano-${(D.nome||'socio').replace(/\s+/g,'-')}.txt`;a.click();};
-document.getElementById('limpar').onclick=()=>{if(document.getElementById('limpar').dataset.c){localStorage.removeItem(K);location.reload();}else{document.getElementById('limpar').dataset.c=1;document.getElementById('limpar').textContent='Toque de novo para confirmar';setTimeout(()=>{delete document.getElementById('limpar').dataset.c;document.getElementById('limpar').textContent='🗑️ Apagar meus comentários';},3000);}};
-
-// destaca no menu a seção visível
-const links=[...document.querySelectorAll('#menu a')];
-const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));const on=links.find(l=>l.classList.contains('on'));if(on){const m=document.getElementById('menu');m.scrollTo({left:on.offsetLeft-m.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});}}}),{rootMargin:'-45% 0px -50% 0px'});
+const L=document.getElementById('limpar');L.onclick=()=>{if(L.dataset.c){localStorage.removeItem(K);location.reload();}else{L.dataset.c=1;L.textContent='Toque de novo para confirmar';setTimeout(()=>{delete L.dataset.c;L.textContent='🗑️ Apagar meus comentários';},3000);}};
+const links=[...document.querySelectorAll('#menu a')],M=document.getElementById('menu');
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));const on=links.find(l=>l.classList.contains('on'));if(on)M.scrollTo({left:on.offsetLeft-M.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section,footer').forEach(s=>obs.observe(s));
 </script>
 </body>
