@@ -346,8 +346,10 @@ svg text{font-family:Inter,system-ui,sans-serif}
     </div>
     <div class="lado novo"><div class="rot">Novo</div>
       <ul class="lista">
-        <li><span class="tag t-sug">Sugestão</span> <b>Lista maior</b> de opções para cada tipo de item, sempre combinando com o tipo: arma e pingente com ataque; armadura, escudo e anel com defesa.</li>
-        <li><span class="tag t-sug">Sugestão</span> Cada opção tem uma <b>faixa de valor</b>.</li>
+        <li><span class="tag t-ok">Combinado</span> <b>Catálogo maior</b>: de 15 a 20 opções possíveis para cada tipo de item (hoje são 6), sempre combinando com o tipo: arma e pingente com ataque; armadura, escudo e anel com defesa.</li>
+        <li><span class="tag t-ok">Combinado</span> Cada opção tem <b>mínimo e máximo</b> e sobe em degraus (exemplo: HP máx 2% → 3% → 4% → 5% → 6%).</li>
+        <li><span class="tag t-ok">Combinado</span> Quase todas as opções <b>já existem no servidor</b> em outros sistemas (bônus de set, Harmony, 380, opção adicional). É mais trabalho de tabela do que de código.</li>
+        <li><span class="tag t-sug">Sugestão</span> As opções mais fortes ([Lendário]) <b>saem menos</b> no sorteio do que as fracas ([Normal]).</li>
         <li><span class="tag t-ok">Combinado</span> As classes [Normal] a [Lendário] continuam.</li>
         <li><span class="tag t-ok">Combinado</span> O jogador <b>adiciona opções com a Life</b> e trabalha os valores com as outras joias (Parte 6).</li>
         <li><span class="tag t-ab">Falta decidir</span> O máximo continua <b>6 opções</b> (como hoje) ou cai para 4?</li>
@@ -360,6 +362,53 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><td><b>Chance</b></td><td>100%</td><td>80%</td><td>60%</td><td>40%</td><td>25%</td><td>10%</td></tr>
   </table></div>
   <p style="color:var(--mut);font-size:.9em">Um item com 6 opções fica raro e valioso, como um +13 hoje. Se a Life falhar, o item fica como estava e só a joia se perde.</p>
+
+  <h3>Catálogo de opções (rascunho) <span class="tag t-sug">sugestão</span></h3>
+  <p style="color:var(--mut);font-size:.9em">Os valores são só exemplo: os números finais saem do simulador. Marquem no campo abaixo quais ficam, quais saem e quais faltam.</p>
+  <div class="grid g2">
+    <div class="card"><h4>⚔️ Armas e pingentes (ataque)</h4>
+      <div class="scroll"><table class="tb">
+        <tr><th>Opção</th><th>Faixa</th><th>Classe</th><th>Vem de</th></tr>
+        <tr><td>Dano +%</td><td>1–4%</td><td>Épico</td><td>excellent</td></tr>
+        <tr><td>Dano por nível</td><td>/20 a /10</td><td>Épico</td><td>excellent</td></tr>
+        <tr><td>Chance de dano excelente</td><td>4–10%</td><td>Lendário</td><td>excellent</td></tr>
+        <tr><td>Velocidade de ataque</td><td>+3 a +7</td><td>Épico</td><td>excellent</td></tr>
+        <tr><td>Vida / Mana ao matar</td><td>pequena</td><td>Normal</td><td>excellent</td></tr>
+        <tr><td>Dano adicional</td><td>+4 a +28</td><td>Incomum</td><td>adicional (Life)</td></tr>
+        <tr><td>Dano mínimo / máximo</td><td>+10 a +40</td><td>Incomum</td><td>set</td></tr>
+        <tr><td>Dano de skill</td><td>+5 a +30</td><td>Raro</td><td>set</td></tr>
+        <tr><td>Chance de crítico</td><td>2–5%</td><td>Raro</td><td>set</td></tr>
+        <tr><td>Dano crítico / excelente</td><td>+10 a +50</td><td>Raro</td><td>set</td></tr>
+        <tr><td>Chance de dano duplo</td><td>1–4%</td><td>Lendário</td><td>set</td></tr>
+        <tr><td>Ignorar defesa</td><td>1–3%</td><td>Lendário</td><td>set / asas</td></tr>
+        <tr><td>Taxa de acerto</td><td>+5 a +20</td><td>Normal</td><td>380 / Harmony</td></tr>
+        <tr><td>Dano em PvP</td><td>+50 a +200</td><td>Raro</td><td>380</td></tr>
+      </table></div>
+    </div>
+    <div class="card"><h4>🛡️ Armaduras e escudos (defesa)</h4>
+      <div class="scroll"><table class="tb">
+        <tr><th>Opção</th><th>Faixa</th><th>Classe</th><th>Vem de</th></tr>
+        <tr><td>HP máx +%</td><td>2–6%</td><td>Épico</td><td>excellent</td></tr>
+        <tr><td>Redução de dano</td><td>2–5%</td><td>Lendário</td><td>excellent</td></tr>
+        <tr><td>Refletir dano</td><td>2–6%</td><td>Épico</td><td>excellent</td></tr>
+        <tr><td>Taxa de defesa</td><td>5–10%</td><td>Normal</td><td>excellent</td></tr>
+        <tr><td>Mana máx +%</td><td>2–5%</td><td>Incomum</td><td>excellent</td></tr>
+        <tr><td>Zen extra</td><td>10–30%</td><td>Normal</td><td>excellent</td></tr>
+        <tr><td>Defesa adicional</td><td>+12 a +28</td><td>Incomum</td><td>adicional (Life)</td></tr>
+        <tr><td>HP fixo</td><td>+50 a +200</td><td>Incomum</td><td>380</td></tr>
+        <tr><td>SD máx</td><td>+200 a +700</td><td>Raro</td><td>380</td></tr>
+        <tr><td>Recuperação de SD</td><td>+5 a +20</td><td>Raro</td><td>380</td></tr>
+        <tr><td>Defesa em PvP</td><td>+50 a +200</td><td>Raro</td><td>380</td></tr>
+        <tr><td>Defesa fixa</td><td>+10 a +40</td><td>Normal</td><td>set</td></tr>
+        <tr><td>Resistência a controle</td><td>3–10%</td><td>Raro</td><td>anéis de elemento (Parte 11)</td></tr>
+      </table></div>
+    </div>
+  </div>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h4>💍 Anéis</h4><p>As opções de defesa, mais <b>Recuperação de HP</b> (1–3%) e <b>Resistência a controle</b>. <span class="tag t-ab">Falta decidir</span> Força, Agilidade, Vitalidade e Energia (+5 a +20) também entram?</p></div>
+    <div class="card"><h4>🪽 Asas</h4><p>As opções de hoje das asas (HP, MP, ignorar defesa, retorno de dano, recuperação total de HP e MP), todas com faixa de valor.</p></div>
+  </div>
+  <div class="dica" style="margin-top:12px"><b>Fora do catálogo:</b> dano elemental extra (fogo, gelo, raio, veneno, terra). O jogo não tem monstros nem magias desse tipo. Veja a resistência a controle na Parte 11.</div>
   <div class="opiniao" data-sec="exc"></div>
 </section>
 
@@ -505,8 +554,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <p class="lead">Todos os outros sistemas de item que existem hoje, e o que acontece com cada um.</p>
   <div class="scroll"><table class="tb">
     <tr><th style="width:16%">Sistema</th><th style="width:42%">Hoje</th><th>Novo</th></tr>
-    <tr><td><b>Jewel of Harmony</b></td><td>Adiciona uma opção de reforço (arma: 10 tipos; cajado: 8; armadura: 8), que sobe de nível junto com o item até +13. Chance de 50%. <b>Não funciona</b> em ancient, socket e Lucky.</td><td><span class="tag t-ok">Combinado</span> Passa a <b>sortear de novo os valores</b> das opções excellent, sem trocar quais são. Vira uma das joias mais importantes.<br><span class="tag t-ab">Falta decidir</span> O que acontece com as opções de Harmony que os itens já têm.</td></tr>
-    <tr><td><b>Refinaria</b> (Gemstone, Refining Stones)</td><td>Gemstone vira Jewel of Harmony (100%). As Refining Stones sobem o nível da opção de Harmony: Lower 50%, Higher 70%. Existe também mix para remover a opção.</td><td><span class="tag t-ok">Combinado</span> A Refinaria continua produzindo Harmony.<br><span class="tag t-sug">Sugestão</span> As Refining Stones passam a <b>melhorar o valor de uma opção</b> dentro da faixa (Lower: pouco, 50%; Higher: mais, 70%). Assim a Refinaria e os eventos continuam fazendo sentido.</td></tr>
+    <tr><td><b>Jewel of Harmony</b></td><td>Adiciona uma opção de reforço (arma: 10 tipos; cajado: 8; armadura: 8), que sobe de nível junto com o item até +13. Chance de 50%. <b>Não funciona</b> em ancient, socket e Lucky.</td><td><span class="tag t-ok">Combinado</span> Passa a <b>aumentar a última opção</b> que entrou no item, um degrau por vez, até o máximo (Parte 6). Vira uma das joias mais importantes.<br><span class="tag t-ab">Falta decidir</span> O que acontece com as opções de Harmony que os itens já têm.</td></tr>
+    <tr><td><b>Refinaria</b> (Gemstone, Refining Stones)</td><td>Gemstone vira Jewel of Harmony (100%). As Refining Stones sobem o nível da opção de Harmony: Lower 50%, Higher 70%. Existe também mix para remover a opção.</td><td><span class="tag t-ok">Combinado</span> A Refinaria continua produzindo Harmony.<br><span class="tag t-sug">Sugestão</span> As Refining Stones passam a <b>aumentar a chance da Harmony</b> quando usadas junto (Lower +10%, Higher +20%). Assim a Refinaria e os eventos continuam fazendo sentido.</td></tr>
     <tr><td><b>Opção 380</b></td><td>Itens de 380 ganham opções de PvP: taxa de ataque +10, dano +200, taxa de defesa +10, HP +200, SD +700 e outras. Mix de 40% ou 60%.</td><td><span class="tag t-sug">Sugestão</span> Manter como está na primeira fase e decidir depois, com o simulador, se ela continua ou vira opção excellent.</td></tr>
     <tr><td><b>Lucky</b></td><td>11 sets de armadura inteira, que não podem ser negociados e têm tabela de chances própria.</td><td><span class="tag t-sug">Sugestão</span> Continuam. Eles já seguem a regra nova de ancient.</td></tr>
     <tr><td><b>Socket</b></td><td><b>Ainda está ligado</b>: 106 tipos de item, só caem nos mapas 57 e 58. Seeds e spheres.</td><td><span class="tag t-ok">Combinado</span> <b>Sai do jogo.</b> Desligar o drop desses mapas e a Jewel of Socket custom.</td></tr>
@@ -514,6 +563,30 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><td><b>Anéis e pingentes</b> (stats custom)</td><td>Ganham defesa ou ataque base por nível, com teto.</td><td><span class="tag t-sug">Sugestão</span> Continua.</td></tr>
     <tr><td><b>Pets</b></td><td>Mexem direto no dano: Satan +30%, Demon +40%, Angel −20%, Maria −30%...</td><td><span class="tag t-sug">Sugestão</span> Os números entram no novo cálculo de dano (Parte 11), somando em vez de multiplicar.</td></tr>
   </table></div>
+
+  <h3>Drops, eventos e caixas: como nada quebra</h3>
+  <div class="vs">
+    <div class="lado hoje"><div class="rot">Hoje</div>
+      <ul class="lista">
+        <li>Cada evento, caixa de Kundun, bag e monstro tem a sua configuração de drop: "cai com excellent", "cai ancient set A ou B", "cai com 2 opções", "cai com socket".</li>
+        <li>São dezenas de arquivos de configuração.</li>
+      </ul>
+    </div>
+    <div class="lado novo"><div class="rot">Novo</div>
+      <ul class="lista">
+        <li><span class="tag t-sug">Sugestão</span> <b>Nenhum arquivo de evento, caixa ou drop é editado.</b> Eles continuam escritos igual.</li>
+        <li>A conversão acontece num lugar só do servidor: <b>a hora em que o item é criado</b>. Um "tradutor" transforma o pedido antigo no item novo:
+          <ul>
+            <li>opção excellent pedida → opção nova equivalente, com valor sorteado dentro da faixa;</li>
+            <li>ancient set A ou B → o set único daquela armadura;</li>
+            <li>socket → não é mais criado.</li>
+          </ul></li>
+        <li>Os itens excellent continuam caindo com 1 ou 2 opções. Como o valor é sorteado, às vezes cai um item bom logo de cara.</li>
+        <li><b>Os itens que os jogadores já têm</b> passam pelo mesmo tradutor uma única vez, na migração.</li>
+        <li>Na Etapa 0 levanto <b>todas as fontes de item</b> (eventos, caixas, monstros, lojas, quests) e testo cada uma depois da mudança.</li>
+      </ul>
+    </div>
+  </div>
   <div class="opiniao" data-sec="outros"></div>
 </section>
 
@@ -533,21 +606,38 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><td><b>Jewel of Store</b></td><td>Pacotes e banco de joias.</td><td><span class="tag t-sug">Sugestão</span> Continua, e ganha as joias novas.</td></tr>
   </table></div>
 
-  <h3>Joias novas <span class="tag t-sug">sugestão</span></h3>
-  <div class="grid g3">
-    <div class="card"><h4>🔄 Fate</h4><p>Sorteia de novo <b>quais</b> são as opções do item, mantendo a quantidade.</p></div>
-    <div class="card"><h4>🧹 Purity</h4><p><b>Remove</b> uma opção sorteada, para abrir espaço e tentar outra com a Life.</p></div>
-    <div class="card"><h4>🔒 Seal</h4><p><b>Trava</b> uma opção boa para ela não mudar no próximo sorteio.</p></div>
+  <h3>As 4 joias que montam o item <span class="tag t-ok">combinado por enquanto</span></h3>
+  <p class="lead">Cada joia faz <b>uma coisa só</b>, e tudo é <b>sorteado</b>: o jogador não escolhe a opção, só decide se fica com ela ou troca. A regra que deixa isso possível:</p>
+  <div class="dica"><b>A regra da "última opção":</b> as joias de trocar, remover e aumentar mexem sempre na <b>última opção que entrou</b> no item. Quando o jogador põe uma opção nova com a Life, a anterior <b>fica fixa para sempre</b>. Assim ele monta o item passo a passo, sem janela nenhuma: é só arrastar a joia no item, como já é hoje com Bless e Soul.</div>
+  <div class="scroll"><table class="tb" style="margin-top:12px">
+    <tr><th style="width:22%">Joia</th><th style="width:38%">O que faz</th><th>Se falhar</th></tr>
+    <tr><td>➕ <b>Life</b></td><td><b>Adiciona</b> uma opção nova, sorteada do catálogo do item</td><td>Só a joia se perde</td></tr>
+    <tr><td>🔄 <b>Fate</b> <span class="tag t-sug">nova</span></td><td><b>Troca</b> a última opção por outra sorteada</td><td>Só a joia se perde</td></tr>
+    <tr><td>🧹 <b>Purity</b> <span class="tag t-sug">nova</span></td><td><b>Remove</b> a última opção, para abrir espaço e tentar outra com a Life (as anteriores continuam fixas)</td><td>Só a joia se perde</td></tr>
+    <tr><td>⬆️ <b>Harmony</b></td><td><b>Aumenta</b> a última opção um degrau, até o máximo da faixa</td><td>Só a joia se perde</td></tr>
+  </table></div>
+  <p style="color:var(--mut);font-size:.9em;margin-top:8px"><b>O item nunca quebra nem desce.</b> Num servidor com poucos jogadores, perder um item trabalhado é frustrante demais. A dificuldade fica na chance, que cai a cada degrau.</p>
+
+  <h3>Aumentar uma opção: no começo e no fim do jogo</h3>
+  <div class="grid g2">
+    <div class="card"><h4>🌱 Começo e meio do jogo</h4><p><b>Chaos Machine</b>: item + Bless + Soul + zen sobe a última opção um degrau. Só vale para os <b>primeiros degraus</b> da faixa. Assim o jogador novo já melhora o item com o que tem, e as Bless e Soul que sobram ganham uso.</p></div>
+    <div class="card"><h4>🏆 Fim de jogo</h4><p><b>Harmony</b> direto no item, com chance melhor, <b>até o máximo</b> da faixa. As <b>Refining Stones</b> da Refinaria aumentam essa chance (Lower +10%, Higher +20%).</p></div>
   </div>
-  <p style="color:var(--mut);font-size:.9em;margin-top:10px">Os nomes são só sugestão. Como conseguir: drop de bosses e eventos, receitas na Chaos Machine usando as joias antigas e recompensa de quests. A ideia da "Awakening" foi retirada, porque a Jewel of Excellent já faz esse papel.</p>
+  <div class="scroll"><table class="tb" style="text-align:center;margin-top:12px">
+    <tr><th>Degrau da opção</th><th>1º</th><th>2º</th><th>3º</th><th>4º</th></tr>
+    <tr><td><b>Chance da Harmony</b> (exemplo)</td><td>80%</td><td>65%</td><td>50%</td><td>35%</td></tr>
+  </table></div>
+  <p style="color:var(--mut);font-size:.9em;margin-top:10px">Os nomes Fate e Purity são só sugestão. Como conseguir: drop de bosses e eventos, receitas na Chaos Machine e recompensa de quests. A "Seal" (travar) saiu, porque com a regra da última opção as anteriores já ficam fixas. Esse modelo pode mudar no futuro.</p>
 
   <h3>Exemplo: um jogador montando a armadura dele</h3>
   <div class="tl">
-    <div class="et" data-n="1"><div class="card"><b>Dropou</b> uma Dragon Armor comum e usou <b>Jewel of Excellent</b>: agora ela é excellent com 1 opção (HP máx +4%).</div></div>
+    <div class="et" data-n="1"><div class="card"><b>Dropou</b> uma Dragon Armor excellent com 1 opção: <b>HP máx +2%</b> <span style="color:var(--mut)">[2–6]</span>. O valor veio baixo.</div></div>
     <div class="et" data-n="2"><div class="card">Usou <b>Bless e Soul</b> até +9 e a <b>Chaos Machine</b> até +13, igual a hoje.</div></div>
-    <div class="et" data-n="3"><div class="card">Usou <b>Life</b> (80%) e ganhou a 2ª opção: Redução de dano +2% <span style="color:var(--mut)">[2–5]</span>. O valor saiu baixo.</div></div>
-    <div class="et" data-n="4"><div class="card">Usou <b>Harmony</b> para sortear os valores de novo: a redução de dano foi para +5%.</div></div>
-    <div class="et" data-n="5"><div class="card">Tentou a 3ª opção com <b>Life</b> (60%) e falhou. Vai juntar mais joias. <b>A armadura é dele, construída aos poucos.</b></div></div>
+    <div class="et" data-n="3"><div class="card">Na <b>Chaos Machine com Bless + Soul</b>, subiu o HP máx: <b>+2% → +3%</b>.</div></div>
+    <div class="et" data-n="4"><div class="card">Usou <b>Life</b> (80%): entrou a 2ª opção, <b>Mana máx +2%</b>. Não era o que queria. Agora o HP máx está <b>fixo</b>.</div></div>
+    <div class="et" data-n="5"><div class="card">Usou <b>Fate</b> na última opção: Mana máx virou <b>Zen extra</b>. Fate de novo: virou <b>Redução de dano +2%</b> <span style="color:var(--mut)">[2–5]</span>. Essa serve.</div></div>
+    <div class="et" data-n="6"><div class="card">Usou <b>Harmony</b> (com uma Higher Refining Stone): Redução de dano <b>+2% → +3% → +4%</b>.</div></div>
+    <div class="et" data-n="7"><div class="card">Tentou a 3ª opção com <b>Life</b> (60%) e falhou. A armadura ficou como estava. Vai juntar mais joias. <b>A armadura é dele, construída aos poucos.</b></div></div>
   </div>
   <div class="opiniao" data-sec="custom"></div>
 </section>
@@ -761,7 +851,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     </div>
   </div>
   <div class="dica"><b>Medir antes de mudar:</b> na etapa 0, eu monto um <b>simulador com as fórmulas de hoje</b>, exatamente as do servidor, e gero a tabela "classe contra classe, em cada faixa de reset": quantos golpes e quantos segundos para matar. Assim todos <b>veem em números</b> o quão desequilibrado está. Depois o mesmo simulador mostra o sistema novo lado a lado. Para isso preciso das <b>builds típicas</b> de cada classe (distribuição de pontos e equipamento por faixa de reset). Se puder, escreva no campo abaixo.</div>
-  <h3>Gelo, veneno e raio: resistências</h3>
+  <h3>Elementos e resistências: acabar com a bagunça</h3>
   <div class="vs">
     <div class="lado hoje"><div class="rot">Hoje</div>
       <ul class="lista">
@@ -770,19 +860,22 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <li><b>Não soma:</b> vale só o maior valor entre os 2 anéis e o pingente.</li>
         <li>Para se proteger, o jogador <b>gasta um espaço caro</b> de anel ou pingente.</li>
         <li><b>Não existe imunidade:</b> quando o gelo acaba, a próxima flecha já pode congelar de novo, e dá para ficar congelado em sequência.</li>
-        <li>O mesmo vale para veneno (Poison, Decay) e para o atordoamento do raio.</li>
+        <li>O mesmo vale para veneno (Poison, Decay) e para o empurrão do raio (Lightning).</li>
+        <li>São <b>7 resistências separadas</b> (gelo, veneno, raio, fogo, terra, vento, água), e quase nenhuma serve para algo. Os bônus de set ainda dão "dano de fogo/gelo" que ninguém sente.</li>
       </ul>
     </div>
     <div class="lado novo"><div class="rot">Novo</div>
       <ul class="lista">
-        <li><span class="tag t-ok">Combinado</span> <b>Sem dano elemental</b> (fogo, gelo, raio como dano extra), porque o jogo não tem monstros nem magias assim.</li>
-        <li><span class="tag t-sug">Sugestão</span> As resistências <b>ficam, mas contra efeitos</b>: linhas "Resistência a congelamento", "a veneno" e "a atordoamento" no catálogo de anel, pingente e armadura.</li>
-        <li><span class="tag t-sug">Sugestão</span> <b>Somam</b>, com teto (exemplo: 75%), e aparecem em % claro: "Resistência a congelamento +15%".</li>
-        <li><span class="tag t-sug">Sugestão</span> <b>Imunidade curta</b> depois de cada congelamento (exemplo: 3 segundos). Dá para fazer até antes do sistema novo.</li>
-        <li>O gelo da Elf continua, porque é a identidade dela.</li>
+        <li><span class="tag t-ok">Combinado</span> <b>Sem dano elemental extra</b> (fogo, gelo, raio como dano), porque o jogo não tem monstros nem magias assim.</li>
+        <li><span class="tag t-sug">Sugestão</span> As 7 resistências viram <b>uma só: "Resistência a controle"</b>, que protege contra congelar, envenenar e empurrar.</li>
+        <li><span class="tag t-sug">Sugestão</span> <b>Soma</b> de todos os itens, com teto (exemplo: 60%), e aparece em % claro: "Resistência a controle +12%".</li>
+        <li><span class="tag t-sug">Sugestão</span> Os <b>anéis e pingentes de elemento</b> (Ice, Poison, Wind...) continuam com o mesmo nome e visual, e passam a dar Resistência a controle pelo nível. A opção também pode sair no catálogo.</li>
+        <li><span class="tag t-sug">Sugestão</span> <b>3 segundos de imunidade</b> depois de cada controle: acaba o "congelado em sequência". Dá para fazer até antes do sistema novo.</li>
+        <li>Os efeitos (o gelo da Elf, o veneno do DW) <b>continuam iguais</b>. Só a defesa contra eles muda.</li>
       </ul>
     </div>
   </div>
+  <div class="dica"><b>Para o jogador entender na hora:</b> "quanto mais Resistência a controle, menos eu fico preso". Um número, uma regra.</div>
   <div class="dica"><b>Com segurança:</b> o dano novo entra primeiro <b>só no PvP</b> (arena e duelo), com chave de liga e desliga. O PvE só muda depois de provado.</div>
   <div class="opiniao" data-sec="dano"></div>
 </section>
@@ -838,10 +931,12 @@ const PERGUNTAS=[
   {id:"jexc",t:"Jewel of Excellent custom",e:"Ela já adiciona +1 opção com 100%, o que se sobrepõe à Life nova.",o:["Só transforma comum em excellent ★","Continua como hoje","Sai do jogo"]},
   {id:"add",t:"Opção adicional (+4 a +28) e Jewel of Additional",e:"",o:["Opção vira excellent e a joia sai ★","Continua como hoje"]},
   {id:"lvlfull",t:"Jewels of Level, Skill, Luck e Full",e:"",o:["Continuam ★","Só para evento ou GM","Saem"]},
-  {id:"refino",t:"Refining Stones no sistema novo",e:"",o:["Melhoram o valor de uma opção ★","Saem"]},
+  {id:"refino",t:"Refining Stones no sistema novo",e:"",o:["Aumentam a chance da Harmony ★","Saem"]},
+  {id:"aneisatr",t:"Força, Agilidade, Vitalidade e Energia como opção de anel",e:"Já funcionam no jogo hoje (o ancient dá +5/+10).",o:["Entram ★","Não entram"]},
+  {id:"chaosup",t:"Chaos Machine com Bless + Soul aumentando os primeiros degraus",e:"Para o jogador novo melhorar o item antes de ter Harmony.",o:["Sim ★","Não, só a Harmony"]},
   {id:"harmant",t:"Opções de Harmony que os itens já têm hoje",e:"Mexe na Refinaria e nos eventos.",o:["Converter em opção excellent","Manter até o item ser trabalhado","Estudar antes de decidir ★"]},
   {id:"o380",t:"Opção 380",e:"",o:["Manter na 1ª fase e decidir com o simulador ★","Vira opção excellent"]},
-  {id:"nomesjoias",t:"Nomes das joias novas (Fate, Purity, Seal)",e:"Se quiser outros nomes, escreva abaixo.",o:["Estão bons","Quero outros nomes"]}
+  {id:"nomesjoias",t:"Nomes das joias novas (Fate, Purity)",e:"Se quiser outros nomes, escreva abaixo.",o:["Estão bons","Quero outros nomes"]}
  ]],
  ["Ancients",[
   {id:"resson",t:"As ressonantes fazem algo a mais com o set completo?",e:"Hoje está combinado que cada uma tem a sua linha própria.",o:["Valem só pela linha própria ★","Ganham algo a mais com o set completo"]},
@@ -856,6 +951,8 @@ const PERGUNTAS=[
  ]],
  ["Dano e PvP",[
   {id:"pvpfirst",t:"Começar o dano novo só pelo PvP e levar ao PvE depois?",e:"",o:["Sim, PvP primeiro ★","Tudo de uma vez"]},
+  {id:"controle",t:"Trocar as 7 resistências por uma só, \"Resistência a controle\"?",e:"Veja a Parte 11.",o:["Sim ★","Manter separadas (gelo, veneno, raio)"]},
+  {id:"imune",t:"3 segundos de imunidade depois de congelar, já agora?",e:"Mudança pequena no servidor; entra na próxima versão final.",o:["Sim, já agora ★","Só junto com o sistema novo"]},
   {id:"dlfe",t:"Corrigir agora o DL contra Elf (20%) na tabela atual?",e:"Parece erro de digitação de 120%.",o:["Sim, corrigir para 120 ★","Está certo assim"]},
   {id:"builds",t:"Builds típicas para o simulador",e:"Escreva abaixo como cada classe costuma distribuir os pontos e que equipamento usa em cada faixa de reset (ou deixe que eu monte builds padrão).",o:["Vou escrever abaixo","Monte builds padrão ★"]}
  ]]
