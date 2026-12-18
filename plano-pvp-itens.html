@@ -280,7 +280,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <div class="l k1">[Incomum] Aumenta Mana máx +4% <span class="fx">(2 a 5)</span></div>
         <div class="l k3">[Épico] Aumenta HP máx +5% <span class="fx">(3 a 6)</span></div>
         <div class="l k3">[Épico] Refletir dano +3% <span class="fx">(2 a 6)</span></div>
-        <div class="l k4">▸ [Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div>
+        <div class="l k4">[Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div>
         </div>
       </div>
       <div class="tipcap"><span class="tag t-sug">Novo</span> rascunho</div>
@@ -530,7 +530,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <div class="band c-gg">Excellent Option</div>
         <div class="mark" style="margin:0 6px">
         <div class="l k1">[Incomum] Defesa adicional +24 <span class="fx">(12 a 28)</span></div>
-        <div class="l k3">▸ [Épico] Aumenta HP máx +4% <span class="fx">(3 a 6)</span></div>
+        <div class="l k3">[Épico] Aumenta HP máx +4% <span class="fx">(3 a 6)</span></div>
         </div>
         <div class="band c-ye">Ancient Option</div>
         <div class="mark" style="margin:0 6px">
@@ -585,8 +585,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <p class="lead">Todos os outros sistemas de item que existem hoje, e o que acontece com cada um.</p>
   <div class="scroll"><table class="tb">
     <tr><th style="width:16%">Sistema</th><th style="width:42%">Hoje</th><th>Novo</th></tr>
-    <tr><td><b>Jewel of Harmony</b></td><td>Adiciona uma opção de reforço (arma: 10 tipos; cajado: 8; armadura: 8), que sobe de nível junto com o item até +13. Chance de 50%. <b>Não funciona</b> em ancient, socket e Lucky.</td><td><span class="tag t-ok">Combinado</span> Passa a <b>aumentar a última opção</b> que entrou no item, um degrau por vez, até o máximo (Parte 6). Vira uma das joias mais importantes.<br><span class="tag t-ab">Falta decidir</span> O que acontece com as opções de Harmony que os itens já têm.</td></tr>
-    <tr><td><b>Refinaria</b> (Gemstone, Refining Stones)</td><td>Gemstone vira Jewel of Harmony (100%). As Refining Stones sobem o nível da opção de Harmony: Lower 50%, Higher 70%. Também existe uma combinação para remover a opção.</td><td><span class="tag t-ok">Combinado</span> A Refinaria continua produzindo Harmony.<br><span class="tag t-sug">Sugestão</span> As Refining Stones passam a <b>aumentar a chance da Harmony</b> quando usadas junto (Lower +10%, Higher +20%). Assim a Refinaria e os eventos continuam fazendo sentido.</td></tr>
+    <tr><td><b>Jewel of Harmony</b></td><td>Adiciona uma opção de reforço (arma: 10 tipos; cajado: 8; armadura: 8), que sobe de nível junto com o item até +13. Chance de 50%. <b>Não funciona</b> em ancient, socket e Lucky.</td><td><span class="tag t-ok">Combinado</span> Passa a <b>subir um degrau numa linha sorteada</b> do item, até o máximo, com chance alta (Parte 6). Vira uma das joias mais importantes.<br><span class="tag t-ab">Falta decidir</span> O que acontece com as opções de Harmony que os itens já têm.</td></tr>
+    <tr><td><b>Refinaria</b> (Gemstone, Refining Stones)</td><td>Gemstone vira Jewel of Harmony (100%). As Refining Stones sobem o nível da opção de Harmony: Lower 50%, Higher 70%. Também existe uma combinação para remover a opção.</td><td><span class="tag t-ok">Combinado</span> A Refinaria continua produzindo Harmony.<br><span class="tag t-sug">Sugestão</span> As Refining Stones passam a ajudar a Harmony: a <b>Higher deixa escolher a linha</b>, a <b>Lower dá +10% de chance</b>. Assim a Refinaria e os eventos continuam fazendo sentido.</td></tr>
     <tr><td><b>Opção 380</b></td><td>Os itens de nível 380 podem ganhar opções de PvP: taxa de ataque +10, dano +200, taxa de defesa +10, HP +200, SD +700 e outras. É uma combinação na Chaos Machine, com 40% ou 60% de chance.</td><td><span class="tag t-sug">Sugestão</span> Manter como está na primeira fase e decidir depois, com o simulador, se ela continua ou vira opção excellent.</td></tr>
     <tr><td><b>Lucky</b></td><td>11 sets de armadura inteira, que não podem ser negociados e têm tabela de chances própria.</td><td><span class="tag t-sug">Sugestão</span> Continuam. Eles já seguem a regra nova de ancient.</td></tr>
     <tr><td><b>Socket</b></td><td><b>Ainda está ligado</b>: 106 tipos de item, só caem nos mapas 57 e 58. Seeds e spheres.</td><td><span class="tag t-ok">Combinado</span> <b>Sai do jogo.</b> Desligar o drop desses mapas e a Jewel of Socket custom.</td></tr>
@@ -638,37 +638,37 @@ svg text{font-family:Inter,system-ui,sans-serif}
   </table></div>
 
   <h3>As 4 joias que montam o item <span class="tag t-ok">combinado por enquanto</span></h3>
-  <p class="lead">Cada joia faz <b>uma coisa só</b>, e tudo é <b>sorteado</b>: o jogador não escolhe a opção, só decide se fica com ela ou troca. A regra que deixa isso possível:</p>
-  <div class="dica"><b>A regra da "última opção":</b> as joias de trocar, remover e aumentar mexem sempre na <b>última opção que entrou</b> no item. Quando o jogador põe uma opção nova com a Life, a anterior <b>fica fixa para sempre</b>. Assim ele monta o item passo a passo, sem janela nenhuma: é só arrastar a joia no item, como já é hoje com Bless e Soul.<br><b>Qual é a "última"?</b> É sempre a <b>de baixo</b> na descrição do item, e ela aparece marcada com ▸. Se o item cair com 2 opções, a de baixo é a última, e a de cima já vem fixa.</div>
+  <p class="lead">Cada joia faz <b>uma coisa só</b>. O jogador nunca escolhe <b>qual opção sai</b>: isso é sempre sorteado.</p>
   <div class="scroll"><table class="tb" style="margin-top:12px">
-    <tr><th style="width:22%">Joia</th><th style="width:38%">O que faz</th><th>Se falhar</th></tr>
-    <tr><td>➕ <b>Life</b></td><td><b>Adiciona</b> uma opção nova, sorteada do catálogo do item</td><td>Só a joia se perde</td></tr>
-    <tr><td>🔄 <b>Fate</b> <span class="tag t-sug">nova</span></td><td><b>Troca</b> a última opção por outra sorteada</td><td>Só a joia se perde</td></tr>
-    <tr><td>🧹 <b>Purity</b> <span class="tag t-sug">nova</span></td><td><b>Remove</b> a última opção, para abrir espaço e tentar outra com a Life (as anteriores continuam fixas)</td><td>Só a joia se perde</td></tr>
-    <tr><td>⬆️ <b>Harmony</b></td><td><b>Aumenta</b> a última opção um degrau, até o máximo da faixa</td><td>Só a joia se perde</td></tr>
+    <tr><th style="width:20%">Joia</th><th style="width:34%">O que faz</th><th style="width:26%">Em qual linha</th><th>Se falhar</th></tr>
+    <tr><td>➕ <b>Life</b></td><td><b>Adiciona</b> uma opção nova, sorteada do catálogo do item</td><td>Cria uma linha nova</td><td>Só a joia se perde</td></tr>
+    <tr><td>⬆️ <b>Harmony</b></td><td><b>Sobe um degrau</b></td><td><span class="tag t-ok">Combinado</span> <b>Sorteada</b> entre as que ainda não estão no máximo</td><td>Só a joia se perde</td></tr>
+    <tr><td>🔄 <b>Fate</b> <span class="tag t-sug">nova</span></td><td><b>Troca</b> a opção por outra sorteada</td><td><span class="tag t-sug">Sugestão</span> O jogador <b>toca na linha</b> que quer trocar</td><td>Só a joia se perde</td></tr>
+    <tr><td>🧹 <b>Purity</b> <span class="tag t-sug">nova</span></td><td><b>Remove</b> a opção, para abrir espaço e tentar outra com a Life</td><td><span class="tag t-sug">Sugestão</span> O jogador <b>toca na linha</b> que quer tirar</td><td>Só a joia se perde</td></tr>
   </table></div>
-  <p style="color:var(--mut);font-size:.9em;margin-top:8px"><b>O item nunca quebra nem desce.</b> Num servidor com poucos jogadores, perder um item trabalhado é frustrante demais. A dificuldade fica na chance, que cai a cada degrau.</p>
+  <div class="dica" style="margin-top:12px"><b>Por que a Fate e a Purity deixam escolher a linha:</b> se um item cai com 3 opções e uma delas é ruim, o jogador troca ou tira <b>só aquela</b>, e as outras não mudam. Assim todo item tem conserto, e um item que já cai com opções boas vale muito. O que sai no lugar continua sorteado.</div>
+  <p style="color:var(--mut);font-size:.9em;margin-top:8px"><b>O item nunca quebra nem desce.</b> Num servidor com poucos jogadores, perder um item trabalhado é frustrante demais.</p>
 
-  <h3>Aumentar uma opção: no começo e no fim do jogo</h3>
+  <h3>A Harmony: sobe uma linha sorteada <span class="tag t-ok">combinado</span></h3>
   <div class="grid g2">
-    <div class="card"><h4>🌱 Começo e meio do jogo</h4><p><b>Chaos Machine</b>: item + Bless + Soul + zen sobe a última opção um degrau. Só vale até a <b>metade da faixa</b> (exemplo: HP máx que vai de 2 a 6 sobe pela Chaos Machine só até 4%; daí para cima, só com Harmony). Assim o jogador novo já melhora o item com o que tem, e as Bless e Soul que sobram ganham uso.</p></div>
-    <div class="card"><h4>🏆 Fim de jogo</h4><p><b>Harmony</b> direto no item, com chance melhor, <b>até o máximo</b> da faixa. As <b>Refining Stones</b> da Refinaria aumentam essa chance (Lower +10%, Higher +20%).</p></div>
+    <div class="card"><h4>🎲 Como funciona</h4><p>Arrasta a Harmony no item: ela sorteia <b>uma das linhas</b> e sobe um degrau nela. Linhas que já estão no máximo <b>ficam fora do sorteio</b>, então nenhuma joia é desperdiçada.<br><b>Chance alta</b> (exemplo: 90%), num arquivo de configuração, para ajustar depois sem mexer no código.</p></div>
+    <div class="card"><h4>🧠 A estratégia que aparece</h4><p>Com <b>1 linha</b> no item, a Harmony vai sempre nela. Com <b>4 linhas</b>, ela se espalha. Então quem quer uma linha muito alta <b>sobe ela antes</b> de pôr a próxima com a Life. É uma decisão simples, sem janela nenhuma.</p></div>
   </div>
-  <div class="scroll"><table class="tb" style="text-align:center;margin-top:12px">
-    <tr><th>Degrau da opção</th><th>1º</th><th>2º</th><th>3º</th><th>4º</th></tr>
-    <tr><td><b>Chance da Harmony</b> (exemplo)</td><td>80%</td><td>65%</td><td>50%</td><td>35%</td></tr>
-  </table></div>
-  <p style="color:var(--mut);font-size:.9em;margin-top:10px">Os nomes Fate e Purity são só sugestão. Como conseguir: drop de bosses e eventos, receitas na Chaos Machine e recompensa de quests. A "Seal" (travar) saiu, porque com a regra da última opção as anteriores já ficam fixas. Esse modelo pode mudar no futuro.</p>
+  <div class="grid g2" style="margin-top:12px">
+    <div class="card"><h4>🌱 Começo do jogo: Chaos Machine</h4><p>Item + Bless + Soul + zen faz o mesmo que a Harmony (sobe uma linha sorteada), mas só até a <b>metade da faixa</b>. Exemplo: HP máx que vai de 2 a 6 sobe pela Chaos Machine só até 4%; daí para cima, só com Harmony. Assim o jogador novo já melhora o item, e as Bless e Soul que sobram ganham uso.</p></div>
+    <div class="card"><h4>💎 Refinaria: Refining Stones <span class="tag t-sug">sugestão</span></h4><p>Harmony + <b>Higher Refining Stone</b> = sobe a linha que o <b>jogador escolher</b>, em vez de uma sorteada. <b>Lower Refining Stone</b> = +10% de chance. Assim a Refinaria continua importante: ela dá controle a quem quer um item perfeito.</p></div>
+  </div>
+  <p style="color:var(--mut);font-size:.9em;margin-top:10px">Os nomes Fate e Purity são só sugestão. Como conseguir: drop de bosses e eventos, receitas na Chaos Machine e recompensa de quests. Todas as chances ficam em arquivo de configuração. Esse modelo pode mudar no futuro.</p>
 
-  <h3>Exemplo: um jogador montando a armadura dele</h3>
+  <h3>Exemplo: um jogador consertando e montando a armadura dele</h3>
   <div class="tl">
-    <div class="et" data-n="1"><div class="card"><b>Dropou</b> uma Dragon Armor excellent com 1 opção: <b>HP máx +2%</b> <span style="color:var(--mut)">(pode ir de 2 a 6)</span>. O valor veio baixo.</div></div>
+    <div class="et" data-n="1"><div class="card"><b>Dropou</b> uma Dragon Armor excellent com 3 opções: <span class="k3">HP máx +3%</span> <span class="fx">(2 a 6)</span>, <span class="k0">Zen extra +20%</span> <span class="fx">(10 a 30)</span> e <span class="k4">Redução de dano +2%</span> <span class="fx">(2 a 5)</span>. O Zen não serve para nada no PvP.</div></div>
     <div class="et" data-n="2"><div class="card">Usou <b>Bless e Soul</b> até +9 e a <b>Chaos Machine</b> até +13, igual a hoje.</div></div>
-    <div class="et" data-n="3"><div class="card">Na <b>Chaos Machine com Bless + Soul</b>, subiu o HP máx: <b>+2% → +3%</b>.</div></div>
-    <div class="et" data-n="4"><div class="card">Usou <b>Life</b> (80%): entrou a 2ª opção, <b>Mana máx +2%</b>. Não era o que queria. Agora o HP máx está <b>fixo</b>.</div></div>
-    <div class="et" data-n="5"><div class="card">Usou <b>Fate</b> na última opção: Mana máx virou <b>Zen extra</b>. Fate de novo: virou <b>Redução de dano +2%</b> <span style="color:var(--mut)">(pode ir de 2 a 5)</span>. Essa serve.</div></div>
-    <div class="et" data-n="6"><div class="card">Usou <b>Harmony</b> (com uma Higher Refining Stone): Redução de dano <b>+2% → +3% → +4%</b>.</div></div>
-    <div class="et" data-n="7"><div class="card">Tentou a 3ª opção com <b>Life</b> (60%) e falhou. A armadura ficou como estava. Vai juntar mais joias. <b>A armadura é dele, construída aos poucos.</b></div></div>
+    <div class="et" data-n="3"><div class="card">Usou <b>Purity</b> e tocou na linha do <b>Zen</b>: ela saiu. As outras duas não mudaram.</div></div>
+    <div class="et" data-n="4"><div class="card">Usou <b>Harmony</b> 3 vezes. O sorteio caiu 2 vezes no HP e 1 vez na Redução: <b>HP máx +5%</b> e <b>Redução de dano +3%</b>.</div></div>
+    <div class="et" data-n="5"><div class="card">Usou <b>Life</b> (60%): entrou a 3ª opção, <b>Mana máx +2%</b>. Não era o que queria. Usou <b>Fate</b> nessa linha: virou <b>Refletir dano +3%</b>. Essa serve.</div></div>
+    <div class="et" data-n="6"><div class="card">Juntou uma <b>Higher Refining Stone</b> e usou com a Harmony escolhendo a Redução de dano: <b>+3% → +4%</b>.</div></div>
+    <div class="et" data-n="7"><div class="card">Tentou a 4ª opção com <b>Life</b> (40%) e falhou. A armadura ficou como estava. <b>Nada do que ele já tinha foi perdido.</b></div></div>
   </div>
   <div class="opiniao" data-sec="custom"></div>
 </section>
@@ -998,8 +998,10 @@ const PERGUNTAS=[
   {id:"jexc",t:"Jewel of Excellent custom",e:"Ela já adiciona +1 opção com 100%, o que se sobrepõe à Life nova.",o:["Só transforma comum em excellent ★","Continua como hoje","Sai do jogo"]},
   {id:"add",t:"Opção adicional (+4 a +28) e Jewel of Additional",e:"",o:["Opção vira excellent e a joia sai ★","Continua como hoje"]},
   {id:"lvlfull",t:"Jewels of Level, Skill, Luck e Full",e:"",o:["Continuam ★","Só para evento ou GM","Saem"]},
-  {id:"refino",t:"Refining Stones no sistema novo",e:"",o:["Aumentam a chance da Harmony ★","Saem"]},
+  {id:"refino",t:"Refining Stones no sistema novo",e:"",o:["Ajudam a Harmony (Higher escolhe a linha, Lower +10%) ★","Saem"]},
   {id:"aneisatr",t:"Força, Agilidade, Vitalidade e Energia como opção de anel",e:"Já funcionam no jogo hoje (o ancient dá +5/+10).",o:["Entram ★","Não entram"]},
+  {id:"linha",t:"Fate e Purity: o jogador escolhe em qual linha mexer?",e:"O que sai no lugar continua sorteado. Sem isso, um item que cai com uma linha ruim não tem conserto.",o:["Sim, escolhe a linha ★","Não, linha sorteada também"]},
+  {id:"chharm",t:"Chance da Harmony",e:"Fica em arquivo de configuração; dá para mudar depois.",o:["Alta, uns 90% ★","Média, uns 70%","100%"]},
   {id:"chaosup",t:"Chaos Machine com Bless + Soul aumentando os primeiros degraus",e:"Para o jogador novo melhorar o item antes de ter Harmony.",o:["Sim ★","Não, só a Harmony"]},
   {id:"harmant",t:"Opções de Harmony que os itens já têm hoje",e:"Mexe na Refinaria e nos eventos.",o:["Converter em opção excellent","Manter até o item ser trabalhado","Estudar antes de decidir ★"]},
   {id:"o380",t:"Opção 380",e:"",o:["Manter na 1ª fase e decidir com o simulador ★","Vira opção excellent"]},
