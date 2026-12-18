@@ -108,7 +108,7 @@ ul.lista{margin:6px 0 0;padding-left:20px}ul.lista li{margin:5px 0;color:#c9d2df
 .mt .band{background:rgb(20,20,24);margin:6px 4px;padding:8px;font-weight:700}
 .c-w{color:#fff}.c-bl{color:#7FB2FF}.c-gr{color:#19C81C}.c-gg{color:#3fe06a}.c-ye{color:#FFCC19}.c-gy{color:#8d8d8d}.c-rd{color:#FF3319}.c-vi{color:#B266FF}.c-or{color:#ff9a3c}.c-tl{color:#4fe3d8}
 .k0{color:#D0D0D0}.k1{color:#70C779}.k2{color:#68A9FF}.k3{color:#BE80FF}.k4{color:#FFAB45}
-.fx{color:#8a8f99;font-size:.9em}
+.fx{color:#8a8f99;font-size:.9em;white-space:nowrap}
 .tipcap{width:300px;max-width:100%;text-align:center;font-size:.85em;color:var(--mut);margin-top:6px}
 .tipbox{display:flex;flex-direction:column;align-items:center}
 .mark{outline:2px dashed #5fe0a6;outline-offset:1px}
@@ -213,7 +213,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
 <section id="tooltip">
   <div class="num">PARTE 1</div>
   <h2>O item: a descrição de hoje e a nova</h2>
-  <p class="lead">À esquerda, a descrição de um item como ela aparece <b>hoje no nosso jogo</b> (cópia do Excellent Ring of Ice +13 que foi testado). À direita, o <b>mesmo item no modelo novo</b>. O que muda está marcado com tracejado verde.</p>
+  <p class="lead">À esquerda, a descrição de um item como ela aparece <b>hoje no nosso jogo</b> (cópia do Excellent Ring of Ice +13 que foi testado). À direita, o <b>mesmo item no modelo novo</b>. O que muda está marcado com tracejado verde. O número em cinza ao lado de cada opção, como <span class="fx">(2 a 5)</span>, mostra <b>até onde aquela opção pode chegar</b>.</p>
   <div class="tips">
     <div class="tipbox">
       <div class="mt" style="--acc:#E6A23C">
@@ -251,12 +251,12 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <div class="l c-bl">Luck (taxa de sucesso com Jewel of Soul +25%)</div><div class="l c-bl">Luck (taxa de dano crítico +5%)</div>
         <div class="band c-gg">Excellent Option</div>
         <div class="mark" style="margin:0 6px">
-        <div class="l k0">[Normal] Taxa de sucesso de defesa +8% <span class="fx">[5–10]</span></div>
-        <div class="l k1">[Incomum] Recuperação automática de HP 2% <span class="fx">[1–3]</span></div>
-        <div class="l k1">[Incomum] Aumenta Mana máx +4% <span class="fx">[2–5]</span></div>
-        <div class="l k3">[Épico] Aumenta HP máx +5% <span class="fx">[3–6]</span></div>
-        <div class="l k3">[Épico] Refletir dano +3% <span class="fx">[2–6]</span></div>
-        <div class="l k4">[Lendário] Redução de dano +4% <span class="fx">[2–5]</span></div>
+        <div class="l k0">[Normal] Taxa de sucesso de defesa +8% <span class="fx">(5 a 10)</span></div>
+        <div class="l k1">[Incomum] Recuperação automática de HP 2% <span class="fx">(1 a 3)</span></div>
+        <div class="l k1">[Incomum] Aumenta Mana máx +4% <span class="fx">(2 a 5)</span></div>
+        <div class="l k3">[Épico] Aumenta HP máx +5% <span class="fx">(3 a 6)</span></div>
+        <div class="l k3">[Épico] Refletir dano +3% <span class="fx">(2 a 6)</span></div>
+        <div class="l k4">[Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div>
         </div>
       </div>
       <div class="tipcap"><span class="tag t-sug">Novo</span> rascunho</div>
@@ -272,7 +272,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     </div>
     <div class="lado novo"><div class="rot">Novo</div>
       <ul class="lista">
-        <li>Cada opção ganha uma <b>faixa de valor</b>, mostrada em cinza: <span class="c-gy">[2–5]</span>. Dois anéis com a mesma opção podem ter valores diferentes, e o jogador sabe se o dele está bom.</li>
+        <li>O número da opção é o <b>valor que o item tem</b>. Ao lado, em cinza, aparece <b>até onde aquela opção pode chegar</b>. Exemplo: <span class="k4">Redução de dano +4%</span> <span class="fx">(2 a 5)</span> quer dizer que o anel <b>tem 4%</b>, e que essa opção sai entre 2% (pior) e 5% (melhor). Então ele está quase no máximo, e a Harmony ainda pode subir para 5%.</li>
         <li>As cores e as classes de opção continuam iguais.</li>
         <li>A opção adicional da Life vira <b>uma das opções excellent</b> (ver Parte 2).</li>
         <li>O layout da descrição (cabeçalho, RANK, cards, SCORE) continua o mesmo.</li>
@@ -318,7 +318,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       <ul class="lista">
         <li>Quanto mais opções o item já tem, <b>menor a chance</b> (100%, 80%, 60%, 40%, 25%, 10%).</li>
         <li>Se falhar, <b>o item não perde nada</b>.</li>
-        <li>A linha "Dano/Defesa adicional +4 até +28" <b>continua existindo</b>, mas como <b>uma das opções excellent que podem ser sorteadas</b> (ex.: <span class="k1">Defesa adicional +24 [12–28]</span>).</li>
+        <li>A linha "Dano/Defesa adicional +4 até +28" <b>continua existindo</b>, mas como <b>uma das opções excellent que podem ser sorteadas</b> (ex.: <span class="k1">Defesa adicional +24</span> <span class="fx">(pode ir de 12 a 28)</span>).</li>
       </ul>
     </div>
   </div>
@@ -501,8 +501,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <div class="l c-bl">Luck (taxa de sucesso com Jewel of Soul +25%)</div><div class="l c-bl">Luck (taxa de dano crítico +5%)</div>
         <div class="band c-gg">Excellent Option</div>
         <div class="mark" style="margin:0 6px">
-        <div class="l k1">[Incomum] Defesa adicional +24 <span class="fx">[12–28]</span></div>
-        <div class="l k3">[Épico] Aumenta HP máx +4% <span class="fx">[3–6]</span></div>
+        <div class="l k1">[Incomum] Defesa adicional +24 <span class="fx">(12 a 28)</span></div>
+        <div class="l k3">[Épico] Aumenta HP máx +4% <span class="fx">(3 a 6)</span></div>
         </div>
         <div class="band c-ye">Ancient Option</div>
         <div class="mark" style="margin:0 6px">
@@ -634,11 +634,11 @@ svg text{font-family:Inter,system-ui,sans-serif}
 
   <h3>Exemplo: um jogador montando a armadura dele</h3>
   <div class="tl">
-    <div class="et" data-n="1"><div class="card"><b>Dropou</b> uma Dragon Armor excellent com 1 opção: <b>HP máx +2%</b> <span style="color:var(--mut)">[2–6]</span>. O valor veio baixo.</div></div>
+    <div class="et" data-n="1"><div class="card"><b>Dropou</b> uma Dragon Armor excellent com 1 opção: <b>HP máx +2%</b> <span style="color:var(--mut)">(pode ir de 2 a 6)</span>. O valor veio baixo.</div></div>
     <div class="et" data-n="2"><div class="card">Usou <b>Bless e Soul</b> até +9 e a <b>Chaos Machine</b> até +13, igual a hoje.</div></div>
     <div class="et" data-n="3"><div class="card">Na <b>Chaos Machine com Bless + Soul</b>, subiu o HP máx: <b>+2% → +3%</b>.</div></div>
     <div class="et" data-n="4"><div class="card">Usou <b>Life</b> (80%): entrou a 2ª opção, <b>Mana máx +2%</b>. Não era o que queria. Agora o HP máx está <b>fixo</b>.</div></div>
-    <div class="et" data-n="5"><div class="card">Usou <b>Fate</b> na última opção: Mana máx virou <b>Zen extra</b>. Fate de novo: virou <b>Redução de dano +2%</b> <span style="color:var(--mut)">[2–5]</span>. Essa serve.</div></div>
+    <div class="et" data-n="5"><div class="card">Usou <b>Fate</b> na última opção: Mana máx virou <b>Zen extra</b>. Fate de novo: virou <b>Redução de dano +2%</b> <span style="color:var(--mut)">(pode ir de 2 a 5)</span>. Essa serve.</div></div>
     <div class="et" data-n="6"><div class="card">Usou <b>Harmony</b> (com uma Higher Refining Stone): Redução de dano <b>+2% → +3% → +4%</b>.</div></div>
     <div class="et" data-n="7"><div class="card">Tentou a 3ª opção com <b>Life</b> (60%) e falhou. A armadura ficou como estava. Vai juntar mais joias. <b>A armadura é dele, construída aos poucos.</b></div></div>
   </div>
@@ -699,7 +699,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <div class="lado novo"><div class="rot">Novo</div>
       <ul class="lista">
         <li><span class="tag t-sug">Sugestão</span> <b>Mesma ideia e mesmos ranks</b>, para o jogador não estranhar.</li>
-        <li><span class="tag t-sug">Sugestão</span> As opções passam a contar <b>pelo valor dentro da faixa</b>: um +5% numa faixa de [2–5] vale mais que um +2%.</li>
+        <li><span class="tag t-sug">Sugestão</span> As opções passam a contar <b>pelo valor dentro da faixa</b>: numa opção que pode ir de 2% a 5%, um item com +5% vale mais que um com +2%.</li>
         <li><span class="tag t-sug">Sugestão</span> Passam a contar a <b>linha ancient</b> de cada peça, o <b>set completo</b> e os <b>itens únicos</b>.</li>
         <li><span class="tag t-sug">Sugestão</span> Socket sai da conta, e Harmony sai como opção própria.</li>
         <li><span class="tag t-ab">Falta decidir</span> O score vai servir para ranking ou para formar partidas de PvP? Se sim, precisa ser calculado no servidor, para ninguém conseguir trapacear.</li>
