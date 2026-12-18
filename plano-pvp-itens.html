@@ -35,6 +35,7 @@ b{color:#fff}
 .t-ok{background:#0f3a29;color:#7ff0bd;border:1px solid #1c6b4b}
 .t-sug{background:#12294a;color:#a8cbff;border:1px solid #24508f}
 .t-ab{background:#3d2e0c;color:#ffd780;border:1px solid #7a5a16}
+.t-cfg{background:#2a2140;color:#d2b8ff;border:1px solid #5a4590}
 .t-muda{background:#3d1416;color:#ff9a9a;border:1px solid #7a2a2e}
 .t-hj{background:#3a1416;color:#ffb3b3;border:1px solid #7a2a2a}
 
@@ -396,7 +397,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       </ul>
     </div>
   </div>
-  <h3>Life no modelo novo: chance para cada opção nova <span class="tag t-sug">sugestão</span></h3>
+  <h3>Life no modelo novo: chance para cada opção nova <span class="tag t-sug">sugestão</span> <span class="tag t-cfg">⚙️ ajustável</span></h3>
   <div class="scroll"><table class="tb" style="text-align:center">
     <tr><th>Opção</th><th>1ª</th><th>2ª</th><th>3ª</th><th>4ª</th><th>5ª</th><th>6ª</th></tr>
     <tr><td><b>Chance</b></td><td>80%</td><td>75%</td><td>70%</td><td>65%</td><td>60%</td><td>50%</td></tr>
@@ -660,7 +661,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <div class="dica" style="margin-top:12px"><b>Por que a Fate e a Purity deixam escolher a linha:</b> se um item cai com 3 opções e uma delas é ruim, o jogador troca ou tira <b>só aquela</b>, e as outras não mudam. Assim todo item tem conserto, e um item que já cai com opções boas vale muito. O que sai no lugar continua sorteado.</div>
   <p style="color:var(--mut);font-size:.9em;margin-top:8px"><b>O item nunca quebra nem desce.</b> Num servidor com poucos jogadores, perder um item trabalhado é frustrante demais.</p>
 
-  <h3>A Harmony: sobe uma linha sorteada <span class="tag t-ok">combinado</span></h3>
+  <h3>A Harmony: sobe uma linha sorteada <span class="tag t-ok">combinado</span> <span class="tag t-cfg">⚙️ ajustável</span></h3>
   <div class="grid g2">
     <div class="card"><h4>🎲 Como funciona</h4><p>Arrasta a Harmony no item: ela sorteia <b>uma das linhas</b> e sobe um degrau nela. Linhas que já estão no máximo <b>ficam fora do sorteio</b>, então nenhuma joia é desperdiçada.<br><b>Chance alta</b> (exemplo: 90%), num arquivo de configuração, para ajustar depois sem mexer no código.</p></div>
     <div class="card"><h4>🧠 A estratégia que aparece</h4><p>Com <b>1 linha</b> no item, a Harmony vai sempre nela. Com <b>4 linhas</b>, ela se espalha. Então quem quer uma linha muito alta <b>sobe ela antes</b> de pôr a próxima com a Life. É uma decisão simples, sem janela nenhuma.</p></div>
@@ -670,6 +671,23 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <div class="card"><h4>💎 Refinaria: Refining Stones <span class="tag t-sug">sugestão</span></h4><p>Harmony + <b>Higher Refining Stone</b> = sobe a linha que o <b>jogador escolher</b>, em vez de uma sorteada. <b>Lower Refining Stone</b> = +10% de chance. Assim a Refinaria continua importante: ela dá controle a quem quer um item perfeito.</p></div>
   </div>
   <p style="color:var(--mut);font-size:.9em;margin-top:10px">Os nomes Fate e Purity são só sugestão. Como conseguir: drop de bosses e eventos, receitas na Chaos Machine e recompensa de quests. Todas as chances ficam em arquivo de configuração. Esse modelo pode mudar no futuro.</p>
+
+  <h3>⚙️ Tudo o que fica ajustável <span class="tag t-cfg">arquivo de configuração</span></h3>
+  <p style="color:#c9d2df">Estes números ficam num arquivo de texto do servidor. Para mudar, basta trocar o número e recarregar, <b>sem mexer no código</b>. Os valores abaixo são só o ponto de partida.</p>
+  <div class="scroll"><table class="tb">
+    <tr><th style="width:34%">O que ajusta</th><th style="width:36%">Valor inicial</th><th>Exemplo de mudança</th></tr>
+    <tr><td><b>Life</b>: chance de cada opção nova</td><td>80%, 75%, 70%, 65%, 60%, 50%</td><td>Deixar mais fácil no começo da temporada</td></tr>
+    <tr><td><b>Harmony</b>: chance de subir um degrau</td><td>90%</td><td>Baixar se os itens chegarem no máximo rápido demais</td></tr>
+    <tr><td><b>Fate</b> e <b>Purity</b>: chance</td><td>100%</td><td>Pôr uma chance, se ficarem fáceis demais</td></tr>
+    <tr><td><b>Chaos Machine</b> (Bless + Soul): chance e até onde sobe</td><td>Até a metade da faixa</td><td>Subir até 2/3 da faixa</td></tr>
+    <tr><td><b>Refining Stones</b>: bônus</td><td>Lower +10% · Higher escolhe a linha</td><td>Lower +15%</td></tr>
+    <tr><td><b>Faixa de cada opção</b> (mínimo e máximo)</td><td>Catálogo da Parte 3</td><td>HP máx de 2–6% para 2–8%</td></tr>
+    <tr><td><b>Raridade de cada opção</b> no sorteio</td><td>[Lendário] mais rara que [Normal]</td><td>Deixar [Lendário] um pouco mais comum</td></tr>
+    <tr><td><b>Drop</b> de excellent e ancient</td><td>Como hoje</td><td>Dobrar o drop de ancient num evento</td></tr>
+    <tr><td><b>Tetos</b> (crítico, redução de dano, Resistência elemental)</td><td>50% · 75% · 60%</td><td>Redução de dano no máximo 70%</td></tr>
+    <tr><td><b>Imunidade</b> depois de congelar ou empurrar</td><td>3 segundos</td><td>2 segundos</td></tr>
+    <tr><td><b>Força de cada skill</b> e valor dos nós da árvore</td><td>Saem do simulador</td><td>Death Stab de 160% para 150%</td></tr>
+  </table></div>
 
   <h3>Exemplo: um jogador consertando e montando a armadura dele</h3>
   <div class="tl">
