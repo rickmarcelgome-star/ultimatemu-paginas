@@ -119,6 +119,8 @@ ul.lista{margin:6px 0 0;padding-left:20px}ul.lista li{margin:5px 0;color:#c9d2df
 .mt .band{background:rgb(20,20,24);margin:6px 4px;padding:8px;font-weight:700}
 .c-w{color:#fff}.c-bl{color:#7FB2FF}.c-gr{color:#19C81C}.c-gg{color:#3fe06a}.c-ye{color:#FFCC19}.c-gy{color:#8d8d8d}.c-rd{color:#FF3319}.c-vi{color:#B266FF}.c-or{color:#ff9a3c}.c-tl{color:#4fe3d8}
 .k0{color:#D0D0D0}.k1{color:#70C779}.k2{color:#68A9FF}.k3{color:#BE80FF}.k4{color:#FFAB45}
+.tb.cat tr.grp td{background:#1d2230;color:#ffd77a;font-weight:700;font-size:1.02em;padding:9px}
+.tb.cat td:nth-child(2){white-space:nowrap}
 .fx{color:#8a8f99;font-size:.9em;white-space:nowrap}
 .glos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px;margin-top:10px}
 .glos div{background:#151a22;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-size:.88em;color:#c9d2df}
@@ -393,7 +395,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <li><span class="tag t-sug">Sugestão</span> As opções mais fortes ([Lendário]) <b>saem menos</b> no sorteio do que as fracas ([Normal]).</li>
         <li><span class="tag t-ok">Combinado</span> As classes [Normal] a [Lendário] continuam.</li>
         <li><span class="tag t-ok">Combinado</span> O jogador <b>adiciona opções com a Life</b> e trabalha os valores com as outras joias (Parte 6).</li>
-        <li><span class="tag t-ab">Falta decidir</span> O máximo continua <b>6 opções</b> (como hoje) ou cai para 4?</li>
+        <li><span class="tag t-ok">Combinado</span> O máximo continua <b>6 opções</b> por item, como hoje no servidor (item full).</li>
       </ul>
     </div>
   </div>
@@ -406,51 +408,45 @@ svg text{font-family:Inter,system-ui,sans-serif}
 
   <h3>Catálogo de opções (rascunho) <span class="tag t-sug">sugestão</span></h3>
   <p style="color:var(--mut);font-size:.9em">Os valores são só exemplo: os números finais saem do simulador. Marquem no campo abaixo quais ficam, quais saem e quais faltam.</p>
-  <div class="dica"><b>Como ler as tabelas:</b> é a lista de <b>todas as opções que podem sair</b> naquele tipo de item. Um item tem <b>no máximo 6</b> delas, sorteadas.<br>
-  <b>Faixa</b> = do pior ao melhor valor que a opção pode ter. <b>Classe</b> = quão forte e rara ela é: [Normal] sai muito e vale pouco no score, [Lendário] sai pouco e vale muito. <b>Vem de</b> = onde esse efeito já existe hoje no jogo (por isso não precisa programar efeito novo).</div>
-  <div class="grid g2">
-    <div class="card"><h4>⚔️ Armas e pingentes (ataque)</h4>
-      <div class="scroll"><table class="tb">
-        <tr><th>Opção</th><th>Faixa</th><th>Classe</th><th>Vem de</th></tr>
-        <tr><td>Dano +%</td><td>1–4%</td><td>Épico</td><td>excellent</td></tr>
-        <tr><td>Dano por nível do personagem</td><td>+1 a cada 20 níveis até +1 a cada 10</td><td>Épico</td><td>excellent</td></tr>
-        <tr><td>Chance de dano excelente</td><td>4–10%</td><td>Lendário</td><td>excellent</td></tr>
-        <tr><td>Velocidade de ataque</td><td>+3 a +7</td><td>Épico</td><td>excellent</td></tr>
-        <tr><td>Vida / Mana ao matar</td><td>pequena</td><td>Normal</td><td>excellent</td></tr>
-        <tr><td>Dano adicional</td><td>+4 a +28</td><td>Incomum</td><td>adicional (Life)</td></tr>
-        <tr><td>Dano mínimo / máximo</td><td>+10 a +40</td><td>Incomum</td><td>set</td></tr>
-        <tr><td>Dano de skill</td><td>+5 a +30</td><td>Raro</td><td>set</td></tr>
-        <tr><td>Chance de crítico</td><td>2–5%</td><td>Raro</td><td>set</td></tr>
-        <tr><td>Dano crítico / excelente</td><td>+10 a +50</td><td>Raro</td><td>set</td></tr>
-        <tr><td>Chance de dano duplo</td><td>1–4%</td><td>Lendário</td><td>set</td></tr>
-        <tr><td>Ignorar defesa</td><td>1–3%</td><td>Lendário</td><td>set / asas</td></tr>
-        <tr><td>Taxa de acerto</td><td>+5 a +20</td><td>Normal</td><td>380 / Harmony</td></tr>
-        <tr><td>Dano em PvP</td><td>+50 a +200</td><td>Raro</td><td>380</td></tr>
-      </table></div>
-    </div>
-    <div class="card"><h4>🛡️ Armaduras e escudos (defesa)</h4>
-      <div class="scroll"><table class="tb">
-        <tr><th>Opção</th><th>Faixa</th><th>Classe</th><th>Vem de</th></tr>
-        <tr><td>HP máx +%</td><td>2–6%</td><td>Épico</td><td>excellent</td></tr>
-        <tr><td>Redução de dano</td><td>2–5%</td><td>Lendário</td><td>excellent</td></tr>
-        <tr><td>Refletir dano</td><td>2–6%</td><td>Épico</td><td>excellent</td></tr>
-        <tr><td>Taxa de defesa</td><td>5–10%</td><td>Normal</td><td>excellent</td></tr>
-        <tr><td>Mana máx +%</td><td>2–5%</td><td>Incomum</td><td>excellent</td></tr>
-        <tr><td>Zen extra</td><td>10–30%</td><td>Normal</td><td>excellent</td></tr>
-        <tr><td>Defesa adicional</td><td>+12 a +28</td><td>Incomum</td><td>adicional (Life)</td></tr>
-        <tr><td>HP fixo</td><td>+50 a +200</td><td>Incomum</td><td>380</td></tr>
-        <tr><td>SD máx</td><td>+200 a +700</td><td>Raro</td><td>380</td></tr>
-        <tr><td>Recuperação de SD</td><td>+5 a +20</td><td>Raro</td><td>380</td></tr>
-        <tr><td>Defesa em PvP</td><td>+50 a +200</td><td>Raro</td><td>380</td></tr>
-        <tr><td>Defesa fixa</td><td>+10 a +40</td><td>Normal</td><td>set</td></tr>
-        <tr><td>Resistência elemental</td><td>3–10%</td><td>Raro</td><td>anéis de elemento (Parte 11)</td></tr>
-      </table></div>
-    </div>
-  </div>
-  <div class="grid g2" style="margin-top:12px">
-    <div class="card"><h4>💍 Anéis</h4><p>As opções de defesa, mais <b>Recuperação de HP</b> (1–3%) e <b>Resistência elemental</b>. <span class="tag t-ab">Falta decidir</span> Força, Agilidade, Vitalidade e Energia (+5 a +20) também entram?</p></div>
-    <div class="card"><h4>🪽 Asas</h4><p>As opções de hoje das asas (HP, MP, ignorar defesa, retorno de dano, recuperação total de HP e MP), todas com faixa de valor.</p></div>
-  </div>
+  <div class="dica"><b>Como ler a tabela:</b> é a lista de <b>todas as opções que podem sair</b> naquele tipo de item. Um item tem <b>no máximo 6</b> delas, sorteadas.<br>
+  <b>Faixa</b> = do pior ao melhor valor que a opção pode ter. <b>Força</b> = quão forte e rara ela é: [Normal] sai muito e vale pouco no score, [Lendário] sai pouco e vale muito. <b>Já existe hoje em</b> = onde esse efeito já funciona no jogo (por isso não precisa programar efeito novo).</div>
+  <div class="scroll"><table class="tb cat">
+    <tr><th style="width:32%">Opção</th><th style="width:26%">Faixa (pior → melhor)</th><th style="width:16%">Força</th><th>Já existe hoje em</th></tr>
+    <tr class="grp"><td colspan="4">⚔️ Armas e pingentes (ataque)</td></tr>
+    <tr><td>Dano +%</td><td>1% → 4%</td><td><span class="k3">[Épico]</span></td><td>excellent</td></tr>
+    <tr><td>Dano por nível do personagem</td><td>+1 a cada 20 níveis → +1 a cada 10</td><td><span class="k3">[Épico]</span></td><td>excellent</td></tr>
+    <tr><td>Chance de dano excelente</td><td>4% → 10%</td><td><span class="k4">[Lendário]</span></td><td>excellent</td></tr>
+    <tr><td>Velocidade de ataque</td><td>+3 → +7</td><td><span class="k3">[Épico]</span></td><td>excellent</td></tr>
+    <tr><td>Vida / Mana ao matar</td><td>1% → 3%</td><td><span class="k0">[Normal]</span></td><td>excellent</td></tr>
+    <tr><td>Dano adicional</td><td>+4 → +28</td><td><span class="k1">[Incomum]</span></td><td>opção adicional (Life)</td></tr>
+    <tr><td>Dano mínimo / máximo</td><td>+10 → +40</td><td><span class="k1">[Incomum]</span></td><td>bônus de set</td></tr>
+    <tr><td>Dano de skill</td><td>+5 → +30</td><td><span class="k2">[Raro]</span></td><td>bônus de set</td></tr>
+    <tr><td>Chance de crítico</td><td>2% → 5%</td><td><span class="k2">[Raro]</span></td><td>bônus de set</td></tr>
+    <tr><td>Dano crítico / excelente</td><td>+10 → +50</td><td><span class="k2">[Raro]</span></td><td>bônus de set</td></tr>
+    <tr><td>Chance de dano duplo</td><td>1% → 4%</td><td><span class="k4">[Lendário]</span></td><td>bônus de set</td></tr>
+    <tr><td>Ignorar defesa</td><td>1% → 3%</td><td><span class="k4">[Lendário]</span></td><td>bônus de set e asas</td></tr>
+    <tr><td>Taxa de acerto</td><td>+5 → +20</td><td><span class="k0">[Normal]</span></td><td>opção 380 e Harmony</td></tr>
+    <tr><td>Dano em PvP</td><td>+50 → +200</td><td><span class="k2">[Raro]</span></td><td>opção 380</td></tr>
+    <tr class="grp"><td colspan="4">🛡️ Armaduras e escudos (defesa)</td></tr>
+    <tr><td>HP máx +%</td><td>2% → 6%</td><td><span class="k3">[Épico]</span></td><td>excellent</td></tr>
+    <tr><td>Redução de dano</td><td>2% → 5%</td><td><span class="k4">[Lendário]</span></td><td>excellent</td></tr>
+    <tr><td>Refletir dano</td><td>2% → 6%</td><td><span class="k3">[Épico]</span></td><td>excellent</td></tr>
+    <tr><td>Taxa de defesa</td><td>5% → 10%</td><td><span class="k0">[Normal]</span></td><td>excellent</td></tr>
+    <tr><td>Mana máx +%</td><td>2% → 5%</td><td><span class="k1">[Incomum]</span></td><td>excellent</td></tr>
+    <tr><td>Zen extra</td><td>10% → 30%</td><td><span class="k0">[Normal]</span></td><td>excellent</td></tr>
+    <tr><td>Defesa adicional</td><td>+12 → +28</td><td><span class="k1">[Incomum]</span></td><td>opção adicional (Life)</td></tr>
+    <tr><td>HP fixo</td><td>+50 → +200</td><td><span class="k1">[Incomum]</span></td><td>opção 380</td></tr>
+    <tr><td>SD máx</td><td>+200 → +700</td><td><span class="k2">[Raro]</span></td><td>opção 380</td></tr>
+    <tr><td>Recuperação de SD</td><td>+5 → +20</td><td><span class="k2">[Raro]</span></td><td>opção 380</td></tr>
+    <tr><td>Defesa em PvP</td><td>+50 → +200</td><td><span class="k2">[Raro]</span></td><td>opção 380</td></tr>
+    <tr><td>Defesa fixa</td><td>+10 → +40</td><td><span class="k0">[Normal]</span></td><td>bônus de set</td></tr>
+    <tr><td>Resistência elemental</td><td>3% → 10%</td><td><span class="k2">[Raro]</span></td><td>anéis de elemento (Parte 11)</td></tr>
+    <tr class="grp"><td colspan="4">💍 Anéis: as opções de defesa, mais estas</td></tr>
+    <tr><td>Recuperação de HP</td><td>1% → 3%</td><td><span class="k1">[Incomum]</span></td><td>opção adicional (Life)</td></tr>
+    <tr><td>Força, Agilidade, Vitalidade ou Energia</td><td>+5 → +20</td><td><span class="k1">[Incomum]</span></td><td>linha do ancient <span class="tag t-ab">Falta decidir</span></td></tr>
+    <tr class="grp"><td colspan="4">🪽 Asas</td></tr>
+    <tr><td colspan="4">As opções de hoje de cada asa (HP, MP, ignorar defesa, retorno de dano, recuperação total de HP e MP), todas ganhando faixa de valor.</td></tr>
+  </table></div>
   <div class="dica" style="margin-top:12px"><b>Fora do catálogo:</b> dano elemental extra (fogo, gelo, raio, veneno, terra). O jogo não tem monstros nem magias desse tipo. Veja a Resistência elemental na Parte 11.</div>
   <div class="opiniao" data-sec="exc"></div>
 </section>
@@ -1022,7 +1018,6 @@ svg text{font-family:Inter,system-ui,sans-serif}
 const SECOES={porque:"Por que mudar",tooltip:"O item: descrição",nivel:"Nível e joias do dia a dia",exc:"Opções excellent",ancient:"Ancients",outros:"Harmony, 380, Socket e outros",custom:"Joias custom e novas",unicos:"Itens únicos",score:"Score de itens",arvore:"Árvore e ascensão",atributos:"Atributos e resets",dano:"Dano e PvP",etapas:"Etapas"};
 const PERGUNTAS=[
  ["Itens",[
-  {id:"maxexc",t:"Máximo de opções excellent por item",e:"Hoje são 6. Com a Life adicionando opções, dá para manter 6 ou cair para 4.",o:["Manter 6 ★","Cair para 4"]},
   {id:"chlife",t:"Chances da Life para cada opção nova (80, 75, 70, 65, 60 e 50%, ajustáveis)",e:"",o:["Estão boas ★","Mais fácil","Mais difícil"]},
   {id:"jexc",t:"Jewel of Excellent custom",e:"Ela já adiciona +1 opção com 100%, o que se sobrepõe à Life nova.",o:["Só transforma comum em excellent ★","Continua como hoje","Sai do jogo"]},
   {id:"add",t:"Opção adicional (+4 a +28) e Jewel of Additional",e:"",o:["Opção vira excellent e a joia sai ★","Continua como hoje"]},
