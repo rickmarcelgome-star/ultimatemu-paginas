@@ -290,7 +290,41 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><td><b>Bless</b></td><td>+1 até +6, sempre funciona</td><td><span class="tag t-ok">igual</span></td></tr>
     <tr><td><b>Soul</b></td><td>+7 até +9. Chance de 50% (75% com Luck). Se falhar do +7 para cima, o item <b>volta a +0</b>; abaixo disso perde 1 nível</td><td><span class="tag t-ok">igual</span></td></tr>
     <tr><td><b>Chaos Machine</b></td><td>+10/+11/+12/+13 com 70/65/55/45% (VIP 80/75/65/55%), +20% com Luck. Se falhar, o item é destruído (salvo com Chaos Amulet)</td><td><span class="tag t-ok">igual</span></td></tr>
-    <tr><td><b>Life</b></td><td>Adiciona a "opção adicional" de +4 em +4, até +28 (dano, defesa ou recuperação de HP). Chance de 60%; se falhar, perde um nível da opção</td><td><span class="tag t-ok">muda</span> <b>Adiciona uma opção excellent</b> nova no item, com chance menor a cada opção. Se falhar, só a joia se perde</td></tr>
+    <tr><td><b>Life</b></td><td><span class="tag t-ok">muda</span> veja a explicação logo abaixo</td><td><span class="tag t-ok">muda</span> veja a explicação logo abaixo</td></tr>
+  </table></div>
+
+  <h3>A Life, explicada com exemplo</h3>
+  <div class="vs">
+    <div class="lado hoje"><div class="rot">Hoje · a Life sobe sempre a mesma linha</div>
+      <p>Todo item tem uma linha azul chamada <b>opção adicional</b>: "Dano adicional" na arma, "Defesa adicional" na armadura, "Recuperação automática de HP" no anel. Cada Life que dá certo sobe essa linha de 4 em 4:</p>
+      <div class="tl" style="margin-top:12px">
+        <div class="et" data-n="0"><div class="card">Espada <b>sem</b> opção adicional</div></div>
+        <div class="et" data-n="1"><div class="card">Life deu certo → <span class="c-bl"><b>Dano adicional +4</b></span></div></div>
+        <div class="et" data-n="2"><div class="card">Life deu certo → <span class="c-bl"><b>Dano adicional +8</b></span></div></div>
+        <div class="et" data-n="7"><div class="card">... até <span class="c-bl"><b>Dano adicional +28</b></span> (7 Lifes que deram certo)</div></div>
+      </div>
+      <ul class="lista"><li>Cada Life tem <b>60%</b> de chance.</li><li>Se <b>falhar</b>, a linha <b>desce um degrau</b>: quem estava em +16 cai para +12.</li></ul>
+    </div>
+    <div class="lado novo"><div class="rot">Novo · a Life dá uma opção excellent nova</div>
+      <p>A Life deixa de subir essa linha e passa a <b>adicionar uma linha verde nova</b> (uma opção excellent sorteada):</p>
+      <div class="tl" style="margin-top:12px">
+        <div class="et" data-n="2"><div class="card">Armadura com 2 opções: <span class="k3">HP máx +4%</span>, <span class="k1">Defesa adicional +20</span></div></div>
+        <div class="et" data-n="3"><div class="card">Life deu certo (60%) → ganhou a 3ª: <span class="k4"><b>Redução de dano +3%</b></span></div></div>
+        <div class="et" data-n="4"><div class="card">Life falhou (40%) → <b>só a joia se perdeu</b>, a armadura continua com 3 opções</div></div>
+      </div>
+      <ul class="lista">
+        <li>Quanto mais opções o item já tem, <b>menor a chance</b> (100%, 80%, 60%, 40%, 25%, 10%).</li>
+        <li>Se falhar, <b>o item não perde nada</b>.</li>
+        <li>A linha "Dano/Defesa adicional +4 até +28" <b>continua existindo</b>, mas como <b>uma das opções excellent que podem ser sorteadas</b> (ex.: <span class="k1">Defesa adicional +24 [12–28]</span>).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="scroll"><table class="tb">
+    <tr><th></th><th>Hoje</th><th>Novo</th></tr>
+    <tr><td><b>O que faz</b></td><td>Sobe a mesma linha: +4, +8... até +28</td><td>Adiciona uma opção excellent nova</td></tr>
+    <tr><td><b>Chance</b></td><td>Sempre 60%</td><td>Começa em 100% e cai a cada opção</td></tr>
+    <tr><td><b>Se falhar</b></td><td>A linha desce um degrau</td><td>Só a joia se perde, o item não muda</td></tr>
+    <tr><td><b>A linha +4 até +28</b></td><td>Linha azul separada</td><td>Vira uma das opções excellent possíveis</td></tr>
   </table></div>
   <div class="opiniao" data-sec="nivel"></div>
 </section>
