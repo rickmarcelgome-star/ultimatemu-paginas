@@ -376,29 +376,18 @@ svg text{font-family:Inter,system-ui,sans-serif}
 <section id="exc">
   <div class="num">PARTE 3</div>
   <h2>Opções excellent</h2>
-  <div class="vs">
-    <div class="lado hoje"><div class="rot">Hoje</div>
-      <ul class="lista">
-        <li><b>Arma e pingente:</b> mana ao matar, vida ao matar, velocidade +7, dano +2%, dano por nível, taxa de dano excelente +10%.</li>
-        <li><b>Armadura, escudo e anel:</b> zen +30%, taxa de defesa +10%, refletir 5%, redução de dano 4%, mana +4%, HP +4%.</li>
-        <li><b>Asas:</b> cada tipo tem a sua lista (HP, MP, ignorar defesa, retorno de dano...).</li>
-        <li><b>No máximo 6 opções</b> por item (asas de 2 a 4).</li>
-        <li><b>Drop muito raro:</b> 0,1% de chance de cair excellent nos monstros, e ele cai com 1 opção (75%) ou 2 opções (25%).</li>
-        <li>Para ter mais opções, só a <b>Jewel of Excellent</b> custom (+1 opção, 100%).</li>
-      </ul>
-    </div>
-    <div class="lado novo"><div class="rot">Novo</div>
-      <ul class="lista">
-        <li><span class="tag t-ok">Combinado</span> <b>Catálogo maior</b>: de 15 a 20 opções possíveis para cada tipo de item (hoje são 6), sempre combinando com o tipo: arma e pingente com ataque; armadura, escudo e anel com defesa.</li>
-        <li><span class="tag t-ok">Combinado</span> Cada opção tem <b>mínimo e máximo</b> e sobe em degraus (exemplo: HP máx 2% → 3% → 4% → 5% → 6%).</li>
-        <li><span class="tag t-ok">Combinado</span> Quase todas as opções <b>já existem no servidor</b> em outros sistemas (bônus de set, Harmony, 380, opção adicional). É mais trabalho de tabela do que de código.</li>
-        <li><span class="tag t-sug">Sugestão</span> As opções mais fortes ([Lendário]) <b>saem menos</b> no sorteio do que as fracas ([Normal]).</li>
-        <li><span class="tag t-ok">Combinado</span> As classes [Normal] a [Lendário] continuam.</li>
-        <li><span class="tag t-ok">Combinado</span> O jogador <b>adiciona opções com a Life</b> e trabalha os valores com as outras joias (Parte 6).</li>
-        <li><span class="tag t-ok">Combinado</span> O máximo continua <b>6 opções</b> por item, como hoje no servidor (item full).</li>
-      </ul>
-    </div>
-  </div>
+  <div class="scroll"><table class="tb cmp">
+    <tr><th style="width:20%">O quê</th><th style="width:38%">Hoje</th><th>Novo</th></tr>
+    <tr class="r-muda"><td>Opções de arma e pingente</td><td>6 opções fixas: mana ao matar, vida ao matar, velocidade +7, dano +2%, dano por nível, taxa de dano excelente +10%</td><td class="muda"><b>14 opções possíveis</b>, todas de ataque (tabela abaixo)</td></tr>
+    <tr class="r-muda"><td>Opções de armadura, escudo e anel</td><td>6 opções fixas: zen +30%, taxa de defesa +10%, refletir 5%, redução de dano 4%, mana +4%, HP +4%</td><td class="muda"><b>13 opções possíveis</b>, todas de defesa (tabela abaixo)</td></tr>
+    <tr class="r-muda"><td>Valor de cada opção</td><td>Fixo: toda "Redução de dano" é +4%</td><td class="muda">Tem <b>mínimo e máximo</b> e sobe em degraus (ex.: HP máx 2% → 3% → 4% → 5% → 6%)</td></tr>
+    <tr class="r-muda"><td>Asas</td><td>Cada tipo de asa tem a sua lista</td><td class="muda">As mesmas opções de hoje, com faixa de valor</td></tr>
+    <tr class="r-muda"><td>Como ganhar mais opções</td><td>Só a Jewel of Excellent custom (+1 opção, 100%)</td><td class="muda"><b>Life</b>: chance de 80% a 50% conforme o item já tem mais opções (ajustável)</td></tr>
+    <tr class="r-muda"><td>Opções fortes e fracas</td><td>[Normal] a [Lendário] mudam só o score</td><td class="muda">Continuam, e as mais fortes <b>saem menos</b> no sorteio <span class="tag t-sug">Sugestão</span></td></tr>
+    <tr class="r-igual"><td>Máximo de opções por item</td><td>6 (asas de 2 a 4)</td><td class="igual">Igual a hoje: 6 (item full)</td></tr>
+    <tr class="r-igual"><td>Drop de excellent</td><td>0,1% nos monstros; cai com 1 opção (75%) ou 2 opções (25%)</td><td class="igual">Igual a hoje (ajustável)</td></tr>
+    <tr class="r-igual"><td>Efeitos das opções</td><td>Já programados no servidor</td><td class="igual">Igual: as opções novas reaproveitam efeitos que já existem (set, Harmony, 380, adicional). É mais tabela do que código</td></tr>
+  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
   <h3>Life no modelo novo: chance para cada opção nova <span class="tag t-sug">sugestão</span> <span class="tag t-cfg">⚙️ ajustável</span></h3>
   <div class="scroll"><table class="tb" style="text-align:center">
     <tr><th>Opção</th><th>1ª</th><th>2ª</th><th>3ª</th><th>4ª</th><th>5ª</th><th>6ª</th></tr>
