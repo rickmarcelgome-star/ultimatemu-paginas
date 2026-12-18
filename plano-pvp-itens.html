@@ -53,6 +53,9 @@ h3{font-size:1.08em;margin:26px 0 10px}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card.ruim{border-color:#6a2a2e;background:linear-gradient(180deg,#2a1517 0,#1c1215 100%);box-shadow:inset 3px 0 0 var(--red)}
+.card.ruim h4{color:#ff8f8f}
+.card.ruim p{color:#e8cfcf}
 .card h4{margin:6px 0 6px;font-size:1.02em}
 .card p{margin:0;color:#c3ccd9;font-size:.95em}
 .card p+p{margin-top:8px}
@@ -195,12 +198,12 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <h2>Por que mudar?</h2>
   <p class="lead">Hoje, dois personagens de classes diferentes com o mesmo reset podem ser muito mais fortes ou muito mais fracos um que o outro. O jogo só diferencia por <b>itens e resets</b>, e por isso foi preciso criar uma tabela enorme de balanceamento, que mesmo assim não fica boa. O motivo está na estrutura do sistema:</p>
   <div class="grid g3">
-    <div class="card"><h4>✖️ Mais de 15 multiplicações por golpe</h4><p>O dano passa por asa de quem bate, asa de quem apanha, pets, redução %, multiplicador da classe, skill, duplo/triplo e mais três camadas de PvP. Mexer em uma muda todas.</p></div>
-    <div class="card"><h4>⚖️ Cada classe tem uma conta diferente</h4><p>O BK multiplica a skill por até <b>×5 só pela Energia</b>, o DW depende do cajado, a Elf tem defesa de Agilidade÷10 e o BK de Agilidade÷3. Não existe base comum.</p></div>
-    <div class="card"><h4>📋 240 números ajustados à mão</h4><p>8 faixas de reset × 5 classes, mais os confrontos 5×5. Cada faixa só fica certa para um personagem "médio", e tudo muda de uma vez na troca de faixa.</p></div>
-    <div class="card"><h4>🛡️ A defesa quase não conta</h4><p>No exemplo real mais abaixo, a defesa tira só <b>14%</b> do dano. Quem decide a luta são asa e pet.</p></div>
-    <div class="card"><h4>🎲 A sorte pesa demais</h4><p>Excellent, duplo e triplo podem acontecer juntos, e um golpe sai até <b>3 vezes maior</b>. Não dá para equilibrar uma média que varia tanto.</p></div>
-    <div class="card"><h4>👯 Todo mundo igual</h4><p>Dois BKs com os mesmos resets e itens são o mesmo personagem. Não existe "a minha build".</p></div>
+    <div class="card ruim"><h4>✖️ Mais de 15 multiplicações por golpe</h4><p>O dano passa por asa de quem bate, asa de quem apanha, pets, redução %, multiplicador da classe, skill, duplo/triplo e mais três camadas de PvP. Mexer em uma muda todas.</p></div>
+    <div class="card ruim"><h4>⚖️ Cada classe tem uma conta diferente</h4><p>O BK multiplica a skill por até <b>×5 só pela Energia</b>, o DW depende do cajado, a Elf tem defesa de Agilidade÷10 e o BK de Agilidade÷3. Não existe base comum.</p></div>
+    <div class="card ruim"><h4>📋 240 números ajustados à mão</h4><p>8 faixas de reset × 5 classes, mais os confrontos 5×5. Cada faixa só fica certa para um personagem "médio", e tudo muda de uma vez na troca de faixa.</p></div>
+    <div class="card ruim"><h4>🛡️ A defesa quase não conta</h4><p>No exemplo real mais abaixo, a defesa tira só <b>14%</b> do dano. Quem decide a luta são asa e pet.</p></div>
+    <div class="card ruim"><h4>🎲 A sorte pesa demais</h4><p>Excellent, duplo e triplo podem acontecer juntos, e um golpe sai até <b>3 vezes maior</b>. Não dá para equilibrar uma média que varia tanto.</p></div>
+    <div class="card ruim"><h4>👯 Todo mundo igual</h4><p>Dois BKs com os mesmos resets e itens são o mesmo personagem. Não existe "a minha build".</p></div>
   </div>
   <div class="dica"><b>A proposta em uma frase:</b> a <b>árvore de habilidades</b> define a build, o jogador <b>constrói o item com joias</b>, e o dano passa a <b>somar em vez de multiplicar</b>, com regras que impedem qualquer coisa de explodir.</div>
   <div class="opiniao" data-sec="porque"></div>
