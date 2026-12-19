@@ -196,6 +196,16 @@ textarea:focus{border-color:var(--gold)}
 .btn{font:inherit;font-weight:600;border-radius:14px;padding:13px 20px;cursor:pointer;border:1px solid var(--gold);background:linear-gradient(180deg,#f0c35c,#c8902a);color:#1b1305}
 .btn.sec{background:var(--card);color:var(--txt);border-color:var(--line)}
 .prog{color:var(--mut);font-size:.92em;margin-top:8px}
+.nx{border-radius:3px;transition:background .2s}
+body.editnum .nx{background:rgba(232,184,74,.13);border-bottom:1px dashed var(--gold);cursor:text}
+body.editnum .nx:hover{background:rgba(232,184,74,.3)}
+.nx.mud{background:rgba(62,207,142,.2);border-bottom:1px solid var(--green);color:#b8f7d9}
+.nx[contenteditable=true]{outline:2px solid var(--gold);background:#2a2410;color:#fff;padding:0 3px}
+#edbtn{position:fixed;left:16px;bottom:16px;z-index:60;font:inherit;font-weight:700;font-size:14px;border-radius:999px;padding:11px 16px;cursor:pointer;border:1px solid var(--gold);background:#1f2533;color:var(--gold2);box-shadow:0 6px 20px #0008}
+#edbtn.on{background:linear-gradient(180deg,#f0c35c,#c8902a);color:#1b1305}
+#edbar{position:fixed;left:16px;bottom:66px;z-index:60;max-width:330px;background:#1f2533;border:1px solid var(--gold);border-radius:14px;padding:10px 13px;font-size:13px;color:var(--txt);box-shadow:0 6px 20px #0008;display:none}
+body.editnum #edbar{display:block}
+#edbar button{font:inherit;font-size:12px;margin-top:7px;border-radius:9px;padding:5px 10px;cursor:pointer;border:1px solid var(--line);background:#141821;color:var(--mut)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:#0f3a29;color:#b8f7d9;border:1px solid #3ecf8e;border-radius:12px;padding:12px 18px;transition:.3s;z-index:50}
 .toast.on{transform:translateX(-50%) translateY(0)}
 svg text{font-family:Inter,system-ui,sans-serif}
@@ -214,7 +224,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <span class="tag t-sug">💡 Sugestão (falta aprovar)</span>
     <span class="tag t-ab">❓ Falta decidir</span>
   </div>
-  <div class="comoler"><b>Como ler:</b> cada tópico tem uma tabela com <b>Hoje</b> de um lado e <b>Novo</b> do outro, um assunto por linha. Linha <span style="color:#ff8a8a">vermelha</span> = <b>muda</b>; linha <span style="color:#5fe0a6">verde</span> = <b>fica igual</b>. As caixas pretas imitam a descrição de item que aparece no jogo, com as mesmas cores e a mesma ordem de linhas. No fim de cada tópico há um espaço para dar sua opinião, e no fim da página um botão junta tudo para mandar no WhatsApp.</div>
+  <div class="comoler"><b>Como ler:</b> cada tópico tem uma tabela com <b>Hoje</b> de um lado e <b>Novo</b> do outro, um assunto por linha. Linha <span style="color:#ff8a8a">vermelha</span> = <b>muda</b>; linha <span style="color:#5fe0a6">verde</span> = <b>fica igual</b>. As caixas pretas imitam a descrição de item que aparece no jogo, com as mesmas cores e a mesma ordem de linhas. <b>Todos os números podem ser mudados:</b> toque em <b>✏️ Editar números</b> (canto de baixo), clique no número e escreva o novo; o que mudou fica <span style="color:#5fe0a6">verde</span> e vai junto com os comentários. No fim de cada tópico há um espaço para dar sua opinião, e no fim da página um botão junta tudo para mandar no WhatsApp.</div>
   <details class="comoler" style="margin-top:12px"><summary style="cursor:pointer"><b>📖 Palavras que aparecem nesta página</b> (toque para abrir)</summary>
   <div class="glos">
     <div><b>Opção (ou linha)</b>: cada bônus escrito no item, como "HP máx +4%".</div>
@@ -984,6 +994,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
   </div>
 </div></footer>
 <div class="toast" id="toast"></div>
+<button id="edbtn">✏️ Editar números</button>
+<div id="edbar"><b>Modo edição ligado.</b> Clique em qualquer número dourado, escreva o valor novo e aperte Enter. Para voltar ao original, apague tudo e aperte Enter.<div id="edcont"></div><button id="edreset">↺ Voltar todos ao original</button></div>
 
 <script>
 const SECOES={porque:"Por que mudar",tooltip:"O item: descrição",nivel:"Nível e joias do dia a dia",exc:"Opções excellent",ancient:"Ancients",outros:"Harmony, 380, Socket e outros",custom:"Joias custom e novas",unicos:"Itens únicos",score:"Score de itens",arvore:"Árvore e ascensão",atributos:"Atributos e resets",dano:"Dano e PvP",etapas:"Etapas"};
@@ -1049,15 +1061,44 @@ PERGUNTAS.forEach(([g,qs])=>{
     let tm;ta.oninput=()=>{s.t=ta.value;clearTimeout(tm);tm=setTimeout(salvar,400);};
   });
 });
+D.num=D.num||{};
+const NRX=/(?<![\wÀ-ÿ.,])[+\-−]?\d+(?:[.,]\d+)?(?:\s?%)?(?:(?:\s?(?:–|~|\/|-)\s?|\s(?:a|à)\s)[+\-−]?\d+(?:[.,]\d+)?(?:\s?%)?)*(?![\wÀ-ÿ])/g;
+const NSKIP='script,style,textarea,button,#menu,.num,.opiniao,#perguntas,footer,#edbar,h1,h2';
+const NUMS=[];
+document.querySelectorAll('main section[id]').forEach(sec=>{
+  const cnt={};const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:t=>(!/\d/.test(t.nodeValue)||t.parentElement.closest(NSKIP))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const ts=[];while(w.nextNode())ts.push(w.currentNode);
+  ts.forEach(t=>{const s=t.nodeValue;NRX.lastIndex=0;let m,last=0;const fr=document.createDocumentFragment();let any=false;
+    while((m=NRX.exec(s))){any=true;fr.appendChild(document.createTextNode(s.slice(last,m.index)));
+      const o=m[0];cnt[o]=(cnt[o]||0)+1;const sp=document.createElement('span');sp.className='nx';sp.textContent=o;sp.dataset.o=o;sp.dataset.k=sec.id+'|'+o+'|'+cnt[o];fr.appendChild(sp);NUMS.push(sp);last=m.index+o.length;}
+    if(any){fr.appendChild(document.createTextNode(s.slice(last)));t.parentNode.replaceChild(fr,t);}
+  });
+});
+const ctx=sp=>{const el=sp.closest('tr,.l,.card,li,p,.dica,.et,div');let t=(el?el.textContent:'').replace(/\s+/g,' ').trim();return t.length>110?t.slice(0,107)+'...':t;};
+const nmostra=sp=>{const v=D.num[sp.dataset.k];if(v){sp.textContent=v.para;sp.classList.add('mud');sp.title='Original: '+sp.dataset.o;}else{sp.textContent=sp.dataset.o;sp.classList.remove('mud');sp.removeAttribute('title');}};
+const ncont=()=>{const n=NUMS.filter(s=>D.num[s.dataset.k]).length;document.getElementById('edcont').textContent=n?('Números mudados: '+n):'';};
+NUMS.forEach(sp=>{nmostra(sp);
+  sp.addEventListener('click',e=>{if(!document.body.classList.contains('editnum')||sp.isContentEditable)return;e.preventDefault();e.stopPropagation();sp.contentEditable='true';sp.focus();const r=document.createRange();r.selectNodeContents(sp);const s=getSelection();s.removeAllRanges();s.addRange(r);});
+  sp.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();sp.blur();}if(e.key==='Escape'){nmostra(sp);sp.blur();}});
+  sp.addEventListener('blur',()=>{if(!sp.isContentEditable)return;sp.contentEditable='false';const v=sp.textContent.replace(/\s+/g,' ').trim();const k=sp.dataset.k;
+    if(!v||v===sp.dataset.o)delete D.num[k];else D.num[k]={de:sp.dataset.o,para:v,sec:k.split('|')[0],ctx:ctx(sp)};
+    nmostra(sp);if(D.num[k])D.num[k].ctx=ctx(sp);salvar();ncont();});
+});
+ncont();
+const EB=document.getElementById('edbtn');
+EB.onclick=()=>{const on=document.body.classList.toggle('editnum');EB.classList.toggle('on',on);EB.textContent=on?'✔ Terminar edição':'✏️ Editar números';if(on)toast('Clique em qualquer número dourado para mudar.');};
+const ER=document.getElementById('edreset');ER.onclick=()=>{if(ER.dataset.c){D.num={};NUMS.forEach(nmostra);salvar();ncont();delete ER.dataset.c;ER.textContent='↺ Voltar todos ao original';}else{ER.dataset.c=1;ER.textContent='Toque de novo para confirmar';setTimeout(()=>{delete ER.dataset.c;ER.textContent='↺ Voltar todos ao original';},3000);}};
 const RE={gostei:'👍 Gostei',duvida:'🤔 Tenho dúvida',naogostei:'👎 Não gostei'};
 function texto(){
   let t=`📋 PLANO PvP E ITENS: comentários de ${D.nome||'(sem nome)'}\n\n`;
   for(const id in SECOES){const s=D.sec[id];if(s&&(s.r||s.t.trim()))t+=`■ ${SECOES[id]}: ${s.r?RE[s.r]:''}\n${s.t.trim()?s.t.trim()+'\n':''}\n`;}
   let qq='';LISTA.forEach(q=>{const s=D.q[q.id];if(s&&(s.o||s.t.trim()))qq+=`${q.n}. ${q.t}\n→ ${s.o||'(sem escolha)'}${s.t.trim()?'\n   '+s.t.trim():''}\n\n`;});
-  if(qq)t+=`━━ DECISÕES ━━\n\n`+qq;return t.trim();
+  if(qq)t+=`━━ DECISÕES ━━\n\n`+qq;
+  const nn=Object.values(D.num||{});if(nn.length){t+=`\n━━ NÚMEROS MUDADOS ━━\n\n`;nn.forEach(v=>{t+=`■ ${SECOES[v.sec]||v.sec}: ${v.de} → ${v.para}\n   (${v.ctx})\n\n`;});}
+  return t.trim();
 }
-function prog(){const a=Object.keys(SECOES).filter(id=>D.sec[id]&&(D.sec[id].r||D.sec[id].t.trim())).length;const b=LISTA.filter(q=>D.q[q.id]&&D.q[q.id].o).length;
-  document.getElementById('prog').textContent=`Você comentou ${a} de ${Object.keys(SECOES).length} tópicos e respondeu ${b} de ${LISTA.length} perguntas.`;}
+function prog(){const a=Object.keys(SECOES).filter(id=>D.sec[id]&&(D.sec[id].r||D.sec[id].t.trim())).length;const b=LISTA.filter(q=>D.q[q.id]&&D.q[q.id].o).length;const c=Object.keys(D.num||{}).length;
+  document.getElementById('prog').textContent=`Você comentou ${a} de ${Object.keys(SECOES).length} tópicos e respondeu ${b} de ${LISTA.length} perguntas.`+(c?` Mudou ${c} números.`:'');}
 prog();
 const toast=m=>{const e=document.getElementById('toast');e.textContent=m;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2600);};
 document.getElementById('copiar').onclick=async()=>{const t=texto();try{await navigator.clipboard.writeText(t);toast('✔ Copiado! Agora é só colar no WhatsApp.');}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();toast('✔ Copiado!');}};
