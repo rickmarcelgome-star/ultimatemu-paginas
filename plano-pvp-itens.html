@@ -378,6 +378,20 @@ footer.final{background:var(--card)}
 .jwl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
 .jw{background:var(--card);border-radius:12px;padding:14px 16px}.jw-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.jw-h b{font-size:1.05em;color:var(--txt)}.jw-i{font-size:1.25em}
 .jw p{margin:0;font-size:.93em;line-height:1.55;color:#cfcac0}.jw p.jw-a{margin-top:8px;font-size:.84em;color:var(--mut)}
+.mk{display:inline-flex;align-items:center;justify-content:center;width:17px;height:17px;border-radius:50%;background:#d8b36a;color:#121315;font:700 10.5px/1 Inter,system-ui,sans-serif;margin:0 5px 0 0;vertical-align:1px;box-shadow:0 0 0 2px #121315;font-style:normal;letter-spacing:0}
+.mk.big{width:26px;height:26px;font-size:13px;flex:0 0 26px;margin:0}
+.gwrap{display:grid;grid-template-columns:340px 1fr;gap:28px;align-items:start;margin-top:14px}
+.gtip{position:sticky;top:calc(var(--mh,110px) + 10px)}.gtip .mt{margin:0 auto}
+.glist{display:flex;flex-direction:column;gap:10px}.gi{display:flex;gap:12px;background:var(--card);border-radius:12px;padding:12px 14px}.gi b{color:var(--txt)}.gi p{margin:3px 0 0;color:#cfcac0;font-size:.94em;line-height:1.55}
+.gh{font-size:1.15em;margin:30px 0 10px;color:var(--gold)}
+.gtypes{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}.gty{display:block;background:var(--card);border-radius:12px;padding:12px 14px;text-decoration:none!important;color:#cfcac0!important}.gty b{display:block;color:var(--txt);margin-bottom:4px}.gty span{font-size:.9em;line-height:1.5}.gty span b{display:inline;margin:0}.gty:hover{outline:1px solid #d8b36a66}
+.gcat{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.gcat a{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:10px;padding:12px;text-decoration:none!important;color:var(--txt)!important;font-size:1.1em}.gcat a b{font-size:.85em}.gcat a:hover{outline:1px solid #d8b36a66}
+.gsteps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}.gsteps>div{background:var(--card);border-radius:12px;padding:12px}.gsteps b{display:block;margin:8px 0 2px;color:var(--txt)}.gsteps p{margin:0;font-size:.9em;color:#cfcac0;line-height:1.5}
+.gbtn{display:inline-block;background:#1f2228;border-radius:10px;padding:10px 14px;margin:4px 6px 0 0;color:var(--txt)!important;text-decoration:none!important;font-weight:600}.gbtn:hover{background:#2a2e36}
+@media(max-width:820px){.gwrap{grid-template-columns:1fr}.gtip{position:static}.gsteps{grid-template-columns:1fr 1fr}}
+.jg-igual .jw{background:#1c1e22;border-left:4px solid #8a929e}
+.jg-muda .jw{background:linear-gradient(135deg,#2a2412,#1d1b15);border-left:4px solid #e6c86e}.jg-muda .jw-h b{color:#f0d27a}
+.jg-nova .jw{background:linear-gradient(135deg,#132a1e,#161d19);border-left:4px solid #4fd18b}.jg-nova .jw-h b{color:#7ff0b0}
 </style>
 </head>
 <body>
@@ -427,7 +441,7 @@ footer.final{background:var(--card)}
 </div></header>
 
 <nav class="menu"><div class="wrap" id="menu">
-  <a href="#inicio">🏠 Início</a><a href="#galeria">🖼️ Galeria</a><a href="#porque">Por que mudar</a><a href="#tooltip">O item</a><a href="#nivel">Nível e joias</a><a href="#exc">Excellent</a><a href="#ancient">Ancients</a><a href="#outros">Harmony, 380, Socket...</a><a href="#custom">💎 Joias e corrupção</a><a href="#unicos">Únicos</a><a href="#score">Score</a><a href="#arvore">Árvore</a><a href="#atributos">Atributos</a><a href="#dano">Dano e PvP</a><a href="#etapas">Etapas</a><a href="#decidir">Falta decidir</a><a href="#enviar">Enviar</a>
+  <a href="#inicio">🏠 Início</a><a href="#galeria">🖼️ Galeria</a><a href="#porque">Por que mudar</a><a href="#guia">Comece aqui</a><a href="#tooltip">O item</a><a href="#nivel">Nível e joias</a><a href="#exc">Excellent</a><a href="#ancient">Ancients</a><a href="#outros">Harmony, 380, Socket...</a><a href="#custom">💎 Joias e corrupção</a><a href="#unicos">Únicos</a><a href="#score">Score</a><a href="#arvore">Árvore</a><a href="#atributos">Atributos</a><a href="#dano">Dano e PvP</a><a href="#etapas">Etapas</a><a href="#decidir">Falta decidir</a><a href="#enviar">Enviar</a>
 </div></nav>
 
 <main class="wrap">
@@ -447,6 +461,74 @@ footer.final{background:var(--card)}
   </div>
   <div class="dica"><b>A proposta em uma frase:</b> a <b>árvore de habilidades</b> define a build, o jogador <b>constrói o item com joias</b>, e o dano passa a <b>somar em vez de multiplicar</b>, com regras que impedem qualquer coisa de explodir.</div>
   <div class="opiniao" data-sec="porque"></div>
+</section>
+
+<!-- ================= COMECE AQUI ================= -->
+<section id="guia">
+  <div class="num">COMECE AQUI</div>
+  <h2>Como funciona um item no sistema novo</h2>
+  <p class="lead">Leia isto primeiro. O item ao lado tem as partes numeradas, e a lista explica cada uma. Depois disso, o resto da página fica fácil.</p>
+
+  <div class="gwrap">
+    <div class="gtip"><div class="mt" style="--acc:#E6A23C">
+        <div class="dia"></div>
+        <div class="hd"><span class="lv"><span class="mk">1</span>+13</span><span class="rk">RANK A<span class="mk">2</span></span></div>
+        <div class="ic">⚔️</div>
+        <div class="nm c-gg"><span class="mk">3</span>Excellent Lightning Sword</div>
+        <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>59~67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div>
+        <div class="altA"><div class="d"><span class="mk">4</span><i></i><i></i><i></i><i class="u"></i><i class="u"></i></div><small>Alterações <b>3</b> de 5</small></div>
+        <div class="sep"></div>
+        <div class="sub">Implícito</div>
+        <div class="l imp"><span class="mk">5</span>Skill: Cyclone (Mana: 9)</div>
+        <div class="gap"></div>
+        <div class="band c-gg"><span class="mk">6</span>Excellent Option</div>
+        <div class="sub">Prefixos</div>
+        <div class="l k3"><span class="mk">7</span>[Épico] Dano +3% <span class="fx">(1 a 4)</span> <span class="mk">9</span></div>
+        <div class="l k2">[Raro] Dano de skill +20 <span class="fx">(5 a 30)</span></div>
+        <div class="sub">Sufixos</div>
+        <div class="l k3"><span class="mk">8</span>[Épico] Velocidade de ataque +5 <span class="fx">(3 a 7)</span></div>
+        <div class="l k2">[Raro] Chance de crítico +3% <span class="fx">(2 a 5)</span></div>
+      </div></div>
+    <div class="glist">
+      <div class="gi"><span class="mk big">1</span><div><b>Nível (+13)</b><p>Sobe com Bless, Soul e Chaos Machine, igual a hoje. Não muda nada.</p></div></div>
+      <div class="gi"><span class="mk big">2</span><div><b>Rank e score</b><p>A nota do item, de E (fraco) até SS (melhor). A cor do topo do item mostra o rank.</p></div></div>
+      <div class="gi"><span class="mk big">3</span><div><b>Tipo do item</b><p>Comum, Excellent, Ancient, Único, Fraturado ou Corrompido. Cada tipo está explicado logo abaixo.</p></div></div>
+      <div class="gi"><span class="mk big">4</span><div><b>Alterações (as pedrinhas)</b><p>Quantas vezes ainda dá para mexer nas opções com joia. Cada Life, Fate e Purity gasta uma pedrinha. Quando acabam, o item fica <b>fraturado</b> e não muda mais.</p></div></div>
+      <div class="gi"><span class="mk big">5</span><div><b>Implícito</b><p>A skill que a arma ou o escudo dá. Vem sempre com o item e nenhuma joia mexe nela.</p></div></div>
+      <div class="gi"><span class="mk big">6</span><div><b>Afixos</b><p>É o nome de <b>todas</b> as opções sorteadas do item (as linhas coloridas). Um item tem <b>no máximo 6 afixos</b>, divididos em dois grupos: prefixos e sufixos.</p></div></div>
+      <div class="gi"><span class="mk big">7</span><div><b>Prefixos: o poder</b><p>O "quanto": quanto dano, quanta vida, quanta defesa. Exemplos: Dano +%, HP máx, Redução de dano. <b>No máximo 3.</b></p></div></div>
+      <div class="gi"><span class="mk big">8</span><div><b>Sufixos: o apoio</b><p>O "com que frequência" e a utilidade: chance de crítico, velocidade, refletir, resistência, zen. <b>No máximo 3.</b></p></div></div>
+      <div class="gi"><span class="mk big">9</span><div><b>Força, valor e faixa</b><p><b>[Épico]</b> é a força da opção (Normal, Incomum, Raro, Épico, Lendário). <b>+3%</b> é o valor que saiu. <b>(1 a 4)</b> é a faixa: o pior e o melhor valor possível. A Harmony sobe o valor dentro da faixa.</p></div></div>
+    </div>
+  </div>
+
+  <h4 class="gh">Os tipos de item</h4>
+  <div class="gtypes">
+    <a class="gty" href="#g-comum"><b>⚪ Comum</b><span>Item sem opção excellent. Pode virar excellent com a Life.</span></a>
+    <a class="gty" href="#g-exc"><b>🟢 Excellent</b><span>Tem afixos (prefixos e sufixos) sorteados. É o item principal do jogo.</span></a>
+    <a class="gty" href="#g-anc"><b>🔷 Ancient</b><span>Peça de um set. Cada peça tem uma linha própria, e as 5 peças juntas dão um bônus forte. Também pode ter afixos.</span></a>
+    <a class="gty" href="#unicos"><b>✦ Único</b><span>Um comum, excellent ou ancient que ganha <b>uma linha única</b> a mais, travada, voltada ao PvP. <i>(em desenho)</i></span></a>
+    <a class="gty" href="#g-fra"><b>🧊 Fraturado</b><span>Gastou todas as alterações. Fica travado como está.</span></a>
+    <a class="gty" href="#g-cor"><b>🩸 Corrompido</b><span>Recebeu a Jewel of Corruption: travou e pode ter ganhado uma linha corrompida ou passado do máximo.</span></a>
+  </div>
+  <p style="color:var(--mut);font-size:.88em;margin-top:6px">Toque num tipo para ver o tooltip dele na galeria.</p>
+
+  <h4 class="gh">Onde ver quais opções cada item pode ter</h4>
+  <p style="color:#cfcac0;margin-top:0">Cada tipo de item tem a <b>sua lista</b> de prefixos e sufixos. Toque no item para abrir a lista dele:</p>
+  <div class="gcat">
+    <a href="#cx-arma">⚔️<b>Armas físicas</b></a><a href="#cx-magica">🔮<b>Armas mágicas</b></a><a href="#cx-escudo">🛡️<b>Escudos</b></a><a href="#cx-elmo">⛑️<b>Elmos</b></a><a href="#cx-armadura">🥋<b>Armaduras</b></a><a href="#cx-calca">👖<b>Calças</b></a><a href="#cx-luva">🧤<b>Luvas</b></a><a href="#cx-bota">🥾<b>Botas</b></a><a href="#cx-anel">💍<b>Anéis</b></a><a href="#cx-pingente">📿<b>Pingentes</b></a><a href="#cx-asa">🪽<b>Asas e capas</b></a>
+  </div>
+
+  <h4 class="gh">Como um jogador monta o item</h4>
+  <div class="gsteps">
+    <div><span class="mk big">1</span><b>Cai</b><p>O item cai com 1 ou 2 opções e um número de alterações (pedrinhas).</p></div>
+    <div><span class="mk big">2</span><b>Life</b><p>Adiciona uma opção nova, sorteada. Gasta 1 pedrinha.</p></div>
+    <div><span class="mk big">3</span><b>Harmony</b><p>Sobe o valor de uma opção sorteada. Não gasta pedrinha.</p></div>
+    <div><span class="mk big">4</span><b>Fate e Purity</b><p>Trocam ou removem uma opção ruim. Gastam 1 pedrinha.</p></div>
+    <div><span class="mk big">5</span><b>Fim</b><p>Acabaram as pedrinhas: fica fraturado. Ou, antes disso, aposta com a Jewel of Corruption.</p></div>
+  </div>
+  <p style="margin-top:10px"><a class="gbtn" href="#custom">💎 Ver todas as joias e como funcionam →</a> <a class="gbtn" href="#galeria">🖼️ Ver todos os tooltips →</a></p>
+  <div class="opiniao" data-sec="guia"></div>
 </section>
 
 <!-- ================= 1 TOOLTIP ================= -->
@@ -771,19 +853,19 @@ footer.final{background:var(--card)}
   <h2>As joias: o que continua, o que muda e o que é nova</h2>
   <p class="lead">Todas as joias do novo sistema numa tela só. As <b>que continuam</b> fazem o mesmo de hoje; as <b>que mudam</b> ganham uma função nova; as <b>novas</b> não existem hoje. Os detalhes de cada uma estão nas próximas abas.</p>
 
-  <div class="jwg"><div class="jwg-t" style="color:#9aa6b8">Continuam iguais</div><div class="jwl">
+  <div class="jwg jg-igual"><div class="jwg-t" style="color:#9aa6b8">Continuam iguais</div><div class="jwl">
     <div class="jw"><div class="jw-h"><span class="jw-i">🔷</span><b>Jewel of Bless</b></div><p>Sobe o item de +1 até +6, sempre funciona.</p></div>
     <div class="jw"><div class="jw-h"><span class="jw-i">🟣</span><b>Jewel of Soul</b></div><p>Sobe de +7 até +9, com 50% de chance (75% com Luck). Se falhar, o item volta.</p></div>
     <div class="jw"><div class="jw-h"><span class="jw-i">🌀</span><b>Chaos Machine</b></div><p>+10 até +13 do mesmo jeito de hoje. <b>Ganha uma receita nova</b>: Item + Bless + Soul + zen sobe uma linha sorteada até a metade da faixa (para o começo do jogo).</p></div>
   </div></div>
 
-  <div class="jwg"><div class="jwg-t" style="color:#e6c86e">Mudam de função</div><div class="jwl">
+  <div class="jwg jg-muda"><div class="jwg-t" style="color:#e6c86e">Mudam de função</div><div class="jwl">
     <div class="jw"><div class="jw-h"><span class="jw-i">➕</span><b>Jewel of Life</b></div><p><b>Adiciona uma opção nova</b>, sorteada (prefixo ou sufixo). Chance de 80% a 50% conforme o item já tem mais opções. Se falhar, só a joia se perde. Gasta 1 alteração.</p><p class="jw-a"><b>Antes:</b> Subia a linha azul "adicional" de +4 em +4 até +28; se falhava, a linha descia.</p></div>
     <div class="jw"><div class="jw-h"><span class="jw-i">⬆️</span><b>Jewel of Harmony</b></div><p><b>Sobe um degrau numa linha sorteada</b> do item, até o máximo da faixa. Chance alta (90%). <b>Não gasta alteração.</b></p><p class="jw-a"><b>Antes:</b> Adicionava uma opção de reforço própria (10 tipos na arma, 8 no cajado, 8 na armadura).</p></div>
     <div class="jw"><div class="jw-h"><span class="jw-i">💎</span><b>Refining Stones</b><span class="tag t-sug">sugestão</span></div><p>Usadas junto com a Harmony ou a Life, <b>aumentam a chance</b>: Lower +10%, Higher +20%.</p><p class="jw-a"><b>Antes:</b> Serviam para refinar a opção de Harmony.</p></div>
   </div></div>
 
-  <div class="jwg"><div class="jwg-t" style="color:#6fe0a6">Novas</div><div class="jwl">
+  <div class="jwg jg-nova"><div class="jwg-t" style="color:#6fe0a6">Novas</div><div class="jwl">
     <div class="jw"><div class="jw-h"><span class="jw-i">🔄</span><b>Jewel of Fate</b><span class="tag t-sug">nome sugestão</span></div><p><b>Troca</b> uma opção sorteada por outra do mesmo grupo (prefixo por prefixo, sufixo por sufixo). Gasta 1 alteração.</p></div>
     <div class="jw"><div class="jw-h"><span class="jw-i">🧹</span><b>Jewel of Purity</b><span class="tag t-sug">nome sugestão</span></div><p><b>Remove</b> uma opção sorteada, para abrir vaga e tentar outra com a Life. Gasta 1 alteração.</p></div>
     <div class="jw"><div class="jw-h"><span class="jw-i">🩸</span><b>Jewel of Corruption</b></div><p>Rara. <b>Corrompe o item</b> na hora: trava para sempre e sorteia um resultado (só trava, uma linha passa do máximo ou ganha uma linha corrompida). Nunca piora. Uma vez por item.</p></div>
@@ -1458,7 +1540,7 @@ document.querySelectorAll('.mt .sub').forEach(s=>{const t=s.textContent.trim();c
   if(!ls.length)return;s.after(g);ls.forEach(l=>g.appendChild(l));const max=3;
   for(let i=ls.length;i<max;i++){const v=document.createElement('div');v.className='l vaga';v.textContent='· vaga livre ·';g.appendChild(v);}
   s.innerHTML=(k==='A'?'Prefixos':'Sufixos')+'<em>'+ls.length+'/'+max+'</em>';});
-const SECOES={galeria:"Galeria de tooltips",porque:"Por que mudar",tooltip:"O item: descrição",nivel:"Nível e joias do dia a dia",exc:"Opções excellent",ancient:"Ancients",outros:"Harmony, 380, Socket e outros",custom:"Joias custom e novas",unicos:"Itens únicos",score:"Score de itens",arvore:"Árvore e ascensão",atributos:"Atributos e resets",dano:"Dano e PvP",etapas:"Etapas"};
+const SECOES={guia:"Comece aqui: como funciona um item",galeria:"Galeria de tooltips",porque:"Por que mudar",tooltip:"O item: descrição",nivel:"Nível e joias do dia a dia",exc:"Opções excellent",ancient:"Ancients",outros:"Harmony, 380, Socket e outros",custom:"Joias",unicos:"Itens únicos",score:"Score de itens",arvore:"Árvore e ascensão",atributos:"Atributos e resets",dano:"Dano e PvP",etapas:"Etapas"};
 const PERGUNTAS=[
  ["Itens",[
   {id:"chlife",t:"Chances da Life para cada opção nova (80, 75, 70, 65, 60 e 50%, ajustáveis)",e:"",o:["Estão boas ★","Mais fácil","Mais difícil"]},
@@ -1524,7 +1606,7 @@ PERGUNTAS.forEach(([g,qs])=>{
 });
 D.num=D.num||{};
 const NRX=/(?<![\wÀ-ÿ.,])[+\-−]?\d+(?:[.,]\d+)?(?:\s?%)?(?:(?:\s?(?:–|~|\/|-)\s?|\s(?:a|à)\s)[+\-−]?\d+(?:[.,]\d+)?(?:\s?%)?)*(?![\wÀ-ÿ])/g;
-const NSKIP='#galeria,.mt .sub,.vaga,script,style,textarea,button,#menu,.num,.opiniao,#perguntas,footer,#edbar,h1,h2';
+const NSKIP='.mk,#galeria,.mt .sub,.vaga,script,style,textarea,button,#menu,.num,.opiniao,#perguntas,footer,#edbar,h1,h2';
 const NUMS=[];
 document.querySelectorAll('main section[id]').forEach(sec=>{
   const cnt={};const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:t=>(!/\d/.test(t.nodeValue)||t.parentElement.closest(NSKIP))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -1599,7 +1681,7 @@ window.NAVH=()=>document.querySelector('nav.menu').offsetHeight;
     if(i<SEC.length-1){const b=document.createElement('button');b.className='nx2';b.textContent=nm(SEC[i+1])+' →';b.onclick=()=>go(SEC[i+1].id);n.appendChild(b);}
     const op=s.querySelector(':scope>.opiniao');op?op.after(n):s.appendChild(n);});
   const HERO=document.getElementById('inicio');
-  const GR=[['Início',['inicio']],['Itens',['tooltip','nivel','exc','ancient','outros','unicos','score']],['Joias',['custom']],['Personagem',['arvore','atributos']],['PvP',['dano']],['Galeria',['galeria']],['Plano',['porque','etapas','decidir']]];
+  const GR=[['Início',['inicio']],['Itens',['guia','tooltip','nivel','exc','ancient','outros','unicos','score']],['Joias',['custom']],['Personagem',['arvore','atributos']],['PvP',['dano']],['Galeria',['galeria']],['Plano',['porque','etapas','decidir']]];
   const NM={};links.forEach(l=>NM[l.getAttribute('href').slice(1)]=l.textContent.replace(/^[^\wÀ-ú]+/,'').trim());NM.inicio='Início';NM.custom='Joias e corrupção';
   const NAV=document.querySelector('nav.menu');HERO.parentNode.insertBefore(NAV,HERO);
   NAV.innerHTML='<div class="bar"><a class="brand" href="#inicio">UltimateMU<span>plano de itens e PvP</span></a><div class="grp" id="grp">'+GR.map(g=>'<a href="#'+g[1][0]+'">'+g[0]+'</a>').join('')+'</div><div class="act"><button id="ednav">✏️ Números</button><a class="send" href="#enviar">Enviar</a></div></div><div class="subnav" id="subnav"></div>';
