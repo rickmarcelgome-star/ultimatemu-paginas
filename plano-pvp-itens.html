@@ -374,6 +374,10 @@ h4{color:var(--txt)}
 .tabnav button{background:var(--card);border:0;border-radius:10px}
 .tabnav .nx2{background:var(--txt);color:#141414}
 footer.final{background:var(--card)}
+.jwg{margin:18px 0 6px}.jwg-t{font-size:.78em;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:8px}
+.jwl{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.jw{background:var(--card);border-radius:12px;padding:14px 16px}.jw-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}.jw-h b{font-size:1.05em;color:var(--txt)}.jw-i{font-size:1.25em}
+.jw p{margin:0;font-size:.93em;line-height:1.55;color:#cfcac0}.jw p.jw-a{margin-top:8px;font-size:.84em;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -557,7 +561,7 @@ footer.final{background:var(--card)}
     <tr class="r-muda"><td>Opções de armadura, escudo e anel</td><td>6 opções fixas: zen +30%, taxa de defesa +10%, refletir 5%, redução de dano 4%, mana +4%, HP +4%</td><td class="muda"><b>Cerca de 15 opções possíveis</b> em cada peça, todas de defesa, e <b>cada peça tem as suas próprias</b>: elmo com mana e SD, luva com velocidade, bota com agilidade... (catálogo abaixo)</td></tr>
     <tr class="r-muda"><td>Valor de cada opção</td><td>Fixo: toda "Redução de dano" é +4%</td><td class="muda">Tem <b>mínimo e máximo</b> e sobe em degraus (ex.: HP máx 2% → 3% → 4% → 5% → 6%)</td></tr>
     <tr class="r-muda"><td>Asas</td><td>Cada tipo de asa tem a sua lista</td><td class="muda">As mesmas opções de hoje, com faixa de valor</td></tr>
-    <tr class="r-muda"><td>Como ganhar mais opções</td><td>Só a Jewel of Excellent custom (+1 opção, 100%)</td><td class="muda"><b>Life</b>: chance de 80% a 50% conforme o item já tem mais opções (ajustável)</td></tr>
+    <tr class="r-muda"><td>Como ganhar mais opções</td><td>Não tem: o item cai com as opções que tem</td><td class="muda"><b>Life</b>: chance de 80% a 50% conforme o item já tem mais opções (ajustável)</td></tr>
     <tr class="r-muda"><td>Opções fortes e fracas</td><td>[Normal] a [Lendário] mudam só o score</td><td class="muda">Continuam, e as mais fortes <b>saem menos</b> no sorteio <span class="tag t-sug">Sugestão</span></td></tr>
     <tr class="r-igual"><td>Máximo de opções por item</td><td>6 (asas de 2 a 4)</td><td class="igual">= Igual</td></tr>
     <tr class="r-igual"><td>Drop de excellent</td><td>0,1% nos monstros; cai com 1 opção (75%) ou 2 opções (25%)</td><td class="igual">= Igual</td></tr>
@@ -762,20 +766,30 @@ footer.final{background:var(--card)}
 </section>
 
 <!-- ================= 6 JOIAS CUSTOM E NOVAS ================= -->
-<section id="custom" data-intro="Joias que já existem">
+<section id="custom" data-intro="Todas as joias">
   <div class="num">PARTE 6</div>
-  <h2>As joias custom que já existem e as novas</h2>
-  <p class="lead">O jogo já tem várias joias custom, todas com 100% de chance. Algumas fazem parte do que a proposta precisa, outras se sobrepõem a ela. Proposta para cada uma:</p>
-  <div class="scroll"><table class="tb cmp">
-    <tr><th style="width:20%">Joia</th><th style="width:36%">Hoje</th><th>Novo</th></tr>
-    <tr class="r-muda"><td><b>Jewel of Excellent</b></td><td>+1 opção excellent sorteada, até 6. Também funciona em item comum.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Passa a <b>só transformar item comum em excellent</b> com 1 opção. A Life cuida das opções seguintes.</td></tr>
-    <tr class="r-muda"><td><b>Ancient 1 e Ancient 2</b></td><td>Transformam o item no set A ou no set B, com +5.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Viram uma só <b>Jewel of Ancient</b>, já que cada base vai ter um set só.</td></tr>
-    <tr class="r-muda"><td><b>Additional</b></td><td>Leva a opção adicional direto a +28.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Sai, porque a opção adicional vira uma opção excellent.</td></tr>
-    <tr class="r-muda"><td><b>Socket</b></td><td>+1 socket vazio.</td><td class="muda"><span class="tag t-ok">Combinado</span> Sai junto com o socket.</td></tr>
-    <tr class="r-muda"><td><b>Level, Skill e Luck</b></td><td>Level: item vai direto a +13. Skill e Luck: adicionam a opção.</td><td class="muda">A <b>Jewel of Skill perde a função</b>, porque a skill vira implícita.<br><span class="tag t-ab">Falta decidir</span> Level e Luck continuam como estão?</td></tr>
-    <tr class="r-muda"><td><b>Full</b></td><td>Tudo de uma vez: +13, Skill, Luck, +28 e 6 excellent.</td><td class="muda"><span class="tag t-ab">Falta decidir</span> Continua (por exemplo, só para evento ou GM) ou sai?</td></tr>
-    <tr class="r-muda"><td><b>Jewel of Store</b></td><td>Pacotes e banco de joias.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Continua, e ganha as joias novas.</td></tr>
-  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
+  <h2>As joias: o que continua, o que muda e o que é nova</h2>
+  <p class="lead">Todas as joias do novo sistema numa tela só. As <b>que continuam</b> fazem o mesmo de hoje; as <b>que mudam</b> ganham uma função nova; as <b>novas</b> não existem hoje. Os detalhes de cada uma estão nas próximas abas.</p>
+
+  <div class="jwg"><div class="jwg-t" style="color:#9aa6b8">Continuam iguais</div><div class="jwl">
+    <div class="jw"><div class="jw-h"><span class="jw-i">🔷</span><b>Jewel of Bless</b></div><p>Sobe o item de +1 até +6, sempre funciona.</p></div>
+    <div class="jw"><div class="jw-h"><span class="jw-i">🟣</span><b>Jewel of Soul</b></div><p>Sobe de +7 até +9, com 50% de chance (75% com Luck). Se falhar, o item volta.</p></div>
+    <div class="jw"><div class="jw-h"><span class="jw-i">🌀</span><b>Chaos Machine</b></div><p>+10 até +13 do mesmo jeito de hoje. <b>Ganha uma receita nova</b>: Item + Bless + Soul + zen sobe uma linha sorteada até a metade da faixa (para o começo do jogo).</p></div>
+  </div></div>
+
+  <div class="jwg"><div class="jwg-t" style="color:#e6c86e">Mudam de função</div><div class="jwl">
+    <div class="jw"><div class="jw-h"><span class="jw-i">➕</span><b>Jewel of Life</b></div><p><b>Adiciona uma opção nova</b>, sorteada (prefixo ou sufixo). Chance de 80% a 50% conforme o item já tem mais opções. Se falhar, só a joia se perde. Gasta 1 alteração.</p><p class="jw-a"><b>Antes:</b> Subia a linha azul "adicional" de +4 em +4 até +28; se falhava, a linha descia.</p></div>
+    <div class="jw"><div class="jw-h"><span class="jw-i">⬆️</span><b>Jewel of Harmony</b></div><p><b>Sobe um degrau numa linha sorteada</b> do item, até o máximo da faixa. Chance alta (90%). <b>Não gasta alteração.</b></p><p class="jw-a"><b>Antes:</b> Adicionava uma opção de reforço própria (10 tipos na arma, 8 no cajado, 8 na armadura).</p></div>
+    <div class="jw"><div class="jw-h"><span class="jw-i">💎</span><b>Refining Stones</b><span class="tag t-sug">sugestão</span></div><p>Usadas junto com a Harmony ou a Life, <b>aumentam a chance</b>: Lower +10%, Higher +20%.</p><p class="jw-a"><b>Antes:</b> Serviam para refinar a opção de Harmony.</p></div>
+  </div></div>
+
+  <div class="jwg"><div class="jwg-t" style="color:#6fe0a6">Novas</div><div class="jwl">
+    <div class="jw"><div class="jw-h"><span class="jw-i">🔄</span><b>Jewel of Fate</b><span class="tag t-sug">nome sugestão</span></div><p><b>Troca</b> uma opção sorteada por outra do mesmo grupo (prefixo por prefixo, sufixo por sufixo). Gasta 1 alteração.</p></div>
+    <div class="jw"><div class="jw-h"><span class="jw-i">🧹</span><b>Jewel of Purity</b><span class="tag t-sug">nome sugestão</span></div><p><b>Remove</b> uma opção sorteada, para abrir vaga e tentar outra com a Life. Gasta 1 alteração.</p></div>
+    <div class="jw"><div class="jw-h"><span class="jw-i">🩸</span><b>Jewel of Corruption</b></div><p>Rara. <b>Corrompe o item</b> na hora: trava para sempre e sorteia um resultado (só trava, uma linha passa do máximo ou ganha uma linha corrompida). Nunca piora. Uma vez por item.</p></div>
+  </div></div>
+
+  <div class="dica" style="margin-top:14px"><b>Saem do jogo novo</b> as joias custom (Excellent, Ancient 1 e 2, Additional, Socket, Level, Skill, Luck, Full): elas não são usadas no jogo e não entram no sistema novo.</div>
 
   <h3>As 4 joias que montam o item <span class="tag t-ok">combinado por enquanto</span></h3>
   <p class="lead">Cada joia faz <b>uma coisa só</b>, e <b>tudo é sorteado</b>: a linha em que ela mexe e a opção que sai. É igual ao Path of Exile.</p>
@@ -1272,7 +1286,7 @@ footer.final{background:var(--card)}
     <div class="et" data-n="2"><div class="card"><b>Simulador do sistema novo:</b> acertar os números até nenhum confronto ficar sem chance.</div></div>
     <div class="et" data-n="3"><div class="card"><b>Dano novo no servidor de teste</b>, começando pelo PvP.</div></div>
     <div class="et" data-n="4"><div class="card"><b>Itens:</b> opções com faixa, ancients novos, ressonantes e descrição do item no jogo.</div></div>
-    <div class="et" data-n="5"><div class="card"><b>Joias:</b> Life, Harmony, Refining Stones, joias custom ajustadas, joias novas e receitas.</div></div>
+    <div class="et" data-n="5"><div class="card"><b>Joias:</b> Life, Harmony, Refining Stones, Fate, Purity, Corruption e receitas.</div></div>
     <div class="et" data-n="6"><div class="card"><b>Score novo</b>, calculado no servidor se for usado em ranking ou PvP.</div></div>
     <div class="et" data-n="7"><div class="card"><b>Árvore e ascensão:</b> janela no jogo, pontos e salvamento. Depois, as quests de ascensão.</div></div>
     <div class="et" data-n="8"><div class="card"><b>Itens únicos:</b> lista, efeitos e onde cada um cai.</div></div>
@@ -1448,9 +1462,7 @@ const SECOES={galeria:"Galeria de tooltips",porque:"Por que mudar",tooltip:"O it
 const PERGUNTAS=[
  ["Itens",[
   {id:"chlife",t:"Chances da Life para cada opção nova (80, 75, 70, 65, 60 e 50%, ajustáveis)",e:"",o:["Estão boas ★","Mais fácil","Mais difícil"]},
-  {id:"jexc",t:"Jewel of Excellent custom",e:"Ela já adiciona +1 opção com 100%, o que se sobrepõe à Life nova.",o:["Só transforma comum em excellent ★","Continua como hoje","Sai do jogo"]},
-  {id:"add",t:"Opção adicional (+4 a +28) e Jewel of Additional",e:"",o:["Opção vira excellent e a joia sai ★","Continua como hoje"]},
-  {id:"lvlfull",t:"Jewels of Level, Skill, Luck e Full",e:"",o:["Continuam ★","Só para evento ou GM","Saem"]},
+  {id:"add",t:"Opção adicional (+4 a +28)",e:"",o:["Vira uma opção excellent ★","Continua como hoje"]},
   {id:"refino",t:"Refining Stones no sistema novo",e:"",o:["Aumentam a chance da Harmony e da Life (Lower +10%, Higher +20%) ★","Saem"]},
   {id:"aneisatr",t:"Força, Agilidade, Vitalidade e Energia como opção de anel",e:"Já funcionam no jogo hoje (o ancient dá +5/+10).",o:["Entram ★","Não entram"]},
   {id:"chharm",t:"Chance da Harmony",e:"Fica em arquivo de configuração; dá para mudar depois.",o:["Alta, uns 90% ★","Média, uns 70%","100%"]},
