@@ -246,6 +246,7 @@ body.editnum #edbar{display:block}
 .cx-o .s{color:var(--mut);font-size:.76em}.cx-o .r{font-size:.7em;font-weight:800;color:var(--r);text-align:right;text-transform:uppercase;letter-spacing:.05em}
 .cx-o.ex{background:#1a1810;border-color:#3d3418}
 .cx-x{font-size:.72em;font-weight:700;color:#ffd77a;background:#3a2a0e;border:1px solid #6b5220;border-radius:999px;padding:0 7px;white-space:nowrap;vertical-align:1px}
+#galeria .mark{outline:0}.gtit{scroll-margin-top:80px}.gtit span{position:relative;top:-80px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:#0f3a29;color:#b8f7d9;border:1px solid #3ecf8e;border-radius:12px;padding:12px 18px;transition:.3s;z-index:50}
 .toast.on{transform:translateX(-50%) translateY(0)}
 svg text{font-family:Inter,system-ui,sans-serif}
@@ -264,6 +265,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <span class="tag t-sug">💡 Sugestão (falta aprovar)</span>
     <span class="tag t-ab">❓ Falta decidir</span>
   </div>
+  <div style="margin:4px 0 16px"><a class="btn" href="#galeria" style="display:inline-block;text-decoration:none">🖼️ Ver a galeria de tooltips</a></div>
   <div class="comoler"><b>Como ler:</b> cada tópico tem uma tabela com <b>Hoje</b> de um lado e <b>Novo</b> do outro, um assunto por linha. Linha <span style="color:#ff8a8a">vermelha</span> = <b>muda</b>; linha <span style="color:#5fe0a6">verde</span> = <b>fica igual</b>. As caixas pretas imitam a descrição de item que aparece no jogo, com as mesmas cores e a mesma ordem de linhas. <b>Todos os números podem ser mudados:</b> toque em <b>✏️ Editar números</b> (canto de baixo), clique no número e escreva o novo; o que mudou fica <span style="color:#5fe0a6">verde</span> e vai junto com os comentários. No fim de cada tópico há um espaço para dar sua opinião, e no fim da página um botão junta tudo para mandar no WhatsApp.</div>
   <details class="comoler" style="margin-top:12px"><summary style="cursor:pointer"><b>📖 Palavras que aparecem nesta página</b> (toque para abrir)</summary>
   <div class="glos">
@@ -295,7 +297,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
 </div></header>
 
 <nav class="menu"><div class="wrap" id="menu">
-  <a href="#porque">Por que mudar</a><a href="#tooltip">O item</a><a href="#nivel">Nível e joias</a><a href="#exc">Excellent</a><a href="#ancient">Ancients</a><a href="#outros">Harmony, 380, Socket...</a><a href="#custom">Joias custom e novas</a><a href="#unicos">Únicos</a><a href="#score">Score</a><a href="#arvore">Árvore</a><a href="#atributos">Atributos</a><a href="#dano">Dano e PvP</a><a href="#etapas">Etapas</a><a href="#decidir">Falta decidir</a><a href="#enviar">Enviar</a>
+  <a href="#galeria">🖼️ Galeria</a><a href="#porque">Por que mudar</a><a href="#tooltip">O item</a><a href="#nivel">Nível e joias</a><a href="#exc">Excellent</a><a href="#ancient">Ancients</a><a href="#outros">Harmony, 380, Socket...</a><a href="#custom">Joias custom e novas</a><a href="#unicos">Únicos</a><a href="#score">Score</a><a href="#arvore">Árvore</a><a href="#atributos">Atributos</a><a href="#dano">Dano e PvP</a><a href="#etapas">Etapas</a><a href="#decidir">Falta decidir</a><a href="#enviar">Enviar</a>
 </div></nav>
 
 <main class="wrap">
@@ -323,7 +325,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <h2>O item: a descrição de hoje e a nova</h2>
   <p class="lead">À esquerda, a descrição de um item como ela aparece <b>hoje no nosso jogo</b> (cópia do Excellent Ring of Ice +13 que foi testado). À direita, o <b>mesmo item no modelo novo</b>. O que muda está marcado com tracejado verde. O número em cinza ao lado de cada opção, como <span class="fx">(2 a 5)</span>, mostra <b>até onde aquela opção pode chegar</b>.</p>
   <div class="tips">
-    <div class="tipbox">
+    <div class="tipbox" data-g="hoje-anel">
       <div class="mt" style="--acc:#E6A23C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
@@ -345,7 +347,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       </div>
       <div class="tipcap"><span class="tag t-hj">Hoje</span> igual ao jogo</div>
     </div>
-    <div class="tipbox">
+    <div class="tipbox" data-g="exc-anel">
       <div class="mt" style="--acc:#E6A23C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
@@ -519,7 +521,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
 
   <h3>A descrição do item ancient: hoje e no modelo novo</h3>
   <div class="tips">
-    <div class="tipbox">
+    <div class="tipbox" data-g="hoje-anc">
       <div class="mt" style="--acc:#9B59B6">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK B</span></div>
@@ -546,7 +548,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       </div>
       <div class="tipcap"><span class="tag t-hj">Hoje</span> com 2 das 4 peças equipadas</div>
     </div>
-    <div class="tipbox">
+    <div class="tipbox" data-g="anc">
       <div class="mt" style="--acc:#E6A23C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
@@ -665,7 +667,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <p style="color:#c9d2df">Para ninguém <b>remontar o item toda hora</b> do jeito que quer, cada item cai com um número de <b>alterações</b>, que aparece no tooltip. Cada joia que mexe nas opções gasta 1. <b>Quando chega a zero, o item corrompe</b>: fica travado para sempre e pode ganhar um bônus surpresa. Assim, cada item tem a sua história, e um drop com muitas alterações vale mais.</p>
   <h4 style="margin:16px 0 4px">Galeria: como os itens ficariam <span class="tag t-sug">rascunho</span></h4>
   <div class="tips">
-    <div class="tipbox">
+    <div class="tipbox" data-g="exc-arma">
       <div class="mt" style="--acc:#E6A23C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
@@ -688,7 +690,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       </div>
       <div class="tipcap"><span class="tag t-sug">Novo</span> arma com implícito; ainda pode ser mexida 3 vezes</div>
     </div>
-    <div class="tipbox">
+    <div class="tipbox" data-g="cor-arma">
       <div class="mt corr" style="--acc:#E74C3C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
@@ -711,7 +713,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       </div>
       <div class="tipcap"><span class="tag t-sug">Novo</span> zerou e deu sorte: uma linha passou do máximo</div>
     </div>
-    <div class="tipbox">
+    <div class="tipbox" data-g="exc-escudo">
       <div class="mt" style="--acc:#E6A23C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+11</span><span class="rk">RANK B</span></div>
@@ -732,7 +734,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       </div>
       <div class="tipcap"><span class="tag t-sug">Novo</span> escudo com implícito; 2 de 4 alterações</div>
     </div>
-    <div class="tipbox">
+    <div class="tipbox" data-g="cor-anc">
       <div class="mt corr" style="--acc:#E74C3C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
@@ -880,7 +882,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <h2>Itens únicos (novo)</h2>
   <p class="lead">As joias mexem nos <b>números</b>. O único traz um <b>efeito</b> que muda o jeito de jogar.</p>
   <div class="tips">
-    <div class="tipbox">
+    <div class="tipbox" data-g="unico">
       <div class="mt" style="--acc:#E74C3C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
@@ -1099,6 +1101,68 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <div class="opiniao" data-sec="etapas"></div>
 </section>
 
+<!-- ================= GALERIA ================= -->
+<section id="galeria">
+  <div class="num">GALERIA</div>
+  <h2>Todos os tipos de item</h2>
+  <p class="lead">Os tooltips do modelo novo num lugar só, do mais simples ao mais raro. Os números são só exemplo.</p>
+  <div class="cxnav"><a href="#g-comum">⚪ Comum</a><a href="#g-exc">🟢 Excellent</a><a href="#g-anc">🔷 Ancient</a><a href="#g-cor">🔴 Corrompido</a><a href="#g-uni">🟠 Único</a><a href="#g-hoje">📜 Como é hoje</a></div>
+  <h3 class="gtit"><span id="g-comum"></span>⚪ Comum</h3>
+  <div class="tips" data-gal="">
+    <div class="tipbox">
+      <div class="mt" style="--acc:#9aa6b8">
+        <div class="dia"></div>
+        <div class="hd"><span class="lv">+9</span><span class="rk">RANK D</span></div>
+        <div class="ic">⚔️</div>
+        <div class="nm">Lightning Sword</div>
+        <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>48~55</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div>
+        <div class="altA"><div class="d"><i></i><i></i></div><small>Alterações <b>2</b> de 2</small></div>
+        <div class="sep"></div>
+        <div class="sub">Implícito</div>
+        <div class="l imp">Skill: Cyclone (Mana: 9)</div>
+        <div class="gap"></div>
+        <div class="l c-bl">Luck (taxa de sucesso com Jewel of Soul +25%)</div>
+      </div>
+      <div class="tipcap"><span class="tag t-sug">Novo</span> <b>comum</b>: só a base e o implícito. Cai com 1 a 3 alterações</div>
+    </div>  </div>
+  <h3 class="gtit"><span id="g-exc"></span>🟢 Excellent</h3><p style="color:var(--mut);font-size:.9em;margin-top:-4px">Até 3 afixos e 3 sufixos. Arma e escudo trazem o <b>implícito</b> (a skill da base).</p>
+  <div class="tips" data-gal="exc-anel exc-arma exc-escudo">
+  </div>
+  <h3 class="gtit"><span id="g-anc"></span>🔷 Ancient</h3><p style="color:var(--mut);font-size:.9em;margin-top:-4px">Peça de set (com a linha própria e o bônus do set completo) ou <b>ressonante</b> (arma, escudo, anel, pingente e asa, sem set).</p>
+  <div class="tips" data-gal="anc">
+    <div class="tipbox">
+      <div class="mt" style="--acc:#3fd6d0">
+        <div class="dia"></div>
+        <div class="hd"><span class="lv">+11</span><span class="rk">RANK B</span></div>
+        <div class="ic">💍</div>
+        <div class="nm anc">Ring of Ice</div>
+        <div class="cards"><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>97/97</b></div></div>
+        <div class="altA"><div class="d"><i></i><i></i><i></i><i></i><i class="u"></i></div><small>Alterações <b>4</b> de 5</small></div>
+        <div class="sep"></div>
+        <div class="l c-bl">Luck (taxa de dano crítico +5%)</div>
+        <div class="band c-gg">Excellent Option</div>
+        <div class="sub">Afixos</div>
+        <div class="l k3">[Épico] HP máx +3% <span class="fx">(2 a 6)</span></div>
+        <div class="sub">Sufixos</div>
+        <div class="l k2">[Raro] Resistência elemental +6% <span class="fx">(3 a 10)</span></div>
+        <div class="band c-ye">Ancient Option</div>
+        <div class="l c-tl"><b>Ressonante</b> · não pertence a nenhum set</div>
+        <div class="l c-bl"><b>Linha ancient:</b> Vitalidade +10 · Recuperação de HP +2%</div>
+      </div>
+      <div class="tipcap"><span class="tag t-sug">Novo</span> <b>ancient ressonante</b>: só a linha própria, combina com qualquer set</div>
+    </div>  </div>
+  <h3 class="gtit"><span id="g-cor"></span>🔴 Corrompido</h3><p style="color:var(--mut);font-size:.9em;margin-top:-4px">As alterações acabaram: o item trava para sempre e às vezes ganha um prêmio.</p>
+  <div class="tips" data-gal="cor-arma cor-anc">
+  </div>
+  <h3 class="gtit"><span id="g-uni"></span>🟠 Único</h3><p style="color:var(--mut);font-size:.9em;margin-top:-4px">Vem pronto, com um efeito que nenhuma opção dá. Nenhuma joia de opção mexe nele.</p>
+  <div class="tips" data-gal="unico">
+  </div>
+  <h3 class="gtit"><span id="g-hoje"></span>📜 Como é hoje (para comparar)</h3>
+  <div class="tips" data-gal="hoje-anel hoje-anc">
+  </div>
+  <div class="opiniao" data-sec="galeria"></div>
+</section>
+
 <!-- ================= 13 DECIDIR ================= -->
 <section id="decidir">
   <div class="num">PARTE 13</div>
@@ -1123,7 +1187,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
 <div id="edbar"><b>Modo edição ligado.</b> Clique em qualquer número dourado, escreva o valor novo e aperte Enter. Para voltar ao original, apague tudo e aperte Enter.<div id="edcont"></div><button id="edreset">↺ Voltar todos ao original</button></div>
 
 <script>
-const SECOES={porque:"Por que mudar",tooltip:"O item: descrição",nivel:"Nível e joias do dia a dia",exc:"Opções excellent",ancient:"Ancients",outros:"Harmony, 380, Socket e outros",custom:"Joias custom e novas",unicos:"Itens únicos",score:"Score de itens",arvore:"Árvore e ascensão",atributos:"Atributos e resets",dano:"Dano e PvP",etapas:"Etapas"};
+document.querySelectorAll('[data-gal]').forEach(box=>{box.dataset.gal.split(' ').filter(Boolean).forEach(id=>{const o=document.querySelector('.tipbox[data-g="'+id+'"]');if(o){const c=o.cloneNode(true);c.removeAttribute('data-g');box.appendChild(c);}});});
+const SECOES={galeria:"Galeria de tooltips",porque:"Por que mudar",tooltip:"O item: descrição",nivel:"Nível e joias do dia a dia",exc:"Opções excellent",ancient:"Ancients",outros:"Harmony, 380, Socket e outros",custom:"Joias custom e novas",unicos:"Itens únicos",score:"Score de itens",arvore:"Árvore e ascensão",atributos:"Atributos e resets",dano:"Dano e PvP",etapas:"Etapas"};
 const PERGUNTAS=[
  ["Itens",[
   {id:"chlife",t:"Chances da Life para cada opção nova (80, 75, 70, 65, 60 e 50%, ajustáveis)",e:"",o:["Estão boas ★","Mais fácil","Mais difícil"]},
@@ -1189,7 +1254,7 @@ PERGUNTAS.forEach(([g,qs])=>{
 });
 D.num=D.num||{};
 const NRX=/(?<![\wÀ-ÿ.,])[+\-−]?\d+(?:[.,]\d+)?(?:\s?%)?(?:(?:\s?(?:–|~|\/|-)\s?|\s(?:a|à)\s)[+\-−]?\d+(?:[.,]\d+)?(?:\s?%)?)*(?![\wÀ-ÿ])/g;
-const NSKIP='script,style,textarea,button,#menu,.num,.opiniao,#perguntas,footer,#edbar,h1,h2';
+const NSKIP='#galeria,script,style,textarea,button,#menu,.num,.opiniao,#perguntas,footer,#edbar,h1,h2';
 const NUMS=[];
 document.querySelectorAll('main section[id]').forEach(sec=>{
   const cnt={};const w=document.createTreeWalker(sec,NodeFilter.SHOW_TEXT,{acceptNode:t=>(!/\d/.test(t.nodeValue)||t.parentElement.closest(NSKIP))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
