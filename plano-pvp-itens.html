@@ -104,10 +104,13 @@ ul.lista{margin:6px 0 0;padding-left:20px}ul.lista li{margin:5px 0;color:#c9d2df
 .altA.cor small{color:#ff7a7a}
 .altC{display:flex;gap:3px;margin:8px 22px 2px}.altC span{flex:1;height:6px;border-radius:2px;background:linear-gradient(180deg,#ffd77a,#c8902a);box-shadow:0 0 6px #e8b84a88}.altC span.u{background:#1c1a14;box-shadow:none;border:1px solid #3a3222}
 .altCt{font-size:10.5px;color:#b9a679}
-.altA.fra i{background:linear-gradient(135deg,#9aa3ad,#4b525b);border-color:#c3cad3;box-shadow:none;position:relative}
+.altA.fra i{background:radial-gradient(circle at 35% 35%,#ffffff,#a9d8ff 45%,#3d6f99);border-color:#d6efff;box-shadow:0 0 8px #a9d8ffcc;position:relative}
 .altA.fra i:after{content:"";position:absolute;left:-2px;right:-2px;top:3px;height:1px;background:#1b1f24;transform:rotate(-45deg)}
-.altA.fra small{color:#aeb7c2}
-.mt.fra{border-color:#5b636d;box-shadow:0 0 0 1px #c3cad322,0 14px 40px #000a}
+.altA.fra small{color:#a9d8ff}
+.mt.fra{border-color:#6f9bc0;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22300%22%20height%3D%22600%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23a9d8ff%22%20stroke-width%3D%221.2%22%20opacity%3D%22.38%22%3E%3Cpath%20d%3D%22M300%2040%20L262%2078%20L270%20104%20L228%20140%20L236%20170%20L196%20214%22%2F%3E%3Cpath%20d%3D%22M262%2078%20L240%2072%22%2F%3E%3Cpath%20d%3D%22M236%20170%20L262%20196%20L250%20228%22%2F%3E%3Cpath%20d%3D%22M0%20380%20L34%20410%20L26%20446%20L64%20480%20L52%20520%22%2F%3E%3Cpath%20d%3D%22M26%20446%20L6%20470%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") no-repeat top center/100% auto,rgba(9,9,11,.995);box-shadow:0 0 0 1px #a9d8ff40,0 0 34px #a9d8ff2e,0 14px 40px #000a}
+.mt.fra .ic{filter:drop-shadow(0 0 12px #a9d8ff)}
+.mt .fratag{display:inline-block;margin:-4px 0 6px;padding:1px 10px;border:1px solid #a9d8ff;border-radius:3px;color:#d6efff;background:#0f2233;font-weight:700;letter-spacing:.08em;text-shadow:0 0 6px #a9d8ff}
+.mt .band.fb{background:#0f2233;color:#bfe3ff;letter-spacing:.06em}
 .mt.corr{border-color:#7a2626;box-shadow:0 0 0 1px #ff3b3b30,0 0 34px #ff3b3b26,0 14px 40px #000a}
 .mt.corr .ic{filter:drop-shadow(0 0 12px #ff3b3b)}
 .mt .band.cb{background:#2a0c0e;color:#ff6b6b;letter-spacing:.06em}
@@ -703,12 +706,12 @@ svg text{font-family:Inter,system-ui,sans-serif}
       <div class="tipcap"><span class="tag t-sug">Novo</span> arma com implícito; ainda pode ser mexida 3 vezes</div>
     </div>
     <div class="tipbox" data-g="fra-arma">
-      <div class="mt fra" style="--acc:#8e97a2">
+      <div class="mt fra" style="--acc:#8fc8ff">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
         <div class="ic">⚔️</div>
         <div class="nm c-gg">Excellent Lightning Sword</div>
-        <div class="l" style="color:#aeb7c2;font-weight:700;margin:-4px 0 6px">Fraturada</div>
+        <div><span class="fratag">FRATURADA</span></div>
         <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>59~67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div>
         <div class="altA fra"><div class="d"><i></i><i></i><i></i><i></i><i></i></div><small>Fraturada · não aceita mais alterações</small></div>
         <div class="sep"></div>
@@ -798,7 +801,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       <div class="tipcap"><span class="tag t-sug">Novo</span> ancient que levou a <b>Jewel of Corruption</b> e ganhou uma <b>linha especial</b></div>
     </div>
   </div>
-  <p style="color:var(--mut);font-size:.88em;text-align:center">De cima para baixo: as <b>pedrinhas de alteração</b> (douradas = sobrando, apagadas = já usadas; cinzas rachadas = fraturado; vermelhas rachadas = corrompido), o <b>implícito</b> (a skill da base, só em arma e escudo, sempre igual), as opções em <b>prefixos</b> e <b>sufixos</b> e, se corrompeu com sorte, a faixa vermelha <b>Corrupção</b>. O fraturado fica com <b>borda cinza</b>; o corrompido ganha <b>borda e brilho vermelhos</b>, para ser reconhecido de longe.</p>
+  <p style="color:var(--mut);font-size:.88em;text-align:center">De cima para baixo: as <b>pedrinhas de alteração</b> (douradas = sobrando, apagadas = já usadas; azuis rachadas = fraturado; vermelhas rachadas = corrompido), o <b>implícito</b> (a skill da base, só em arma e escudo, sempre igual), as opções em <b>prefixos</b> e <b>sufixos</b> e, se corrompeu com sorte, a faixa vermelha <b>Corrupção</b>. O fraturado fica com <b>rachaduras e brilho azul-gelo</b>; o corrompido ganha <b>borda e brilho vermelhos</b>, para ser reconhecido de longe.</p>
   <h4 style="margin:18px 0 4px">Como mostrar as alterações? Escolham um jeito <span class="tag t-ab">Falta decidir</span></h4>
   <div class="tips">
     <div class="tipbox">
@@ -863,7 +866,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
   </table></div>
   <p style="color:var(--mut);font-size:.9em"><span class="tag t-ok">Combinado</span> O número é <b>sorte do drop</b>: dois Dragon Armor nunca vêm iguais. Excellent e ancient vêm com mais que os comuns. O "+2 de boss" ainda é sugestão.</p>
   <h4 style="margin:16px 0 6px">Quando zera: o item fica fraturado <span class="tag t-ok">Combinado</span></h4>
-  <p style="color:#c9d2df">Gastou a última alteração, o item <b>trava do jeito que está</b>: borda cinza e a palavra <b>Fraturado</b> no tooltip. Não ganha nem perde nada. É o fim normal de um item bem trabalhado.</p>
+  <p style="color:#c9d2df">Gastou a última alteração, o item <b>trava do jeito que está</b>: rachaduras e brilho <b>azul-gelo</b> e o selo <b>FRATURADO</b> no tooltip. Não ganha nem perde nada. É o fim normal de um item bem trabalhado.</p>
   <h4 style="margin:16px 0 6px">🩸 Jewel of Corruption: a aposta <span class="tag t-ok">Combinado</span> <span class="tag t-cfg">⚙️ ajustável</span></h4>
   <p style="color:#c9d2df">Uma joia nova e rara <span class="tag t-sug">sugestão: boss, evento e Chaos Machine</span>. Usada num item, <b>corrompe na hora</b>: ele trava para sempre e sorteia uma destas coisas. Serve para quem tem um item bom e quer tentar o prêmio. Num item que ainda tem alterações, elas se perdem.</p>
   <div class="dica"><b>Só funciona uma vez.</b> Item corrompido não aceita outra Jewel of Corruption (igual à Vaal Orb do Path). Então ninguém passa do máximo várias vezes: é <b>uma aposta só</b> por item.</div>
