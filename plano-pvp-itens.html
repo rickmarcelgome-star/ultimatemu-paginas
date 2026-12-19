@@ -81,14 +81,14 @@ ul.lista{margin:6px 0 0;padding-left:20px}ul.lista li{margin:5px 0;color:#c9d2df
 
 /* tabelas */
 .tb{width:100%;border-collapse:collapse;font-size:.9em;margin:8px 0}
-.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
-.tb th{background:#1d2230;color:#dfe5ee;font-weight:600}
+.tb th,.tb td{border:1px solid #ffffff10;padding:9px 12px;text-align:left;vertical-align:top;line-height:1.5}
+.tb th{background:#151a23;color:#aab4c3;font-weight:600;font-size:.86em}
 .tb td{color:#c9d2df}
 .tb.cmp{border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tb.cmp th,.tb.cmp td{border:0;border-bottom:1px solid #ffffff12;padding:10px 12px;line-height:1.45}
+.tb.cmp th,.tb.cmp td{border:0;border-bottom:1px solid #ffffff0c;padding:12px 14px;line-height:1.55}
 .tb.cmp td+td{border-left:1px solid #ffffff0d}
 .tb.cmp tr:last-child td{border-bottom:0}
-.tb.cmp th{background:linear-gradient(180deg,#232a3a,#1b2130);font-size:.8em;letter-spacing:.1em;text-transform:uppercase}
+.tb.cmp th{background:#151a23;font-size:.82em;letter-spacing:.04em}
 .tb.cmp td .pecas{margin:4px 0}.tb.cmp td .cadeia{margin:0 0 8px}
 .mt .sub{display:flex;align-items:center;gap:6px;margin:5px 10px 2px;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#8d93a0}
 .mt .sub:before,.mt .sub:after{content:"";flex:1;height:1px;background:#ffffff22}
@@ -136,13 +136,16 @@ ul.lista{margin:6px 0 0;padding-left:20px}ul.lista li{margin:5px 0;color:#c9d2df
 .gA,.gS{display:inline-block;font-size:.78em;font-weight:700;padding:1px 8px;border-radius:999px;white-space:nowrap}
 .gA{background:#3a2a0e;color:#ffd27a;border:1px solid #6b5220}.gS{background:#0f2a3d;color:#8fd0ff;border:1px solid #23506e}
 .tb.cat tr.sgrp td{background:#151a25;color:#9aa4b5;font-size:.82em;letter-spacing:.08em;text-transform:uppercase;padding:5px 9px}
-.tb.cmp th:nth-child(2){color:#ff9a9a}
+.tb.cmp th:nth-child(2){color:#9aa6b8}
 .tb.cmp th:nth-child(3){color:#7ff0bd}
-.tb.cmp td:first-child{font-weight:600;color:#e9edf3}
-.tb.cmp tr.r-muda td{background:#2b1416 !important;color:#f3dede}
-.tb.cmp tr.r-muda td:first-child{box-shadow:inset 4px 0 0 #ff6b6b}
-.tb.cmp tr.r-igual td{background:#10281d !important;color:#d3efe1}
-.tb.cmp tr.r-igual td:first-child{box-shadow:inset 4px 0 0 #3ecf8e}
+.tb.cmp td:first-child{font-weight:600;color:#e9edf3;background:#ffffff03}
+
+
+
+.tb.cmp td.muda{background:rgba(62,207,142,.09);box-shadow:inset 3px 0 0 #3ecf8e;color:#e3f6ec}
+.tb.cmp td.igual{color:#7d8796;font-style:italic}
+.tb .tag{font-size:.66em;padding:1px 7px;vertical-align:1px;margin-right:2px}
+.leg-cmp i{background:rgba(62,207,142,.35);box-shadow:inset 3px 0 0 #3ecf8e}
 .leg-cmp{font-size:.82em;color:var(--mut);margin:-2px 0 10px;display:flex;gap:14px;flex-wrap:wrap}
 .leg-cmp i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
 .scroll{overflow-x:auto}
@@ -297,7 +300,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <span class="tag t-ab">❓ Falta decidir</span>
   </div>
   <div style="margin:4px 0 16px"><a class="btn" href="#galeria" style="display:inline-block;text-decoration:none">🖼️ Ver a galeria de tooltips</a></div>
-  <div class="comoler"><b>Como ler:</b> cada tópico tem uma tabela com <b>Hoje</b> de um lado e <b>Novo</b> do outro, um assunto por linha. Linha <span style="color:#ff8a8a">vermelha</span> = <b>muda</b>; linha <span style="color:#5fe0a6">verde</span> = <b>fica igual</b>. As caixas pretas imitam a descrição de item que aparece no jogo, com as mesmas cores e a mesma ordem de linhas. <b>Todos os números podem ser mudados:</b> toque em <b>✏️ Editar números</b> (canto de baixo), clique no número e escreva o novo; o que mudou fica <span style="color:#5fe0a6">verde</span> e vai junto com os comentários. No fim de cada tópico há um espaço para dar sua opinião, e no fim da página um botão junta tudo para mandar no WhatsApp.</div>
+  <div class="comoler"><b>Como ler:</b> cada tópico tem uma tabela com <b>Hoje</b> de um lado e <b>Novo</b> do outro, um assunto por linha. O que <b>muda</b> aparece <span style="color:#5fe0a6">pintado de verde</span> na coluna Novo; o que fica igual aparece só como <b>= Igual</b>. As caixas pretas imitam a descrição de item que aparece no jogo, com as mesmas cores e a mesma ordem de linhas. <b>Todos os números podem ser mudados:</b> toque em <b>✏️ Editar números</b> (canto de baixo), clique no número e escreva o novo; o que mudou fica <span style="color:#5fe0a6">verde</span> e vai junto com os comentários. No fim de cada tópico há um espaço para dar sua opinião, e no fim da página um botão junta tudo para mandar no WhatsApp.</div>
   <details class="comoler" style="margin-top:12px"><summary style="cursor:pointer"><b>📖 Palavras que aparecem nesta página</b> (toque para abrir)</summary>
   <div class="glos">
     <div><b>Opção (ou linha)</b>: cada bônus escrito no item, como "HP máx +4%".</div>
@@ -412,14 +415,14 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><th style="width:20%">O quê</th><th style="width:38%">Hoje</th><th>Novo</th></tr>
     <tr class="r-muda"><td>Valor da opção</td><td>Fixo: toda "Redução de dano" é +4%</td><td class="muda">O número é o <b>valor que o item tem</b>. Ao lado, em cinza, <b>até onde a opção pode chegar</b>. Ex.: <span class="k4">Redução de dano +4%</span> <span class="fx">(2 a 5)</span> = o anel <b>tem 4%</b>; a opção sai entre 2% (pior) e 5% (melhor). Ele está quase no máximo, e a Harmony ainda pode subir para 5%</td></tr>
     <tr class="r-muda"><td>Grupos de opção</td><td>Todas misturadas numa lista só</td><td class="muda"><span class="tag t-sug">Sugestão</span> Divididas em <b>3 prefixos</b> (poder) em cima e <b>3 sufixos</b> (apoio) embaixo, com uma divisão leve entre eles</td></tr>
-    <tr class="r-igual"><td>Cores das opções</td><td>[Normal], [Incomum], [Raro], [Épico] e [Lendário] indicam o peso da opção no score</td><td class="igual">Igual a hoje</td></tr>
+    <tr class="r-igual"><td>Cores das opções</td><td>[Normal], [Incomum], [Raro], [Épico] e [Lendário] indicam o peso da opção no score</td><td class="igual">= Igual</td></tr>
     <tr class="r-muda"><td>Opção adicional da Life</td><td>Linha azul separada ("Dano/Defesa adicional")</td><td class="muda">Vira <b>uma das opções excellent</b> (Parte 2)</td></tr>
     <tr class="r-muda"><td>Recuperação de HP</td><td>É a linha azul da Life nos anéis</td><td class="muda">Entra na lista de opções excellent, com faixa como as outras</td></tr>
     <tr class="r-muda"><td>SCORE</td><td>386 no exemplo</td><td class="muda">380: passa a contar o valor de cada opção dentro da faixa. Opção no máximo vale mais, no mínimo vale menos (Parte 8)</td></tr>
     <tr class="r-muda"><td>Alterações</td><td>Não existe: dá para mexer no item para sempre</td><td class="muda"><span class="tag t-ok">Combinado</span> Um número no topo diz <b>quantas vezes o item ainda pode ser mexido</b>. Quando zera, o item fica <b>Fraturado</b> e não dá mais para mexer. A <b>Jewel of Corruption</b> corrompe o item e sorteia um prêmio (Parte 6)</td></tr>
     <tr class="r-muda"><td>Implícito (arma e escudo)</td><td>A skill é uma opção que pode vir ou não</td><td class="muda"><span class="tag t-ok">Combinado</span> A skill da base aparece sempre, numa faixa própria "Implícito", acima das opções</td></tr>
-    <tr class="r-igual"><td>Layout da descrição</td><td>Cabeçalho, RANK, cards e SCORE</td><td class="igual">Igual a hoje</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+    <tr class="r-igual"><td>Layout da descrição</td><td>Cabeçalho, RANK, cards e SCORE</td><td class="igual">= Igual</td></tr>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
   <div class="opiniao" data-sec="tooltip"></div>
 </section>
 
@@ -430,12 +433,12 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <p class="lead">Bless, Soul e Chaos Machine <b>continuam iguais</b>. A única que muda é a <b>Life</b>.</p>
   <div class="scroll"><table class="tb cmp">
     <tr><th style="width:18%">Joia / sistema</th><th style="width:44%">Hoje</th><th>Novo</th></tr>
-    <tr class="r-igual"><td><b>Nível máximo</b></td><td>+13 (as tabelas vão até 15, mas o jogo corta em 13)</td><td class="igual">Igual a hoje: +13</td></tr>
-    <tr class="r-igual"><td><b>Bless</b></td><td>+1 até +6, sempre funciona</td><td class="igual">Igual a hoje</td></tr>
-    <tr class="r-igual"><td><b>Soul</b></td><td>+7 até +9. Chance de 50% (75% com Luck). Se falhar do +7 para cima, o item <b>volta a +0</b>; abaixo disso perde 1 nível</td><td class="igual">Igual a hoje</td></tr>
-    <tr class="r-igual"><td><b>Chaos Machine</b></td><td>+10/+11/+12/+13 com 70/65/55/45% (VIP 80/75/65/55%), +20% com Luck. Se falhar, o item é destruído (salvo com Chaos Amulet)</td><td class="igual">Igual a hoje</td></tr>
+    <tr class="r-igual"><td><b>Nível máximo</b></td><td>+13 (as tabelas vão até 15, mas o jogo corta em 13)</td><td class="igual">= Igual</td></tr>
+    <tr class="r-igual"><td><b>Bless</b></td><td>+1 até +6, sempre funciona</td><td class="igual">= Igual</td></tr>
+    <tr class="r-igual"><td><b>Soul</b></td><td>+7 até +9. Chance de 50% (75% com Luck). Se falhar do +7 para cima, o item <b>volta a +0</b>; abaixo disso perde 1 nível</td><td class="igual">= Igual</td></tr>
+    <tr class="r-igual"><td><b>Chaos Machine</b></td><td>+10/+11/+12/+13 com 70/65/55/45% (VIP 80/75/65/55%), +20% com Luck. Se falhar, o item é destruído (salvo com Chaos Amulet)</td><td class="igual">= Igual</td></tr>
     <tr class="r-muda"><td><b>Life</b></td><td>Sobe a linha azul "adicional" de +4 em +4, até +28. Chance de 60%; se falhar, a linha desce um degrau</td><td class="muda">Adiciona uma <b>opção excellent nova</b>, sorteada. Se falhar, só a joia se perde (explicação logo abaixo)</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
 
   <h3>A Life, explicada com exemplo</h3>
   <p style="color:#c9d2df">Hoje todo item tem uma linha azul chamada <b>opção adicional</b>: "Dano adicional" na arma, "Defesa adicional" na armadura, "Recuperação automática de HP" no anel. A Life sobe essa linha. No novo, a Life passa a <b>adicionar uma linha verde nova</b> (uma opção excellent sorteada).</p>
@@ -449,7 +452,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr class="r-muda"><td>Chance</td><td>Sempre <b>60%</b></td><td class="muda">Quanto mais opções o item já tem, menor a chance: <b>80%, 75%, 70%, 65%, 60%, 50%</b> <span class="tag t-cfg">⚙️ ajustável</span></td></tr>
     <tr class="r-muda"><td>Até onde vai</td><td>+28 (7 Lifes que deram certo)</td><td class="muda">Até 6 opções</td></tr>
     <tr class="r-muda"><td>A linha "+4 até +28"</td><td>Linha azul separada</td><td class="muda">Continua existindo, mas como <b>uma das opções excellent que podem ser sorteadas</b> (ex.: <span class="k1">Defesa adicional +24</span> <span class="fx">(12 a 28)</span>)</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
   
   <div class="opiniao" data-sec="nivel"></div>
 </section>
@@ -466,12 +469,12 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr class="r-muda"><td>Asas</td><td>Cada tipo de asa tem a sua lista</td><td class="muda">As mesmas opções de hoje, com faixa de valor</td></tr>
     <tr class="r-muda"><td>Como ganhar mais opções</td><td>Só a Jewel of Excellent custom (+1 opção, 100%)</td><td class="muda"><b>Life</b>: chance de 80% a 50% conforme o item já tem mais opções (ajustável)</td></tr>
     <tr class="r-muda"><td>Opções fortes e fracas</td><td>[Normal] a [Lendário] mudam só o score</td><td class="muda">Continuam, e as mais fortes <b>saem menos</b> no sorteio <span class="tag t-sug">Sugestão</span></td></tr>
-    <tr class="r-igual"><td>Máximo de opções por item</td><td>6 (asas de 2 a 4)</td><td class="igual">Igual a hoje: 6 (item full)</td></tr>
-    <tr class="r-igual"><td>Drop de excellent</td><td>0,1% nos monstros; cai com 1 opção (75%) ou 2 opções (25%)</td><td class="igual">Igual a hoje (ajustável)</td></tr>
+    <tr class="r-igual"><td>Máximo de opções por item</td><td>6 (asas de 2 a 4)</td><td class="igual">= Igual</td></tr>
+    <tr class="r-igual"><td>Drop de excellent</td><td>0,1% nos monstros; cai com 1 opção (75%) ou 2 opções (25%)</td><td class="igual">= Igual</td></tr>
     <tr class="r-muda"><td>Tipos de opção</td><td>Todas no mesmo saco: um item pode ter 6 opções de dano</td><td class="muda"><span class="tag t-sug">Sugestão</span> <b>3 prefixos + 3 sufixos</b>. Ninguém junta 6 opções de dano no mesmo item</td></tr>
     <tr class="r-muda"><td>Skill da arma e do escudo</td><td>É uma opção que pode vir ou não no drop (a Jewel of Skill adiciona)</td><td class="muda"><span class="tag t-ok">Combinado</span> <b>Implícita</b>: toda arma e todo escudo já nasce com a skill da sua base. Não é sorteada, e nenhuma joia mexe</td></tr>
-    <tr class="r-igual"><td>Efeitos das opções</td><td>Já programados no servidor</td><td class="igual">Igual: as opções novas reaproveitam efeitos que já existem (set, Harmony, 380, adicional). É mais tabela do que código</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+    <tr class="r-igual"><td>Efeitos das opções</td><td>Já programados no servidor</td><td class="igual">= Igual</td></tr>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
   <h3>Life no modelo novo: chance para cada opção nova <span class="tag t-sug">sugestão</span> <span class="tag t-cfg">⚙️ ajustável</span></h3>
   <div class="scroll"><table class="tb" style="text-align:center">
     <tr><th>Opção</th><th>1ª</th><th>2ª</th><th>3ª</th><th>4ª</th><th>5ª</th><th>6ª</th></tr>
@@ -550,7 +553,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
       </div>Usando as 5, o boneco ganha <b>Força +20, Agilidade +10, Vitalidade +10 e Energia +10</b>, mais os bônus pequenos e o <b>bônus do set completo</b>.</td></tr>
     <tr class="r-muda"><td>Ancient + excellent</td><td>Não vêm juntos</td><td class="muda"><span class="tag t-ok">Combinado</span> <b>Juntos</b> no mesmo item</td></tr>
     <tr class="r-muda"><td>Drop</td><td><b>Quase não cai:</b> só de monstro num mapa (0,5%) e em bags de evento</td><td class="muda"><span class="tag t-sug">Sugestão</span> Mais fácil de conseguir: ajustar o drop e a Jewel of Ancient</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
 
   <h3>A descrição do item ancient: hoje e no modelo novo</h3>
   <div class="tips">
@@ -624,7 +627,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr class="r-muda"><td>Asa ancient</td><td>Aparece como "Blue" (ex.: "Blue Wings of Storm"), com +5% de dano e +5% de absorção</td><td class="muda">Também vira <b style="color:var(--teal)">ressonante</b></td></tr>
     <tr class="r-muda"><td>Peças repetidas</td><td>Duas armas iguais ou dois anéis iguais contam como uma peça só</td><td class="muda">Deixa de importar: o set é só a armadura</td></tr>
     <tr class="r-muda"><td>Com o set completo</td><td>—</td><td class="muda"><span class="tag t-ab">Falta decidir</span> Os ressonantes fazem algo a mais quando o jogador está com o set completo?</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
 
   <h3>Sets que faltam</h3>
   <div class="card">
@@ -645,25 +648,25 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><th style="width:16%">Sistema</th><th style="width:42%">Hoje</th><th>Novo</th></tr>
     <tr class="r-muda"><td><b>Jewel of Harmony</b></td><td>Adiciona uma opção de reforço (arma: 10 tipos; cajado: 8; armadura: 8), que sobe de nível junto com o item até +13. Chance de 50%. <b>Não funciona</b> em ancient, socket e Lucky.</td><td class="muda"><span class="tag t-ok">Combinado</span> Passa a <b>subir um degrau numa linha sorteada</b> do item, até o máximo, com chance alta (Parte 6). Vira uma das joias mais importantes.<br><span class="tag t-ab">Falta decidir</span> O que acontece com as opções de Harmony que os itens já têm.</td></tr>
     <tr class="r-muda"><td><b>Refinaria</b> (Gemstone, Refining Stones)</td><td>Gemstone vira Jewel of Harmony (100%). As Refining Stones sobem o nível da opção de Harmony: Lower 50%, Higher 70%. Também existe uma combinação para remover a opção.</td><td class="muda"><span class="tag t-ok">Combinado</span> A Refinaria continua produzindo Harmony.<br><span class="tag t-sug">Sugestão</span> As Refining Stones passam a <b>aumentar a chance</b> da Harmony e da Life: <b>Lower +10%</b>, <b>Higher +20%</b>. Ninguém escolhe a linha. Assim a Refinaria e os eventos continuam fazendo sentido.</td></tr>
-    <tr class="r-igual"><td><b>Opção 380</b></td><td>Os itens de nível 380 podem ganhar opções de PvP: taxa de ataque +10, dano +200, taxa de defesa +10, HP +200, SD +700 e outras. É uma combinação na Chaos Machine, com 40% ou 60% de chance.</td><td class="igual"><span class="tag t-sug">Sugestão</span> Manter como está na primeira fase e decidir depois, com o simulador, se ela continua ou vira opção excellent.</td></tr>
-    <tr class="r-igual"><td><b>Lucky</b></td><td>11 sets de armadura inteira, que não podem ser negociados e têm tabela de chances própria.</td><td class="igual"><span class="tag t-sug">Sugestão</span> Continuam. Eles já seguem a regra nova de ancient.</td></tr>
+    <tr class="r-igual"><td><b>Opção 380</b></td><td>Os itens de nível 380 podem ganhar opções de PvP: taxa de ataque +10, dano +200, taxa de defesa +10, HP +200, SD +700 e outras. É uma combinação na Chaos Machine, com 40% ou 60% de chance.</td><td class="igual">= Igual</td></tr>
+    <tr class="r-igual"><td><b>Lucky</b></td><td>11 sets de armadura inteira, que não podem ser negociados e têm tabela de chances própria.</td><td class="igual">= Igual</td></tr>
     <tr class="r-muda"><td><b>Socket</b></td><td><b>Ainda está ligado</b>: 106 tipos de item, só caem nos mapas 57 e 58. Seeds e spheres.</td><td class="muda"><span class="tag t-ok">Combinado</span> <b>Sai do jogo.</b> Desligar o drop desses mapas e a Jewel of Socket custom.</td></tr>
     <tr class="r-muda"><td><b>Asas</b></td><td>Opções excellent próprias por tipo de asa. Na Life, a asa sorteia qual será a opção adicional. Asa ancient ("Blue") +5%.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Opções iguais a hoje, com faixa de valor. Asa ancient vira ressonante.</td></tr>
-    <tr class="r-igual"><td><b>Anéis e pingentes</b> (stats custom)</td><td>Ganham defesa ou ataque base por nível, com teto.</td><td class="igual"><span class="tag t-sug">Sugestão</span> Continua.</td></tr>
+    <tr class="r-igual"><td><b>Anéis e pingentes</b> (stats custom)</td><td>Ganham defesa ou ataque base por nível, com teto.</td><td class="igual">= Igual</td></tr>
     <tr class="r-muda"><td><b>Pets</b></td><td>Mexem direto no dano: Satan +30%, Demon +40%, Angel −20%, Maria −30%...</td><td class="muda"><span class="tag t-sug">Sugestão</span> Os números entram no novo cálculo de dano (Parte 11), somando em vez de multiplicar.</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
 
   <h3>Drops, eventos e caixas: como nada quebra</h3>
   <div class="scroll"><table class="tb cmp">
     <tr><th style="width:20%">O quê</th><th style="width:38%">Hoje</th><th>Novo</th></tr>
-    <tr class="r-igual"><td>Arquivos de drop</td><td>Cada evento, caixa de Kundun, bag e monstro tem a sua configuração ("cai com excellent", "ancient set A ou B", "cai com socket"). São dezenas de arquivos</td><td class="igual"><span class="tag t-sug">Sugestão</span> <b>Igual: nenhum arquivo é editado.</b> Continuam escritos do mesmo jeito</td></tr>
+    <tr class="r-igual"><td>Arquivos de drop</td><td>Cada evento, caixa de Kundun, bag e monstro tem a sua configuração ("cai com excellent", "ancient set A ou B", "cai com socket"). São dezenas de arquivos</td><td class="igual">= Igual</td></tr>
     <tr class="r-muda"><td>Onde a mudança acontece</td><td>—</td><td class="muda">Num lugar só do servidor: <b>a hora em que o item é criado</b>. Um "tradutor" transforma o pedido antigo no item novo</td></tr>
     <tr class="r-muda"><td>"Cai com excellent"</td><td>Opção fixa de hoje</td><td class="muda">Opção nova equivalente, com valor sorteado dentro da faixa</td></tr>
     <tr class="r-muda"><td>"Ancient set A ou B"</td><td>Set A ou set B</td><td class="muda">O set único daquela armadura</td></tr>
     <tr class="r-muda"><td>"Cai com socket"</td><td>Cria item com socket</td><td class="muda">Não é mais criado</td></tr>
-    <tr class="r-igual"><td>Quantas opções caem</td><td>1 ou 2 opções</td><td class="igual">Igual: 1 ou 2. Como o valor é sorteado, às vezes cai um item bom logo de cara</td></tr>
+    <tr class="r-igual"><td>Quantas opções caem</td><td>1 ou 2 opções</td><td class="igual">= Igual</td></tr>
     <tr class="r-muda"><td>Itens que os jogadores já têm</td><td>—</td><td class="muda">Passam pelo mesmo tradutor <b>uma única vez</b>, na migração</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
   <div class="dica"><b>Para garantir:</b> na Etapa 0 levanto <b>todas as fontes de item</b> (eventos, caixas, monstros, lojas, quests) e testo cada uma depois da mudança.</div>
   <div class="opiniao" data-sec="outros"></div>
 </section>
@@ -682,7 +685,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr class="r-muda"><td><b>Level, Skill e Luck</b></td><td>Level: item vai direto a +13. Skill e Luck: adicionam a opção.</td><td class="muda">A <b>Jewel of Skill perde a função</b>, porque a skill vira implícita.<br><span class="tag t-ab">Falta decidir</span> Level e Luck continuam como estão?</td></tr>
     <tr class="r-muda"><td><b>Full</b></td><td>Tudo de uma vez: +13, Skill, Luck, +28 e 6 excellent.</td><td class="muda"><span class="tag t-ab">Falta decidir</span> Continua (por exemplo, só para evento ou GM) ou sai?</td></tr>
     <tr class="r-muda"><td><b>Jewel of Store</b></td><td>Pacotes e banco de joias.</td><td class="muda"><span class="tag t-sug">Sugestão</span> Continua, e ganha as joias novas.</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
 
   <h3>As 4 joias que montam o item <span class="tag t-ok">combinado por enquanto</span></h3>
   <p class="lead">Cada joia faz <b>uma coisa só</b>, e <b>tudo é sorteado</b>: a linha em que ela mexe e a opção que sai. É igual ao Path of Exile.</p>
@@ -1003,13 +1006,13 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <h2>Score de itens</h2>
   <div class="scroll"><table class="tb cmp">
     <tr><th style="width:18%">O quê</th><th style="width:42%">Hoje</th><th>Novo</th></tr>
-    <tr class="r-igual"><td>Ranks</td><td><div class="rankchips"><span style="color:#9A9A9A">E</span><span style="color:#4CAF50">D</span><span style="color:#3B82F6">C</span><span style="color:#9B59B6">B</span><span style="color:#E6A23C">A</span><span style="color:#E74C3C">S</span><span style="color:#FFD700">SS 500+</span></div>O personagem também tem rank pela soma dos itens equipados (até SS com 5.600)</td><td class="igual"><span class="tag t-sug">Sugestão</span> <b>Iguais</b>, para o jogador não estranhar</td></tr>
-    <tr class="r-igual"><td>Base, estado e nível</td><td><b>Base:</b> pelo nível exigido (90 a 180) ou tipo de asa/montaria. <b>Estado:</b> excellent +30, ancient +70. <b>Nível:</b> +0 vale 0, +13 vale 92</td><td class="igual"><span class="tag t-sug">Sugestão</span> Igual a hoje</td></tr>
+    <tr class="r-igual"><td>Ranks</td><td><div class="rankchips"><span style="color:#9A9A9A">E</span><span style="color:#4CAF50">D</span><span style="color:#3B82F6">C</span><span style="color:#9B59B6">B</span><span style="color:#E6A23C">A</span><span style="color:#E74C3C">S</span><span style="color:#FFD700">SS 500+</span></div>O personagem também tem rank pela soma dos itens equipados (até SS com 5.600)</td><td class="igual">= Igual</td></tr>
+    <tr class="r-igual"><td>Base, estado e nível</td><td><b>Base:</b> pelo nível exigido (90 a 180) ou tipo de asa/montaria. <b>Estado:</b> excellent +30, ancient +70. <b>Nível:</b> +0 vale 0, +13 vale 92</td><td class="igual">= Igual</td></tr>
     <tr class="r-muda"><td>Opções</td><td>Valor fixo pela cor: [Normal] 3, [Incomum] 8, [Raro] 16, [Épico] 28, [Lendário] 40. Luck +16, opção 380 +16</td><td class="muda"><span class="tag t-sug">Sugestão</span> Contam <b>pelo valor dentro da faixa</b>: numa opção de 2% a 5%, um item com +5% vale mais que um com +2%</td></tr>
     <tr class="r-muda"><td>Ancient e únicos</td><td><b>Não contam:</b> o bônus do set, o set completo e o +5/+10 do ancient</td><td class="muda"><span class="tag t-sug">Sugestão</span> Passam a contar a <b>linha ancient</b>, o <b>set completo</b> e os <b>itens únicos</b></td></tr>
     <tr class="r-muda"><td>Harmony e socket</td><td>Contam no score</td><td class="muda"><span class="tag t-sug">Sugestão</span> Socket sai da conta, e Harmony sai como opção própria</td></tr>
     <tr class="r-muda"><td>Onde é calculado</td><td><b>Só no jogo de cada um</b>, não no servidor. Não serve para ranking nem PvP</td><td class="muda"><span class="tag t-ab">Falta decidir</span> Vai servir para ranking ou para formar partidas de PvP? Se sim, precisa ser calculado no servidor, para ninguém trapacear</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
   <div class="opiniao" data-sec="score"></div>
 </section>
 
@@ -1023,7 +1026,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr class="r-muda"><td>A árvore</td><td>Existe a janela da <b>árvore de maestria</b> (tecla A), com as skills de maestria do Mega. Na configuração que eu tenho, o nível de maestria está <b>desligado</b> (preso no 400); confirmo na etapa 0</td><td class="muda"><span class="tag t-sug">Sugestão</span> <b>Uma árvore só</b> para todas as classes, cada uma começando no seu canto</td></tr>
     <tr class="r-muda"><td>Centro da árvore</td><td>Não existe</td><td class="muda"><span class="tag t-ok">Combinado</span> Só abre com <b>pontos de ascensão</b>, que vêm <b>só de quests</b></td></tr>
     <tr class="r-muda"><td>Limite de ascensão</td><td>—</td><td class="muda"><span class="tag t-sug">Sugestão</span> Limite (exemplo: 20 pontos), para todo mundo completar com o tempo</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
   <div class="card" style="margin-top:14px;padding:10px">
   <svg viewBox="0 0 600 400" width="100%" role="img" aria-label="Desenho da árvore">
     <defs><radialGradient id="cg"><stop offset="0%" stop-color="#5a4416"/><stop offset="100%" stop-color="#1a1407" stop-opacity="0"/></radialGradient></defs>
@@ -1065,13 +1068,13 @@ svg text{font-family:Inter,system-ui,sans-serif}
   <h2>Atributos e resets</h2>
   <div class="scroll"><table class="tb cmp">
     <tr><th style="width:18%">O quê</th><th style="width:40%">Hoje</th><th>Novo · Caminho B <span class="tag t-sug">Recomendado</span></th></tr>
-    <tr class="r-igual"><td>Distribuir pontos</td><td><b>180 pontos por reset</b> (210 VIP), além de 5 ou 7 por nível</td><td class="igual">Igual: o jogador continua distribuindo, como sempre fez</td></tr>
+    <tr class="r-igual"><td>Distribuir pontos</td><td><b>180 pontos por reset</b> (210 VIP), além de 5 ou 7 por nível</td><td class="igual">= Igual</td></tr>
     <tr class="r-muda"><td>Teto do atributo</td><td><b>32.767</b>. Com uns 180 resets o atributo principal já chega no máximo</td><td class="muda">Os atributos rendem <b>cada vez menos depois de um certo ponto</b>, em curva suave. Ex.: os primeiros 10.000 de Força dão o dano cheio, de 10.000 a 20.000 rendem metade, e depois um quarto</td></tr>
     <tr class="r-muda"><td>Quem tem mais reset</td><td>Só fica mais forte porque a <b>tabela de PvP</b> muda de faixa: um poder que não vem do personagem</td><td class="muda">Continua mais forte, mas sem disparar e <b>sem salto entre faixas</b></td></tr>
     <tr class="r-muda"><td>Conta de cada classe</td><td>Cada uma tem a sua: dano do BK = Força÷8 a Força÷4, defesa do BK = Agilidade÷3, da Elf = Agilidade÷10, HP do BK = 3 por ponto de Vitalidade (os outros, 2)</td><td class="muda"><b>A mesma regra para todas</b>: o atributo principal de cada classe rende do mesmo jeito (BK com Força, DW com Energia...). A diferença fica nas skills, na árvore e na ascensão (Parte 9)</td></tr>
     <tr class="r-muda"><td>Pontos de árvore</td><td>Não existem</td><td class="muda">Cada nível ou reset também dá <b>pontos de árvore</b></td></tr>
-    <tr class="r-igual"><td>Master Reset</td><td>Com 400 resets: dá 5.000 pontos</td><td class="igual">Sem mudança proposta por enquanto</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+    <tr class="r-igual"><td>Master Reset</td><td>Com 400 resets: dá 5.000 pontos</td><td class="igual">= Igual</td></tr>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
   <div class="card" style="margin-top:12px"><div class="st"><span class="tag t-ab">Alternativa</span><div><b>Caminho A: igual ao Path of Exile.</b> Acaba a distribuição manual: os atributos vêm só da árvore e dos itens. Muda mais a cara do MU.</div></div></div>
   <div class="opiniao" data-sec="atributos"></div>
 </section>
@@ -1118,7 +1121,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr class="r-muda"><td>Defesa</td><td>Quase não conta; asa e pet decidem a luta</td><td class="muda"><b>Em %, com retorno decrescente:</b> conta de verdade, sem nunca zerar o dano</td></tr>
     <tr class="r-muda"><td>Sorte</td><td>Multiplica o dano por até 3</td><td class="muda"><b>Crítico com valor fixo e com teto</b>, sem duplo e triplo juntos</td></tr>
     <tr class="r-muda"><td>Ajustar</td><td>Mexer em um número quebra outro</td><td class="muda"><b>Umas 20 a 30 alavancas</b>, cada uma fazendo uma coisa só</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
 
   <h3>Por que balancear vira outra coisa</h3>
   <div class="scroll"><table class="tb cmp">
@@ -1127,7 +1130,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr class="r-muda"><td>O que é balancear</td><td><b>Igualar uma classe contra a outra em cada faixa de reset</b></td><td class="muda"><b>Nenhuma build dominar todas as outras</b>, e <b>toda classe ter builds que funcionam</b></td></tr>
     <tr class="r-muda"><td>Vantagem e desvantagem</td><td>Se o BK de 500 resets bate mais que o DW de 500 resets, não tem saída, e a tabela tenta remendar</td><td class="muda">Normais, <b>desde que tenham resposta</b>, como pedra, papel e tesoura: o BK crítico perde do BK tanque e ganha de um DW de vida baixa</td></tr>
     <tr class="r-muda"><td>De onde vem o equilíbrio</td><td>De uma tabela feita à mão</td><td class="muda">Das <b>regras</b> (limites e retorno decrescente)</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
   <div class="dica"><b>Medir antes de mudar:</b> na etapa 0, eu monto um <b>simulador com as fórmulas de hoje</b>, exatamente as do servidor, e gero a tabela "classe contra classe, em cada faixa de reset": quantos golpes e quantos segundos para matar. Assim todos <b>veem em números</b> o quão desequilibrado está. Depois o mesmo simulador mostra o sistema novo lado a lado. Para isso preciso das <b>builds típicas</b> de cada classe (distribuição de pontos e equipamento por faixa de reset). Se puder, escreva no campo abaixo.</div>
   <h3>Elementos e resistências: acabar com a bagunça</h3>
   <div class="scroll"><table class="tb cmp">
@@ -1138,8 +1141,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr class="r-muda"><td>Soma?</td><td><b>Não soma:</b> vale só o maior valor entre os 2 anéis e o pingente</td><td class="muda"><span class="tag t-ok">Combinado</span> <b>Soma</b> de todos os itens, com teto (ex.: 60%). Dois anéis de 12% e um pingente de 10% dão 34%</td></tr>
     <tr class="r-muda"><td>De onde vem</td><td>Dos <b>anéis e pingentes</b>, pelo nível. O jogador <b>gasta um espaço caro</b> para se proteger</td><td class="muda"><span class="tag t-ok">Combinado</span> Os anéis e pingentes de elemento (Ice, Poison, Wind...) ficam com o mesmo nome e visual, e todos dão Resistência elemental pelo nível. A opção também pode sair no catálogo</td></tr>
     <tr class="r-muda"><td>Imunidade</td><td><b>Não existe:</b> quando o gelo acaba, a próxima flecha já pode congelar de novo</td><td class="muda"><span class="tag t-ok">Combinado</span> <b>3 segundos sem poder ser congelado ou empurrado de novo.</b> Acaba o "congelado em sequência"</td></tr>
-    <tr class="r-igual"><td>Os efeitos</td><td>Ice Arrow da Elf: 30% de chance de congelar 1 a 3 s. Veneno (Poison, Decay) e empurrão do Lightning</td><td class="igual"><b>Continuam iguais.</b> Só a defesa contra eles muda</td></tr>
-  </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
+    <tr class="r-igual"><td>Os efeitos</td><td>Ice Arrow da Elf: 30% de chance de congelar 1 a 3 s. Veneno (Poison, Decay) e empurrão do Lightning</td><td class="igual">= Igual</td></tr>
+  </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
   <div class="dica"><b>Para o jogador entender na hora:</b> "quanto mais Resistência elemental, menos eu fico preso". Um número, uma regra.</div>
   <h3>Novo: como cada classe cresce (uma regra só)</h3>
   <div class="dica" style="font-size:1.02em"><b>Dano base</b> = dano da arma + atributo principal ÷ 8<br><b>Dano da skill</b> = dano base × força da skill</div>
@@ -1412,7 +1415,7 @@ document.querySelectorAll('section,footer').forEach(s=>obs.observe(s));
       if(!anchor)anchor=k;cur.appendChild(k);});
     if(!panels.length)return;
     const op=s.querySelector(':scope>.opiniao');panels.forEach(p=>op?s.insertBefore(p,op):s.appendChild(p));s.insertBefore(bar,panels[0]);
-    panels.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.dataset.t;b.onclick=()=>{subgo(s,i);bar.scrollIntoView({block:'nearest'});window.scrollTo({top:s.getBoundingClientRect().top+scrollY-document.querySelector('nav.menu').offsetHeight-10});};bar.appendChild(b);});
+    panels.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.dataset.t;b.onclick=()=>{subgo(s,i);bar.scrollIntoView({block:'nearest'});window.scrollTo({top:s.getBoundingClientRect().top+scrollY-document.querySelector('nav.menu').offsetHeight-34});};bar.appendChild(b);});
     s._sub={bar,panels};subgo(s,0);});
   function subgo(s,i){if(!s._sub)return;s._sub.panels.forEach((p,j)=>p.classList.toggle('act',i===j));[...s._sub.bar.children].forEach((b,j)=>b.classList.toggle('on',i===j));}
   SEC.forEach((s,i)=>{const n=document.createElement('div');n.className='tabnav';
@@ -1424,7 +1427,7 @@ document.querySelectorAll('section,footer').forEach(s=>obs.observe(s));
     const on=links.find(l=>l.classList.contains('on'));if(on)M.scrollTo({left:on.offsetLeft-M.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});
     const p=el.closest('.subp');if(p&&s._sub)subgo(s,s._sub.panels.indexOf(p));
     if(history.replaceState)history.replaceState(null,'','#'+id);
-    requestAnimationFrame(()=>{const y=(el===s?s.getBoundingClientRect().top+scrollY-document.querySelector('nav.menu').offsetHeight-10:el.getBoundingClientRect().top+scrollY-(document.querySelector('nav.menu').offsetHeight+(s._sub?(s._sub.bar.offsetHeight+16):20)));window.scrollTo({top:Math.max(0,y)});});return true;}
+    requestAnimationFrame(()=>{const y=(el===s?s.getBoundingClientRect().top+scrollY-document.querySelector('nav.menu').offsetHeight-34:el.getBoundingClientRect().top+scrollY-(document.querySelector('nav.menu').offsetHeight+(s._sub?(s._sub.bar.offsetHeight+16):20)));window.scrollTo({top:Math.max(0,y)});});return true;}
   document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id&&document.getElementById(id)&&document.getElementById(id).closest('main')){e.preventDefault();go(id);}});
   const h0=location.hash.slice(1);if(!(h0&&go(h0)))SEC[0].classList.add('act'),links[0]&&links[0].classList.add('on');
   window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
