@@ -281,6 +281,16 @@ body.tabs main>section{display:none}body.tabs main>section.act{display:block;ani
 .tabnav button{font:inherit;font-weight:600;cursor:pointer;border-radius:12px;padding:10px 16px;border:1px solid var(--line);background:var(--card);color:var(--txt)}
 .tabnav button:hover{border-color:var(--gold);color:var(--gold2)}
 .tabnav .nx2{margin-left:auto;border-color:#6b5220;color:var(--gold2)}
+@media(min-width:1000px){
+  body{padding-left:236px}
+  nav.menu{position:fixed;left:0;top:0;bottom:0;width:236px;border-bottom:0;border-right:1px solid var(--line);background:#0b0d12;overflow-y:auto;scrollbar-width:none}
+  nav.menu:before{content:'UltimateMU · Plano';display:block;padding:20px 20px 12px;font-family:inherit;font-weight:800;letter-spacing:.06em;color:var(--gold2);font-size:.95em;border-bottom:1px solid var(--line);margin-bottom:8px}
+  nav.menu .wrap{display:flex;flex-direction:column;flex-wrap:nowrap;justify-content:flex-start;gap:2px;padding:4px 10px 90px;max-width:none}
+  nav.menu a{display:block;border:0;border-radius:10px;background:transparent;padding:9px 12px;font-size:.9em;color:#aeb7c2;border-left:3px solid transparent}
+  nav.menu a:hover{background:#ffffff08;color:var(--txt)}
+  nav.menu a.on{background:linear-gradient(90deg,#3a2c10,#1a160c);color:var(--gold2);border-left-color:var(--gold);font-weight:700}
+  #edbtn{left:252px}#edbar{left:252px}
+}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(140px);background:#0f3a29;color:#b8f7d9;border:1px solid #3ecf8e;border-radius:12px;padding:12px 18px;transition:.3s;z-index:50}
 .toast.on{transform:translateX(-50%) translateY(0)}
 svg text{font-family:Inter,system-ui,sans-serif}
@@ -288,7 +298,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
 </head>
 <body>
 
-<header class="hero"><div class="wrap">
+<header class="hero" id="inicio"><div class="wrap">
   <div class="sel">UltimateMU · Proposta para os sócios</div>
   <h1>O novo sistema de<br>combate e itens</h1>
   <p>Para cada parte do jogo, esta página mostra <b>como funciona hoje</b> (tirado do código do nosso jogo) e <b>como vai ficar</b> na proposta nova.</p>
@@ -299,7 +309,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <span class="tag t-sug">💡 Sugestão (falta aprovar)</span>
     <span class="tag t-ab">❓ Falta decidir</span>
   </div>
-  <div style="margin:4px 0 16px"><a class="btn" href="#galeria" style="display:inline-block;text-decoration:none">🖼️ Ver a galeria de tooltips</a></div>
+  <div style="margin:4px 0 16px"><a class="btn" href="#porque" style="display:inline-block;text-decoration:none">📖 Começar a ler →</a> <a class="btn sec" href="#galeria" style="display:inline-block;text-decoration:none">🖼️ Ver a galeria de tooltips</a></div>
   <div class="comoler"><b>Como ler:</b> cada tópico tem uma tabela com <b>Hoje</b> de um lado e <b>Novo</b> do outro, um assunto por linha. O que <b>muda</b> aparece <span style="color:#5fe0a6">pintado de verde</span> na coluna Novo; o que fica igual aparece só como <b>= Igual</b>. As caixas pretas imitam a descrição de item que aparece no jogo, com as mesmas cores e a mesma ordem de linhas. <b>Todos os números podem ser mudados:</b> toque em <b>✏️ Editar números</b> (canto de baixo), clique no número e escreva o novo; o que mudou fica <span style="color:#5fe0a6">verde</span> e vai junto com os comentários. No fim de cada tópico há um espaço para dar sua opinião, e no fim da página um botão junta tudo para mandar no WhatsApp.</div>
   <details class="comoler" style="margin-top:12px"><summary style="cursor:pointer"><b>📖 Palavras que aparecem nesta página</b> (toque para abrir)</summary>
   <div class="glos">
@@ -333,7 +343,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
 </div></header>
 
 <nav class="menu"><div class="wrap" id="menu">
-  <a href="#galeria">🖼️ Galeria</a><a href="#porque">Por que mudar</a><a href="#tooltip">O item</a><a href="#nivel">Nível e joias</a><a href="#exc">Excellent</a><a href="#ancient">Ancients</a><a href="#outros">Harmony, 380, Socket...</a><a href="#custom">💎 Joias e corrupção</a><a href="#unicos">Únicos</a><a href="#score">Score</a><a href="#arvore">Árvore</a><a href="#atributos">Atributos</a><a href="#dano">Dano e PvP</a><a href="#etapas">Etapas</a><a href="#decidir">Falta decidir</a><a href="#enviar">Enviar</a>
+  <a href="#inicio">🏠 Início</a><a href="#galeria">🖼️ Galeria</a><a href="#porque">Por que mudar</a><a href="#tooltip">O item</a><a href="#nivel">Nível e joias</a><a href="#exc">Excellent</a><a href="#ancient">Ancients</a><a href="#outros">Harmony, 380, Socket...</a><a href="#custom">💎 Joias e corrupção</a><a href="#unicos">Únicos</a><a href="#score">Score</a><a href="#arvore">Árvore</a><a href="#atributos">Atributos</a><a href="#dano">Dano e PvP</a><a href="#etapas">Etapas</a><a href="#decidir">Falta decidir</a><a href="#enviar">Enviar</a>
 </div></nav>
 
 <main class="wrap">
@@ -1400,7 +1410,8 @@ const links=[...document.querySelectorAll('#menu a')],M=document.getElementById(
 const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));const on=links.find(l=>l.classList.contains('on'));if(on)M.scrollTo({left:on.offsetLeft-M.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});}}),{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('section,footer').forEach(s=>obs.observe(s));
 // ===== abas =====
-(()=>{obs.disconnect();const mh=()=>document.documentElement.style.setProperty('--mh',(document.querySelector('nav.menu').offsetHeight+6)+'px');mh();addEventListener('resize',mh);document.body.classList.add('tabs');
+window.NAVH=()=>innerWidth>=1000?0:document.querySelector('nav.menu').offsetHeight;
+(()=>{obs.disconnect();const mh=()=>document.documentElement.style.setProperty('--mh',(NAVH()+6)+'px');mh();addEventListener('resize',mh);document.body.classList.add('tabs');
   const SEC=[...document.querySelectorAll('main>section[id]')];
   const nm=s=>{const a=links.find(l=>l.getAttribute('href')==='#'+s.id);return a?a.textContent:(s.querySelector('h2')||{}).textContent||s.id;};
   SEC.forEach(s=>{if(!links.some(l=>l.getAttribute('href')==='#'+s.id)){const a=document.createElement('a');a.href='#'+s.id;a.textContent=(s.querySelector('h2')||{}).textContent||s.id;M.appendChild(a);links.push(a);}});
@@ -1415,21 +1426,23 @@ document.querySelectorAll('section,footer').forEach(s=>obs.observe(s));
       if(!anchor)anchor=k;cur.appendChild(k);});
     if(!panels.length)return;
     const op=s.querySelector(':scope>.opiniao');panels.forEach(p=>op?s.insertBefore(p,op):s.appendChild(p));s.insertBefore(bar,panels[0]);
-    panels.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.dataset.t;b.onclick=()=>{subgo(s,i);bar.scrollIntoView({block:'nearest'});window.scrollTo({top:s.getBoundingClientRect().top+scrollY-document.querySelector('nav.menu').offsetHeight-34});};bar.appendChild(b);});
+    panels.forEach((p,i)=>{const b=document.createElement('button');b.textContent=p.dataset.t;b.onclick=()=>{subgo(s,i);bar.scrollIntoView({block:'nearest'});window.scrollTo({top:s.getBoundingClientRect().top+scrollY-NAVH()-34});};bar.appendChild(b);});
     s._sub={bar,panels};subgo(s,0);});
   function subgo(s,i){if(!s._sub)return;s._sub.panels.forEach((p,j)=>p.classList.toggle('act',i===j));[...s._sub.bar.children].forEach((b,j)=>b.classList.toggle('on',i===j));}
   SEC.forEach((s,i)=>{const n=document.createElement('div');n.className='tabnav';
     if(i>0){const b=document.createElement('button');b.textContent='← '+nm(SEC[i-1]);b.onclick=()=>go(SEC[i-1].id);n.appendChild(b);}
     if(i<SEC.length-1){const b=document.createElement('button');b.className='nx2';b.textContent=nm(SEC[i+1])+' →';b.onclick=()=>go(SEC[i+1].id);n.appendChild(b);}
     const op=s.querySelector(':scope>.opiniao');op?op.after(n):s.appendChild(n);});
-  function go(id,keep){const el=document.getElementById(id);if(!el)return false;const s=el.closest('main>section');if(!s)return false;
+  const HERO=document.getElementById('inicio');
+  function go(id,keep){if(id==='inicio'||!id){HERO.style.display='';SEC.forEach(x=>x.classList.remove('act'));links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#inicio'));if(history.replaceState)history.replaceState(null,'','#inicio');window.scrollTo({top:0});return true;}
+    HERO.style.display='none';const el=document.getElementById(id);if(!el)return false;const s=el.closest('main>section');if(!s)return false;
     SEC.forEach(x=>x.classList.toggle('act',x===s));links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+s.id));
     const on=links.find(l=>l.classList.contains('on'));if(on)M.scrollTo({left:on.offsetLeft-M.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});
     const p=el.closest('.subp');if(p&&s._sub)subgo(s,s._sub.panels.indexOf(p));
     if(history.replaceState)history.replaceState(null,'','#'+id);
-    requestAnimationFrame(()=>{const y=(el===s?s.getBoundingClientRect().top+scrollY-document.querySelector('nav.menu').offsetHeight-34:el.getBoundingClientRect().top+scrollY-(document.querySelector('nav.menu').offsetHeight+(s._sub?(s._sub.bar.offsetHeight+16):20)));window.scrollTo({top:Math.max(0,y)});});return true;}
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id&&document.getElementById(id)&&document.getElementById(id).closest('main')){e.preventDefault();go(id);}});
-  const h0=location.hash.slice(1);if(!(h0&&go(h0)))SEC[0].classList.add('act'),links[0]&&links[0].classList.add('on');
+    requestAnimationFrame(()=>{const y=(el===s?s.getBoundingClientRect().top+scrollY-NAVH()-34:el.getBoundingClientRect().top+scrollY-(NAVH()+(s._sub?(s._sub.bar.offsetHeight+16):20)));window.scrollTo({top:Math.max(0,y)});});return true;}
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(id&&document.getElementById(id)&&(id==='inicio'||document.getElementById(id).closest('main'))){e.preventDefault();go(id);}});
+  const h0=location.hash.slice(1);if(!(h0&&go(h0)))go('inicio');
   window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
 })();
 </script>
