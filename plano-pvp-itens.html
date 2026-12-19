@@ -303,6 +303,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <div class="nm c-gg">Excellent Ring of Ice</div>
         <div class="cards"><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>97/97</b></div></div>
         <div class="sc"><span>SCORE</span><b>380</b></div>
+        <div class="mark" style="margin:4px 6px 0"><div class="alt" style="margin:4px 8px">⏳ Alterações: 4</div></div>
         <div class="sep"></div>
         <div class="l c-bl">Defense: 40</div><div class="l">Ice resistance: 14</div><div class="l">Minimum level required: 0</div>
         <div class="gap"></div>
@@ -330,6 +331,8 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr class="r-muda"><td>Opção adicional da Life</td><td>Linha azul separada ("Dano/Defesa adicional")</td><td class="muda">Vira <b>uma das opções excellent</b> (Parte 2)</td></tr>
     <tr class="r-muda"><td>Recuperação de HP</td><td>É a linha azul da Life nos anéis</td><td class="muda">Entra na lista de opções excellent, com faixa como as outras</td></tr>
     <tr class="r-muda"><td>SCORE</td><td>386 no exemplo</td><td class="muda">380: passa a contar o valor de cada opção dentro da faixa. Opção no máximo vale mais, no mínimo vale menos (Parte 8)</td></tr>
+    <tr class="r-muda"><td>Alterações</td><td>Não existe: dá para mexer no item para sempre</td><td class="muda"><span class="tag t-ok">Combinado</span> Um número no topo diz <b>quantas vezes o item ainda pode ser mexido</b>. Quando zera, o nome fica vermelho: <b>Corrompido</b> (Parte 6)</td></tr>
+    <tr class="r-muda"><td>Implícito (arma e escudo)</td><td>A skill é uma opção que pode vir ou não</td><td class="muda"><span class="tag t-ok">Combinado</span> A skill da base aparece sempre, numa faixa própria "Implícito", acima das opções</td></tr>
     <tr class="r-igual"><td>Layout da descrição</td><td>Cabeçalho, RANK, cards e SCORE</td><td class="igual">Igual a hoje</td></tr>
   </table></div><div class="leg-cmp"><span><i style="background:#2b1416;box-shadow:inset 3px 0 0 #ff6b6b"></i>Vermelho: muda em relação a hoje</span><span><i style="background:#10281d;box-shadow:inset 3px 0 0 #3ecf8e"></i>Verde: fica igual</span></div>
   <div class="opiniao" data-sec="tooltip"></div>
@@ -511,6 +514,7 @@ svg text{font-family:Inter,system-ui,sans-serif}
         <div class="nm anc">Dragon Armor</div>
         <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div>
         <div class="sc"><span>SCORE</span><b>356</b></div>
+        <div class="alt">⏳ Alterações: 3</div>
         <div class="sep"></div>
         <div class="l">Strength requeriment: 120</div>
         <div class="l c-gr">Pode ser equipado por Blade Knight</div>
@@ -624,41 +628,50 @@ svg text{font-family:Inter,system-ui,sans-serif}
       <div class="mt" style="--acc:#E6A23C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
-        <div class="ic">🛡️</div>
-        <div class="nm c-gg">Excellent Dragon Armor</div>
-        <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div>
+        <div class="ic">⚔️</div>
+        <div class="nm c-gg">Excellent Lightning Sword</div>
+        <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>59~67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div>
         <div class="alt">⏳ Alterações: 3</div>
         <div class="sep"></div>
+        <div class="sub">Implícito</div>
+        <div class="l imp">Skill: Cyclone (Mana: 9)</div>
+        <div class="gap"></div>
         <div class="l c-bl">Luck (taxa de sucesso com Jewel of Soul +25%)</div>
         <div class="band c-gg">Excellent Option</div>
         <div class="sub">Afixos</div>
-        <div class="l k3">[Épico] Aumenta HP máx +5% <span class="fx">(2 a 6)</span></div>
-        <div class="l k4">[Lendário] Redução de dano +3% <span class="fx">(2 a 5)</span></div>
+        <div class="l k3">[Épico] Dano +3% <span class="fx">(1 a 4)</span></div>
+        <div class="l k2">[Raro] Dano de skill +20 <span class="fx">(5 a 30)</span></div>
         <div class="sub">Sufixos</div>
-        <div class="l k3">[Épico] Refletir dano +3% <span class="fx">(2 a 6)</span></div>
+        <div class="l k3">[Épico] Velocidade de ataque +5 <span class="fx">(3 a 7)</span></div>
+        <div class="l k2">[Raro] Chance de crítico +3% <span class="fx">(2 a 5)</span></div>
       </div>
-      <div class="tipcap"><span class="tag t-sug">Novo</span> ainda pode ser mexido 3 vezes</div>
+      <div class="tipcap"><span class="tag t-sug">Novo</span> ainda pode ser mexida 3 vezes</div>
     </div>
     <div class="tipbox">
       <div class="mt" style="--acc:#E74C3C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
-        <div class="ic">🛡️</div>
-        <div class="nm" style="color:#ff5a5a">Dragon Armor Corrompida</div>
-        <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div>
+        <div class="ic">⚔️</div>
+        <div class="nm" style="color:#ff5a5a">Lightning Sword Corrompida</div>
+        <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>59~67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div>
         <div class="alt zero">🔒 Corrompido: não aceita mais alterações</div>
         <div class="sep"></div>
+        <div class="sub">Implícito</div>
+        <div class="l imp">Skill: Cyclone (Mana: 9)</div>
+        <div class="gap"></div>
         <div class="l c-bl">Luck (taxa de sucesso com Jewel of Soul +25%)</div>
         <div class="band c-gg">Excellent Option</div>
         <div class="sub">Afixos</div>
-        <div class="l k3">[Épico] Aumenta HP máx +7% <span class="fx">(2 a 6)</span> <span class="l cor" style="display:inline">▲ passou do máximo</span></div>
-        <div class="l k4">[Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div>
+        <div class="l k3">[Épico] Dano +5% <span class="fx">(1 a 4)</span> <span class="cor" style="color:#ff5a5a">▲ passou do máximo</span></div>
+        <div class="l k2">[Raro] Dano de skill +20 <span class="fx">(5 a 30)</span></div>
         <div class="sub">Sufixos</div>
-        <div class="l k3">[Épico] Refletir dano +3% <span class="fx">(2 a 6)</span></div>
+        <div class="l k3">[Épico] Velocidade de ataque +5 <span class="fx">(3 a 7)</span></div>
+        <div class="l k2">[Raro] Chance de crítico +3% <span class="fx">(2 a 5)</span></div>
       </div>
       <div class="tipcap"><span class="tag t-sug">Novo</span> zerou e corrompeu com sorte</div>
     </div>
   </div>
+  <p style="color:var(--mut);font-size:.88em;text-align:center">De cima para baixo: <b>⏳ alterações</b> (ou 🔒 corrompido), o <b>implícito</b> (a skill que vem da base, sempre igual), e as opções divididas em <b>afixos</b> e <b>sufixos</b>.</p>
   <div class="scroll"><table class="tb">
     <tr><th style="width:22%">Joia</th><th style="width:22%">Gasta alteração?</th><th>Por quê</th></tr>
     <tr><td>➕ <b>Life</b> (adicionar)</td><td>✅ Sim</td><td><span class="tag t-ok">Combinado</span> Colocar opção também conta. <span class="tag t-sug">Sugestão</span> Gasta só quando dá certo; se falhar, já perdeu a joia</td></tr>
@@ -666,15 +679,15 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><td>🧹 <b>Purity</b> (tirar)</td><td>✅ Sim</td><td>Apaga o que já existe</td></tr>
     <tr><td>⬆️ <b>Harmony</b> (aumentar)</td><td>❌ Não</td><td><span class="tag t-ok">Combinado</span> Melhorar o que o item já tem não conta</td></tr>
   </table></div>
-  <h4 style="margin:16px 0 6px">Quantas alterações o item traz <span class="tag t-sug">números de exemplo</span> <span class="tag t-cfg">⚙️ ajustável</span></h4>
+  <h4 style="margin:16px 0 6px">Quantas alterações o item traz <span class="tag t-ok">Combinado</span> <span class="tag t-cfg">⚙️ ajustável</span></h4>
   <div class="scroll"><table class="tb" style="text-align:center">
     <tr><th>Tipo de item</th><th>Ao cair, sorteia entre</th></tr>
-    <tr><td><b>Comum</b></td><td>1 a 4</td></tr>
-    <tr><td><b>Excellent</b></td><td>3 a 6</td></tr>
-    <tr><td><b>Ancient</b></td><td>4 a 7</td></tr>
+    <tr><td><b>Comum</b></td><td>1 a 3</td></tr>
+    <tr><td><b>Excellent</b></td><td>2 a 5</td></tr>
+    <tr><td><b>Ancient</b></td><td>2 a 5</td></tr>
     <tr><td><b>Drop de boss ou evento</b></td><td>+2 em cima disso</td></tr>
   </table></div>
-  <p style="color:var(--mut);font-size:.9em"><span class="tag t-ok">Combinado</span> O número é <b>sorte do drop</b>: dois Dragon Armor nunca vêm iguais. Excellent e ancient têm um mínimo maior que os comuns.</p>
+  <p style="color:var(--mut);font-size:.9em"><span class="tag t-ok">Combinado</span> O número é <b>sorte do drop</b>: dois Dragon Armor nunca vêm iguais. Excellent e ancient vêm com mais que os comuns. O "+2 de boss" ainda é sugestão.</p>
   <h4 style="margin:16px 0 6px">Quando zera: o item corrompe <span class="tag t-ok">Combinado</span></h4>
   <div class="scroll"><table class="tb">
     <tr><th style="width:40%">O que pode acontecer <span class="tag t-sug">Sugestão</span></th><th style="width:16%">Chance (exemplo)</th><th>Na prática</th></tr>
@@ -708,21 +721,20 @@ svg text{font-family:Inter,system-ui,sans-serif}
     <tr><td><b>Raridade de cada opção</b> no sorteio</td><td>[Lendário] mais rara que [Normal]</td><td>Deixar [Lendário] um pouco mais comum</td></tr>
     <tr><td><b>Drop</b> de excellent e ancient</td><td>Como hoje</td><td>Dobrar o drop de ancient num evento</td></tr>
     <tr><td><b>Tetos</b> (crítico, redução de dano, Resistência elemental)</td><td>50% · 75% · 60%</td><td>Redução de dano no máximo 70%</td></tr>
-    <tr><td><b>Alterações</b> de cada tipo de item e chances da corrupção</td><td>Comum 1–4 · Excellent 3–6 · Ancient 4–7 · boss +2 · corrupção 50/30/20%</td><td>Excellent 4–8</td></tr>
+    <tr><td><b>Alterações</b> de cada tipo de item e chances da corrupção</td><td>Comum 1–3 · Excellent 2–5 · Ancient 2–5 · boss +2 · corrupção 50/30/20%</td><td>Ancient 3–6</td></tr>
     <tr><td><b>Imunidade</b> depois de congelar ou empurrar</td><td>3 segundos</td><td>2 segundos</td></tr>
     <tr><td><b>Força de cada skill</b> e valor dos nós da árvore</td><td>Saem do simulador</td><td>Death Stab de 160% para 150%</td></tr>
   </table></div>
 
   <h3>Exemplo: um jogador consertando e montando a armadura dele</h3>
   <div class="tl">
-    <div class="et" data-n="1"><div class="card"><b>Dropou</b> uma Dragon Armor excellent com 3 opções: <span class="k3">HP máx +3%</span> <span class="fx">(2 a 6)</span>, <span class="k0">Zen extra +20%</span> <span class="fx">(10 a 30)</span> e <span class="k4">Redução de dano +2%</span> <span class="fx">(2 a 5)</span>. O Zen não serve para nada no PvP. A armadura veio com <b>⏳ 6 alterações</b>.</div></div>
+    <div class="et" data-n="1"><div class="card"><b>Dropou</b> uma Dragon Armor excellent com 3 opções: <span class="k3">HP máx +3%</span> <span class="fx">(2 a 6)</span>, <span class="k0">Zen extra +20%</span> <span class="fx">(10 a 30)</span> e <span class="k4">Redução de dano +2%</span> <span class="fx">(2 a 5)</span>. O Zen não serve para nada no PvP. A armadura veio com <b>⏳ 5 alterações</b>.</div></div>
     <div class="et" data-n="2"><div class="card">Usou <b>Bless e Soul</b> até +9 e a <b>Chaos Machine</b> até +13, igual a hoje.</div></div>
-    <div class="et" data-n="3"><div class="card">Usou <b>Purity</b>: o sorteio caiu na <b>Redução de dano</b>, que era boa, e ela saiu. Usou outra Purity: dessa vez saiu o <b>Zen</b>. Sobrou só o HP máx. <b>É o risco do sorteio.</b> <span style="color:var(--mut)">(⏳ 6 → 4)</span></div></div>
-    <div class="et" data-n="4"><div class="card">Com <b>uma linha só</b>, a Harmony vai sempre nela: usou 2 Harmony e o HP subiu para <b>HP máx +5%</b>. (Essa é a estratégia: subir antes de pôr mais linhas.) <span style="color:var(--mut)">(Harmony não gasta: ⏳ 4)</span></div></div>
-    <div class="et" data-n="5"><div class="card">Usou <b>Life</b> (75%): entrou a 2ª opção, um sufixo, <b>Mana máx +2%</b>. Não era o que queria. Usou <b>Fate</b>: com duas linhas, o sorteio podia cair no HP, mas caiu na Mana. Virou <b>Refletir dano +3%</b>, outro sufixo. Essa serve. <span style="color:var(--mut)">(⏳ 4 → 2)</span></div></div>
-    <div class="et" data-n="6"><div class="card">Usou <b>Life com uma Higher Refining Stone</b> (70% + 20% = 90%): entrou a 3ª opção, <b>Redução de dano +3%</b>. Recuperou o que tinha perdido no passo 3. <span style="color:var(--mut)">(⏳ 2 → 1)</span></div></div>
-    <div class="et" data-n="7"><div class="card">Tentou a 4ª opção com <b>Life</b> (65%) e falhou. A armadura ficou como estava. <b>Nada do que ele já tinha foi perdido.</b> <span style="color:var(--mut)">(falhou, não gastou: ⏳ 1)</span></div></div>
-    <div class="et" data-n="8"><div class="card">Resta <b>1 alteração</b>. Ele precisa decidir: usar a última Life e deixar a armadura <b>corromper</b> (com chance de bônus), ou guardar como está. A partir daqui, só a Harmony sobe as linhas.</div></div>
+    <div class="et" data-n="3"><div class="card">Usou <b>Purity</b>: o sorteio caiu na <b>Redução de dano</b>, que era boa, e ela saiu. Usou outra Purity: dessa vez saiu o <b>Zen</b>. Sobrou só o HP máx. <b>É o risco do sorteio.</b> <span style="color:var(--mut)">(⏳ 5 → 3)</span></div></div>
+    <div class="et" data-n="4"><div class="card">Com <b>uma linha só</b>, a Harmony vai sempre nela: usou 2 Harmony e o HP subiu para <b>HP máx +5%</b>. (Essa é a estratégia: subir antes de pôr mais linhas.) <span style="color:var(--mut)">(Harmony não gasta: ⏳ 3)</span></div></div>
+    <div class="et" data-n="5"><div class="card">Usou <b>Life</b> (75%): entrou a 2ª opção, um sufixo, <b>Mana máx +2%</b>. Não era o que queria. Usou <b>Fate</b>: com duas linhas, o sorteio podia cair no HP, mas caiu na Mana. Virou <b>Refletir dano +3%</b>, outro sufixo. Essa serve. <span style="color:var(--mut)">(⏳ 3 → 1)</span></div></div>
+    <div class="et" data-n="6"><div class="card">Usou <b>Life com uma Higher Refining Stone</b> (70% + 20% = 90%): entrou a 3ª opção, <b>Redução de dano +3%</b>. Recuperou o que tinha perdido no passo 3. <span style="color:var(--mut)">(⏳ 1 → 0)</span></div></div>
+    <div class="et" data-n="7"><div class="card"><b>Zerou: a armadura corrompeu na hora.</b> Deu sorte: o <b>HP máx passou do máximo</b>, ficou +7% (o normal ia até 6%). Agora ela é única: nenhuma joia faz outra igual. Daqui em diante, só a <b>Harmony</b> sobe as linhas.</div></div>
   </div>
   <div class="opiniao" data-sec="custom"></div>
 </section>
