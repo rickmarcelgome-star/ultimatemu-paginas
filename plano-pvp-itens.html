@@ -392,6 +392,13 @@ footer.final{background:var(--card)}
 .jg-igual .jw{background:#1c1e22;border-left:4px solid #8a929e}
 .jg-muda .jw{background:linear-gradient(135deg,#2a2412,#1d1b15);border-left:4px solid #e6c86e}.jg-muda .jw-h b{color:#f0d27a}
 .jg-nova .jw{background:linear-gradient(135deg,#132a1e,#161d19);border-left:4px solid #4fd18b}.jg-nova .jw-h b{color:#7ff0b0}
+#sets p a,main p a{color:#d8b36a}.spl{display:flex;flex-direction:column;gap:14px;margin-top:10px}.sp{background:var(--card);border-radius:14px;padding:14px 16px}.sp-h{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.sp-h b{font-size:1.2em;color:var(--txt)}.sp-h span{color:var(--mut);font-size:.88em}
+.sp-c{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc2{background:#15171b;border-radius:10px;padding:12px;border:1px solid #2a2d33}.sc2.win{border-color:#d8b36a88;background:#1d1a12}.sc2-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}.sc2-h b{font-size:1.08em;color:#6fd3ff}.sc2-rec{font-size:.75em;color:#d8b36a;font-weight:700}
+.sc2-p{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}.sc2-p span{font-size:.75em;padding:2px 8px;border-radius:6px;background:#22252b;color:#5d636d}.sc2-p span.on{background:#1e3a2b;color:#7ff0b0;font-weight:600}
+.sc2-k{font-size:.8em;color:var(--mut);margin-bottom:8px}.sc2-t div{font-size:.86em;color:#cfcac0;padding:3px 0;border-top:1px solid #23262c}.sc2-t i{display:inline-block;min-width:76px;color:var(--mut);font-style:normal;font-size:.9em}.sc2-t .full{color:#e8d6a8}.sc2-t .full i{color:#d8b36a}.sc2-f{font-size:.8em;color:#9aa6b8;margin-top:8px}
+.sp-r{margin-top:10px;font-size:.9em;color:#cfcac0}.sp-r b{color:#d8b36a}
+.nsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px;margin-top:8px}.ns{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border-radius:10px;overflow:hidden}.ns>div{padding:10px 12px}.ns small{display:block;color:var(--mut);font-size:.78em;margin-top:2px}.ns-a{color:#cfcac0}.ns-b{background:#1d1a12}.ns-b b{color:#6fd3ff}
+@media(max-width:820px){.sp-c{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -441,7 +448,7 @@ footer.final{background:var(--card)}
 </div></header>
 
 <nav class="menu"><div class="wrap" id="menu">
-  <a href="#inicio">🏠 Início</a><a href="#galeria">🖼️ Galeria</a><a href="#porque">Por que mudar</a><a href="#guia">Comece aqui</a><a href="#tooltip">O item</a><a href="#nivel">Nível e joias</a><a href="#exc">Excellent</a><a href="#ancient">Ancients</a><a href="#outros">Harmony, 380, Socket...</a><a href="#custom">💎 Joias e corrupção</a><a href="#unicos">Únicos</a><a href="#score">Score</a><a href="#arvore">Árvore</a><a href="#atributos">Atributos</a><a href="#dano">Dano e PvP</a><a href="#etapas">Etapas</a><a href="#decidir">Falta decidir</a><a href="#enviar">Enviar</a>
+  <a href="#inicio">🏠 Início</a><a href="#galeria">🖼️ Galeria</a><a href="#porque">Por que mudar</a><a href="#guia">Comece aqui</a><a href="#tooltip">O item</a><a href="#nivel">Nível e joias</a><a href="#exc">Excellent</a><a href="#ancient">Ancients</a><a href="#sets">Sets e nomes</a><a href="#outros">Harmony, 380, Socket...</a><a href="#custom">💎 Joias e corrupção</a><a href="#unicos">Únicos</a><a href="#score">Score</a><a href="#arvore">Árvore</a><a href="#atributos">Atributos</a><a href="#dano">Dano e PvP</a><a href="#etapas">Etapas</a><a href="#decidir">Falta decidir</a><a href="#enviar">Enviar</a>
 </div></nav>
 
 <main class="wrap">
@@ -835,6 +842,229 @@ footer.final{background:var(--card)}
   </div>
   <div class="dica"><b>Já existe um modelo pronto:</b> os 11 sets <b>[Lucky]</b> do jogo (Moros, Hegaton, Taros...) já são quase todos "a armadura inteira". A regra nova só aplica isso a todos.</div>
   <div class="opiniao" data-sec="ancient"></div>
+</section>
+
+<!-- ================= SETS ANCIENT: NOMES ================= -->
+<section id="sets" data-intro="Resumo">
+  <div class="num">ANCIENT</div>
+  <h2>Os sets ancient: quais ficam e os nomes novos</h2>
+  <p class="lead">No sistema novo, <b>cada armadura tem um set só</b>, com as 5 peças (o MG usa 4, sem elmo). Hoje não é assim: tirei a lista do arquivo de sets do jogo (SetItemType e SetItemOption).</p>
+  <div class="grid g3">
+    <div class="card"><h4 style="color:#e6c86e">18 armaduras com 2 sets</h4><p>Todas as armaduras que têm set hoje têm <b>dois</b>, com peças espalhadas entre eles. Para cada uma, vocês escolhem <b>qual fica</b>.</p></div>
+    <div class="card"><h4 style="color:#ff8a8a">24 armaduras sem set</h4><p>As armaduras mais novas não têm set nenhum. Cada uma precisa de um <b>nome novo</b>. Deixei uma sugestão para cada.</p></div>
+    <div class="card"><h4 style="color:#7fc8ff">22 armas, anéis, pingentes e escudos</h4><p>Hoje fazem parte de sets. No novo eles viram <b>ressonantes</b>: são ancient, mas sem set.</p></div>
+  </div>
+  <div class="dica" style="margin-top:12px"><b>Os bônus de hoje são só para comparar.</b> No novo, cada peça ganha a sua linha própria e o set completo tem um bônus forte (Parte 4). O que se escolhe aqui é <b>o nome e o estilo</b> de cada set. O nome que sair <b>pode ir para uma armadura sem set</b>.</div>
+
+  <h3>Os 18 sets dobrados</h3>
+  <p style="color:#cfcac0">Cada cartão é uma armadura. Lado a lado estão os dois sets de hoje: <b>quais peças</b> cada um tem (as acesas), os <b>bônus</b> e o foco. A minha sugestão está marcada com ★, e embaixo está o porquê. Para escolher, vá em <a href="#decidir">Plano → Decisões</a>.</p>
+  <div class="spl"><div class="sp" id="set-0"><div class="sp-h"><b>Bronze</b><span>BK · MG · DL · nível 15</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Mist</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Vitalidade +20</div><div><i>3 peças</i>Dano de skill +30</div><div class="full"><i>Completo</i>Dano duplo +10% · Agilidade +20</div></div>
+ <div class="sc2-f">Foco: dano físico, defesa e vida, dano de skill</div></div><div class="sc2"><div class="sc2-h"><b>Hyperion</b></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Energia +15</div><div><i>3 peças</i>Agilidade +15</div><div class="full"><i>Completo</i>Dano de skill +20 · Mana máx +30</div></div>
+ <div class="sc2-f">Foco: magia, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Mist.</b> Vitalidade e dano duplo combinam com BK. O Hyperion é de Energia, que o BK não usa.</div></div>
+<div class="sp" id="set-1"><div class="sp-h"><b>Dragon</b><span>BK · MG · nível 55</span></div>
+ <div class="sp-c"><div class="sc2"><div class="sc2-h"><b>Hyon</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="">Armadura</span><span class="">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Lightning Sword</div>
+ <div class="sc2-t"><div><i>2 peças</i>Defesa +25</div><div><i>3 peças</i>Dano duplo +10%</div><div><i>4 peças</i>Dano de skill +20</div><div class="full"><i>Completo</i>Chance de crítico +15% · Chance de excelente +15% · Dano crítico +20 · Dano excelente +20</div></div>
+ <div class="sc2-f">Foco: dano físico, defesa e vida, crítico e excelente, dano de skill</div></div><div class="sc2 win"><div class="sc2-h"><b>Vicious</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Ring of Earth</div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano de skill +15</div><div><i>3 peças</i>Dano +15</div><div><i>4 peças</i>Dano duplo +10%</div><div class="full"><i>Completo</i>Dano mínimo +20 · Dano máximo +30 · Ignorar defesa +5%</div></div>
+ <div class="sc2-f">Foco: dano físico, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Vicious.</b> Dano puro, a cara da Dragon. O Hyon é crítico/excelente e a Lightning Sword dele vira ressonante.</div></div>
+<div class="sp" id="set-2"><div class="sp-h"><b>Pad</b><span>DW · MG · nível 8</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Apollo</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>4 de 5</b> · também: Skull Staff, Ring of Magic, Pendant of Ice</div>
+ <div class="sc2-t"><div><i>2 peças</i>Energia +10</div><div><i>3 peças</i>Dano mágico +5%</div><div><i>4 peças</i>Dano de skill +10</div><div><i>5 peças</i>Mana máx +30</div><div><i>6 peças</i>HP máx +30</div><div><i>7 peças</i>AG máx +20</div><div class="full"><i>Completo</i>Chance de crítico +10% · Chance de excelente +10% · Energia +30</div></div>
+ <div class="sc2-f">Foco: magia, defesa e vida, crítico e excelente, dano de skill</div></div><div class="sc2"><div class="sc2-h"><b>Barnake</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano mágico +10%</div><div><i>3 peças</i>Energia +20</div><div class="full"><i>Completo</i>Dano de skill +30 · Mana máx +100</div></div>
+ <div class="sc2-f">Foco: magia, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Apollo.</b> O set mágico clássico do DW iniciante, com dano mágico e Energia.</div></div>
+<div class="sp" id="set-3"><div class="sp-h"><b>Legendary</b><span>DW · MG · nível 53</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Anubis</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="">Calça</span><span class="on">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Ring of Fire</div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano duplo +10%</div><div><i>3 peças</i>Mana máx +50</div><div><i>4 peças</i>Dano mágico +10%</div><div class="full"><i>Completo</i>Chance de crítico +15% · Chance de excelente +15% · Dano crítico +20 · Dano excelente +20</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, crítico e excelente</div></div><div class="sc2"><div class="sc2-h"><b>Isis</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>4 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano de skill +10</div><div><i>3 peças</i>Dano duplo +10%</div><div><i>4 peças</i>Energia +30</div><div class="full"><i>Completo</i>Dano mágico +10% · Ignorar defesa +5%</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Anubis.</b> Dano mágico e um bônus completo de crítico e excelente. O Isis é parecido, mas mais fraco no completo.</div></div>
+<div class="sp" id="set-4"><div class="sp-h"><b>Bone</b><span>DW · MG · nível 20</span></div>
+ <div class="sp-c"><div class="sc2"><div class="sc2-h"><b>Sylion</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>4 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano duplo +5%</div><div><i>3 peças</i>Chance de crítico +5%</div><div><i>4 peças</i>Defesa +20</div><div class="full"><i>Completo</i>Força +50 · Agilidade +50 · Vitalidade +50 · Energia +50</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, defesa e vida, crítico e excelente</div></div><div class="sc2 win"><div class="sc2-h"><b>Evis</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Pendant of Wind</div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano de skill +15</div><div><i>3 peças</i>Vitalidade +20</div><div><i>4 peças</i>Dano mágico +10%</div><div class="full"><i>Completo</i>Dano duplo +5% · Taxa de ataque +50% · Recuperação de AG +5</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, defesa e vida, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Evis.</b> Dano mágico, que é o que o DW quer. O Sylion dá +50 em todos os atributos, genérico demais.</div></div>
+<div class="sp" id="set-5"><div class="sp-h"><b>Leather</b><span>BK · MG · DL · RF · nível 8</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Warrior</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>5 de 5</b> · também: Morning Star, Ring of Ice</div>
+ <div class="sc2-t"><div><i>2 peças</i>Força +10</div><div><i>3 peças</i>Dano de skill +10</div><div><i>4 peças</i>AG máx +20</div><div><i>5 peças</i>Recuperação de AG +5</div><div><i>6 peças</i>Defesa +20</div><div><i>7 peças</i>Agilidade +10</div><div class="full"><i>Completo</i>Chance de crítico +5% · Chance de excelente +5% · Força +25</div></div>
+ <div class="sc2-f">Foco: dano físico, defesa e vida, crítico e excelente, dano de skill</div></div><div class="sc2"><div class="sc2-h"><b>Anonymous</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Small Shield</div>
+ <div class="sc2-t"><div><i>2 peças</i>HP máx +50</div><div><i>3 peças</i>Agilidade +50</div><div><i>4 peças</i>Defesa do escudo +25%</div><div class="full"><i>Completo</i>Dano +30</div></div>
+ <div class="sc2-f">Foco: dano físico, defesa e vida</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Warrior.</b> O set clássico do BK iniciante e já cobre as 5 peças.</div></div>
+<div class="sp" id="set-6"><div class="sp-h"><b>Scale</b><span>BK · MG · DL · RF · nível 25</span></div>
+ <div class="sp-c"><div class="sc2"><div class="sc2-h"><b>Eplete</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Plate Shield, Pendant of Lightning</div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano de skill +15</div><div><i>3 peças</i>Taxa de ataque +50%</div><div><i>4 peças</i>Dano mágico +5%</div><div><i>5 peças</i>HP máx +50</div><div class="full"><i>Completo</i>AG máx +30 · Chance de crítico +10% · Chance de excelente +10%</div></div>
+ <div class="sc2-f">Foco: magia, defesa e vida, crítico e excelente, dano de skill</div></div><div class="sc2 win"><div class="sc2-h"><b>Berserker</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>5 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano máximo +10</div><div><i>3 peças</i>Dano máximo +20</div><div><i>4 peças</i>Dano máximo +30</div><div><i>5 peças</i>Dano máximo +40</div><div class="full"><i>Completo</i>Dano de skill +40 · Força +40</div></div>
+ <div class="sc2-f">Foco: dano físico, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Berserker.</b> Dano máximo subindo a cada peça, a cara do BK. O Eplete mistura dano mágico.</div></div>
+<div class="sp" id="set-7"><div class="sp-h"><b>Sphinx</b><span>DW · MG · nível 34</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Heras</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>5 de 5</b> · também: Skull Shield</div>
+ <div class="sc2-t"><div><i>2 peças</i>Força +15</div><div><i>3 peças</i>Dano mágico +10%</div><div><i>4 peças</i>Defesa do escudo +5%</div><div><i>5 peças</i>Energia +15</div><div><i>6 peças</i>Taxa de ataque +50%</div><div class="full"><i>Completo</i>Chance de crítico +10% · Chance de excelente +10% · HP máx +50 · Mana máx +50</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, defesa e vida, crítico e excelente</div></div><div class="sc2"><div class="sc2-h"><b>Minet</b></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Energia +30</div><div><i>3 peças</i>Defesa +30</div><div class="full"><i>Completo</i>Mana máx +100 · Dano de skill +15</div></div>
+ <div class="sc2-f">Foco: magia, defesa e vida, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Heras.</b> Já cobre as 5 peças e é de mago.</div></div>
+<div class="sp" id="set-8"><div class="sp-h"><b>Brass</b><span>BK · MG · RF · nível 35</span></div>
+ <div class="sp-c"><div class="sc2"><div class="sc2-h"><b>Cloud</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>2 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Chance de crítico +20%</div><div class="full"><i>Completo</i>Dano crítico +50</div></div>
+ <div class="sc2-f">Foco: crítico e excelente</div></div><div class="sc2 win"><div class="sc2-h"><b>Garuda</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>4 de 5</b> · também: Pendant of Fire</div>
+ <div class="sc2-t"><div><i>2 peças</i>AG máx +30</div><div><i>3 peças</i>Dano duplo +5%</div><div><i>4 peças</i>Energia +15</div><div><i>5 peças</i>HP máx +50</div><div class="full"><i>Completo</i>Dano de skill +25 · Dano mágico +15%</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, defesa e vida, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Garuda.</b> Já cobre 4 das 5 peças. O Cloud (crítico) só tem 2 peças hoje.</div></div>
+<div class="sp" id="set-9"><div class="sp-h"><b>Plate</b><span>BK · MG · RF · nível 45</span></div>
+ <div class="sp-c"><div class="sc2"><div class="sc2-h"><b>Kantata</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>5 de 5</b> · também: Ring of Poison, Ring of Wind</div>
+ <div class="sc2-t"><div><i>2 peças</i>Energia +15</div><div><i>3 peças</i>Vitalidade +30</div><div><i>4 peças</i>Dano mágico +10%</div><div><i>5 peças</i>Força +15</div><div class="full"><i>Completo</i>Dano de skill +25 · Chance de excelente +10% · Dano excelente +20</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, defesa e vida, crítico e excelente, dano de skill</div></div><div class="sc2 win"><div class="sc2-h"><b>Rave</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano de skill +20</div><div><i>3 peças</i>Dano duplo +10%</div><div class="full"><i>Completo</i>Dano com arma de 2 mãos +30% · Ignorar defesa +5%</div></div>
+ <div class="sc2-f">Foco: dano físico, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Rave.</b> Dano com arma de 2 mãos e dano duplo, a cara do BK. O Kantata é de dano mágico numa armadura de BK.</div></div>
+<div class="sp" id="set-10"><div class="sp-h"><b>Vine</b><span>Elf · nível 8</span></div>
+ <div class="sp-c"><div class="sc2"><div class="sc2-h"><b>Ceto</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>4 de 5</b> · também: Rapier, Ring of Earth</div>
+ <div class="sc2-t"><div><i>2 peças</i>Agilidade +10</div><div><i>3 peças</i>HP máx +50</div><div><i>4 peças</i>Defesa +20</div><div><i>5 peças</i>Defesa do escudo +5%</div><div><i>6 peças</i>Energia +10</div><div class="full"><i>Completo</i>HP máx +50 · Força +20</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, defesa e vida</div></div><div class="sc2 win"><div class="sc2-h"><b>Drake</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>4 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Agilidade +20</div><div><i>3 peças</i>Dano +25</div><div><i>4 peças</i>Dano duplo +20%</div><div class="full"><i>Completo</i>Defesa +40 · Chance de crítico +10%</div></div>
+ <div class="sc2-f">Foco: dano físico, defesa e vida, crítico e excelente</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Drake.</b> Dano e dano duplo para a Elf de ataque. O Ceto é de vida e defesa.</div></div>
+<div class="sp" id="set-11"><div class="sp-h"><b>Silk</b><span>Elf · nível 18</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Gaia</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>4 de 5</b> · também: Golden Crossbow</div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano de skill +10</div><div><i>3 peças</i>Mana máx +25</div><div><i>4 peças</i>Força +10</div><div><i>5 peças</i>Dano duplo +5%</div><div class="full"><i>Completo</i>Agilidade +30 · Chance de excelente +10% · Dano excelente +10</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, crítico e excelente, dano de skill</div></div><div class="sc2"><div class="sc2-h"><b>Fase</b></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>HP máx +100</div><div><i>3 peças</i>Mana máx +100</div><div class="full"><i>Completo</i>Defesa +100</div></div>
+ <div class="sc2-f">Foco: magia, defesa e vida</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Gaia.</b> Já cobre 4 peças e combina com a Elf de arco.</div></div>
+<div class="sp" id="set-12"><div class="sp-h"><b>Wind</b><span>Elf · nível 30</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Odin</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>5 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Energia +15</div><div><i>3 peças</i>HP máx +50</div><div><i>4 peças</i>Taxa de ataque +50%</div><div><i>5 peças</i>Agilidade +30</div><div class="full"><i>Completo</i>Mana máx +50 · Ignorar defesa +5% · AG máx +50</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, defesa e vida</div></div><div class="sc2"><div class="sc2-h"><b>Elvian</b></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>2 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Agilidade +30</div><div class="full"><i>Completo</i>Ignorar defesa +5%</div></div>
+ <div class="sc2-f">Foco: dano físico</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Odin.</b> Já cobre as 5 peças. O Elvian só tem 2.</div></div>
+<div class="sp" id="set-13"><div class="sp-h"><b>Spirit</b><span>Elf · nível 42</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Argo</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano máximo +20</div><div><i>3 peças</i>Dano de skill +25</div><div class="full"><i>Completo</i>AG máx +50 · Dano duplo +5%</div></div>
+ <div class="sc2-f">Foco: dano físico, dano de skill</div></div><div class="sc2"><div class="sc2-h"><b>Karis</b></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>1 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano de skill +15</div><div><i>3 peças</i>Dano duplo +10%</div><div class="full"><i>Completo</i>Chance de crítico +10% · Agilidade +40</div></div>
+ <div class="sc2-f">Foco: dano físico, crítico e excelente, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Argo.</b> O Karis só tem a calça.</div></div>
+<div class="sp" id="set-14"><div class="sp-h"><b>Guardian</b><span>Elf · nível 54</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Aruan</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>4 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano +10</div><div><i>3 peças</i>Dano duplo +10%</div><div><i>4 peças</i>Dano de skill +20</div><div class="full"><i>Completo</i>Chance de crítico +15% · Chance de excelente +15% · Ignorar defesa +5%</div></div>
+ <div class="sc2-f">Foco: dano físico, crítico e excelente, dano de skill</div></div><div class="sc2"><div class="sc2-h"><b>Gywen</b></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="on">Armadura</span><span class="">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Silver Bow, Pendant of Ability</div>
+ <div class="sc2-t"><div><i>2 peças</i>Agilidade +30</div><div><i>3 peças</i>Dano mínimo +20</div><div><i>4 peças</i>Defesa +20</div><div><i>5 peças</i>Dano máximo +20</div><div class="full"><i>Completo</i>Chance de crítico +15% · Chance de excelente +15% · Dano crítico +20 · Dano excelente +20</div></div>
+ <div class="sc2-f">Foco: dano físico, defesa e vida, crítico e excelente</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Aruan.</b> Já cobre 4 peças. O Gywen depende de arco e pingente.</div></div>
+<div class="sp" id="set-15"><div class="sp-h"><b>Storm Crow</b><span>MG · nível 74</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Gaion</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Pendant of Water</div>
+ <div class="sc2-t"><div><i>2 peças</i>Ignorar defesa +5%</div><div><i>3 peças</i>Dano duplo +15%</div><div><i>4 peças</i>Dano de skill +15</div><div class="full"><i>Completo</i>Chance de excelente +15% · Dano excelente +30 · Dano mágico +10% · Força +30</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, crítico e excelente, dano de skill</div></div><div class="sc2"><div class="sc2-h"><b>Muren</b></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Ring of Fire</div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano de skill +10</div><div><i>3 peças</i>Dano mágico +10%</div><div><i>4 peças</i>Dano duplo +10%</div><div class="full"><i>Completo</i>Chance de crítico +15% · Chance de excelente +15% · Defesa +25 · Dano com arma de 2 mãos +20%</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, defesa e vida, crítico e excelente, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Gaion.</b> O set clássico do MG: excelente, dano mágico e Força juntos.</div></div>
+<div class="sp" id="set-26"><div class="sp-h"><b>Adamantine</b><span>DL · nível 70</span></div>
+ <div class="sp-c"><div class="sc2"><div class="sc2-h"><b>Agnis</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="on">Calça</span><span class="">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Ring of Poison</div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano duplo +10%</div><div><i>3 peças</i>Defesa +40</div><div><i>4 peças</i>Dano de skill +20</div><div class="full"><i>Completo</i>Chance de crítico +15% · Chance de excelente +15% · Dano crítico +20 · Dano excelente +20</div></div>
+ <div class="sc2-f">Foco: dano físico, defesa e vida, crítico e excelente, dano de skill</div></div><div class="sc2 win"><div class="sc2-h"><b>Broy</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="">Elmo</span><span class="">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Pendant of Ice</div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano +20</div><div><i>3 peças</i>Dano de skill +20</div><div><i>4 peças</i>Energia +30</div><div class="full"><i>Completo</i>Chance de crítico +15% · Chance de excelente +15% · Ignorar defesa +5% · Comando +30</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, crítico e excelente, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Broy.</b> Tem Comando, que é a cara do DL.</div></div>
+<div class="sp" id="set-40"><div class="sp-h"><b>Rhino</b><span>BK · MG · nível 82</span></div>
+ <div class="sp-c"><div class="sc2 win"><div class="sc2-h"><b>Chrono</b><span class="sc2-rec">★ sugestão</span></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="">Armadura</span><span class="on">Calça</span><span class="on">Luva</span><span class="">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>3 de 5</b> · também: Ring of Magic</div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano duplo +20%</div><div><i>3 peças</i>Defesa +60</div><div><i>4 peças</i>Dano de skill +30</div><div class="full"><i>Completo</i>Chance de crítico +15% · Chance de excelente +15% · Dano crítico +20 · Dano excelente +20</div></div>
+ <div class="sc2-f">Foco: dano físico, defesa e vida, crítico e excelente, dano de skill</div></div><div class="sc2"><div class="sc2-h"><b>Sedemen</b></div>
+ <div class="sc2-p"><span class="on">Elmo</span><span class="on">Armadura</span><span class="">Calça</span><span class="on">Luva</span><span class="on">Bota</span></div>
+ <div class="sc2-k">Peças de armadura hoje: <b>4 de 5</b></div>
+ <div class="sc2-t"><div><i>2 peças</i>Dano mágico +15%</div><div><i>3 peças</i>Dano de skill +25</div><div><i>4 peças</i>Energia +30</div><div class="full"><i>Completo</i>Chance de crítico +15% · Chance de excelente +15% · Ignorar defesa +5%</div></div>
+ <div class="sc2-f">Foco: magia, dano físico, crítico e excelente, dano de skill</div></div></div>
+ <div class="sp-r"><b>Minha sugestão: Chrono.</b> Defesa e dano duplo para BK. O Sedemen é de dano mágico.</div></div></div>
+
+  <h3>As 24 armaduras sem set</h3>
+  <p style="color:#cfcac0">À esquerda a armadura, à direita a <b>sugestão de nome</b> e o estilo do set. São só ideias: troquem à vontade no campo de comentário.</p>
+  <div class="nsl"><div class="ns"><div class="ns-a">Black Dragon<small>BK · nível 84</small></div><div class="ns-b"><b>Draconis</b><small>força bruta e dano de skill</small></div></div><div class="ns"><div class="ns-a">Dark Phoenix<small>BK · nível 96</small></div><div class="ns-b"><b>Pyros</b><small>dano duplo e fúria</small></div></div><div class="ns"><div class="ns-a">Grand Soul<small>DW · nível 86</small></div><div class="ns-b"><b>Arcanum</b><small>dano mágico e mana</small></div></div><div class="ns"><div class="ns-a">Divine<small>Elf · nível 88</small></div><div class="ns-b"><b>Seraphis</b><small>apoio, vida e buffs</small></div></div><div class="ns"><div class="ns-a">Thunder Hawk<small>MG · nível 99</small></div><div class="ns-b"><b>Tempestus</b><small>magia e espada juntas</small></div></div><div class="ns"><div class="ns-a">Great Dragon<small>BK · nível 113</small></div><div class="ns-b"><b>Tiamat</b><small>dano e defesa de dragão</small></div></div><div class="ns"><div class="ns-a">Dark Soul<small>DW · nível 117</small></div><div class="ns-b"><b>Nyx</b><small>dano mágico alto</small></div></div><div class="ns"><div class="ns-a">Hurricane<small>MG · nível 122</small></div><div class="ns-b"><b>Zephyros</b><small>velocidade e golpes rápidos</small></div></div><div class="ns"><div class="ns-a">Red Spirit<small>Elf · nível 100</small></div><div class="ns-b"><b>Artemis</b><small>arco, crítico e excelente</small></div></div><div class="ns"><div class="ns-a">Light Plate<small>DL · nível 50</small></div><div class="ns-b"><b>Lumen</b><small>Comando e defesa</small></div></div><div class="ns"><div class="ns-a">Dark Steel<small>DL · nível 92</small></div><div class="ns-b"><b>Imperator</b><small>Comando e dano</small></div></div><div class="ns"><div class="ns-a">Dark Master<small>DL · nível 110</small></div><div class="ns-b"><b>Dominus</b><small>Comando, crítico e grupo</small></div></div><div class="ns"><div class="ns-a">Dragon Knight<small>BK · nível 134</small></div><div class="ns-b"><b>Valkar</b><small>o BK final: dano e defesa</small></div></div><div class="ns"><div class="ns-a">Venom Mist<small>DW · nível 135</small></div><div class="ns-b"><b>Morrigan</b><small>magia sombria e mana</small></div></div><div class="ns"><div class="ns-a">Sylphid Ray<small>Elf · nível 135</small></div><div class="ns-b"><b>Lunaria</b><small>arco e agilidade</small></div></div><div class="ns"><div class="ns-a">Volcano<small>MG · nível 135</small></div><div class="ns-b"><b>Vulcanus</b><small>fogo: dano de skill alto</small></div></div><div class="ns"><div class="ns-a">Sunlight<small>DL · nível 140</small></div><div class="ns-b"><b>Solaris</b><small>o DL final: Comando e crítico</small></div></div><div class="ns"><div class="ns-a">Ashcrow<small>BK · nível 69</small></div><div class="ns-b"><b>Corvus</b><small>ataque e ignorar defesa</small></div></div><div class="ns"><div class="ns-a">Eclipse<small>DW · nível 69</small></div><div class="ns-b"><b>Umbra</b><small>magia e defesa</small></div></div><div class="ns"><div class="ns-a">Iris<small>Elf · nível 69</small></div><div class="ns-b"><b>Iridia</b><small>apoio e vida</small></div></div><div class="ns"><div class="ns-a">Valiant<small>MG · nível 101</small></div><div class="ns-b"><b>Brennus</b><small>MG equilibrado</small></div></div><div class="ns"><div class="ns-a">Glorious<small>DL · nível 101</small></div><div class="ns-b"><b>Augustus</b><small>DL equilibrado</small></div></div><div class="ns"><div class="ns-a">Kane<small>DW · BK · Elf · MG · DL · nível 200</small></div><div class="ns-b"><b>Primordial</b><small>o set de nível 200, para todas as classes</small></div></div><div class="ns"><div class="ns-a">Princess<small>Elf · nível 134</small></div><div class="ns-b"><b>Titania</b><small>a Elf final: arco e apoio</small></div></div></div>
+
+  <h3>Armas, anéis e pingentes (ressonantes)</h3>
+  <p style="color:#cfcac0">Estes itens hoje fazem parte de um set. No novo continuam ancient, com a linha própria deles, mas <b>não contam para set</b>.</p>
+  <div class="scroll"><table class="tb"><tr><th>Item</th><th>Tipo</th><th>Set de hoje</th></tr><tr><td><b>Rapier</b></td><td>Espada</td><td>Ceto</td></tr><tr><td><b>Lightning Sword</b></td><td>Espada</td><td>Hyon</td></tr><tr><td><b>?0,32</b></td><td>Espada</td><td>Vega / Chamer</td></tr><tr><td><b>Morning Star</b></td><td>Clava/Cetro</td><td>Warrior</td></tr><tr><td><b>Silver Bow</b></td><td>Arco/Besta</td><td>Gywen</td></tr><tr><td><b>Golden Crossbow</b></td><td>Arco/Besta</td><td>Gaia</td></tr><tr><td><b>Skull Staff</b></td><td>Cajado/Livro</td><td>Apollo</td></tr><tr><td><b>Small Shield</b></td><td>Escudo</td><td>Anonymous</td></tr><tr><td><b>Skull Shield</b></td><td>Escudo</td><td>Heras</td></tr><tr><td><b>Plate Shield</b></td><td>Escudo</td><td>Eplete</td></tr><tr><td><b>Ring of Ice</b></td><td>Anel/Pingente</td><td>Warrior</td></tr><tr><td><b>Ring of Poison</b></td><td>Anel/Pingente</td><td>Kantata / Agnis</td></tr><tr><td><b>Pendant of Lightning</b></td><td>Anel/Pingente</td><td>Eplete</td></tr><tr><td><b>Pendant of Fire</b></td><td>Anel/Pingente</td><td>Garuda</td></tr><tr><td><b>Ring of Fire</b></td><td>Anel/Pingente</td><td>Anubis / Muren</td></tr><tr><td><b>Ring of Earth</b></td><td>Anel/Pingente</td><td>Ceto / Vicious</td></tr><tr><td><b>Ring of Wind</b></td><td>Anel/Pingente</td><td>Kantata</td></tr><tr><td><b>Ring of Magic</b></td><td>Anel/Pingente</td><td>Apollo / Chrono</td></tr><tr><td><b>Pendant of Ice</b></td><td>Anel/Pingente</td><td>Apollo / Broy</td></tr><tr><td><b>Pendant of Wind</b></td><td>Anel/Pingente</td><td>Evis</td></tr><tr><td><b>Pendant of Water</b></td><td>Anel/Pingente</td><td>Gaion</td></tr><tr><td><b>Pendant of Ability</b></td><td>Anel/Pingente</td><td>Gywen</td></tr></table></div>
+  <div class="opiniao" data-sec="sets"></div>
 </section>
 
 <!-- ================= 5 OUTROS SISTEMAS ================= -->
@@ -1562,7 +1792,7 @@ document.querySelectorAll('.mt .sub').forEach(s=>{const t=s.textContent.trim();c
   if(!ls.length)return;s.after(g);ls.forEach(l=>g.appendChild(l));const max=3;
   for(let i=ls.length;i<max;i++){const v=document.createElement('div');v.className='l vaga';v.textContent='· vaga livre ·';g.appendChild(v);}
   s.innerHTML=(k==='A'?'Prefixos':'Sufixos')+'<em>'+ls.length+'/'+max+'</em>';});
-const SECOES={guia:"Comece aqui: como funciona um item",galeria:"Galeria de tooltips",porque:"Por que mudar",tooltip:"O item: descrição",nivel:"Nível e joias do dia a dia",exc:"Opções excellent",ancient:"Ancients",outros:"Harmony, 380, Socket e outros",custom:"Joias",unicos:"Itens únicos",score:"Score de itens",arvore:"Árvore e ascensão",atributos:"Atributos e resets",dano:"Dano e PvP",etapas:"Etapas"};
+const SECOES={sets:"Sets ancient: quais ficam e nomes novos",guia:"Comece aqui: como funciona um item",galeria:"Galeria de tooltips",porque:"Por que mudar",tooltip:"O item: descrição",nivel:"Nível e joias do dia a dia",exc:"Opções excellent",ancient:"Ancients",outros:"Harmony, 380, Socket e outros",custom:"Joias",unicos:"Itens únicos",score:"Score de itens",arvore:"Árvore e ascensão",atributos:"Atributos e resets",dano:"Dano e PvP",etapas:"Etapas"};
 const PERGUNTAS=[
  ["Itens",[
   {id:"chlife",t:"Chances da Life para cada opção nova (80, 75, 70, 65, 60 e 50%, ajustáveis)",e:"",o:["Estão boas ★","Mais fácil","Mais difícil"]},
@@ -1587,6 +1817,27 @@ const PERGUNTAS=[
   {id:"resson",t:"As ressonantes fazem algo a mais com o set completo?",e:"Hoje está combinado que cada uma tem a sua linha própria.",o:["Valem só pela linha própria ★","Ganham algo a mais com o set completo"]},
   {id:"nomes",t:"Nas armaduras com dois sets hoje, qual nome fica?",e:"Eu mando a lista com cada armadura.",o:["Escolher um dos nomes antigos ★","Criar um nome novo"]},
   {id:"dropanc",t:"Facilitar o drop de ancient (hoje só 0,5% num mapa e em bags)?",e:"",o:["Sim, facilitar ★","Deixar como está"]}
+ ]],
+ ["Sets ancient (qual fica)",[
+  {id:"set0",t:"Bronze: qual set fica?",e:"",o:["Mist ★","Hyperion"]},
+  {id:"set1",t:"Dragon: qual set fica?",e:"",o:["Hyon","Vicious ★"]},
+  {id:"set2",t:"Pad: qual set fica?",e:"",o:["Apollo ★","Barnake"]},
+  {id:"set3",t:"Legendary: qual set fica?",e:"",o:["Anubis ★","Isis"]},
+  {id:"set4",t:"Bone: qual set fica?",e:"",o:["Sylion","Evis ★"]},
+  {id:"set5",t:"Leather: qual set fica?",e:"",o:["Warrior ★","Anonymous"]},
+  {id:"set6",t:"Scale: qual set fica?",e:"",o:["Eplete","Berserker ★"]},
+  {id:"set7",t:"Sphinx: qual set fica?",e:"",o:["Heras ★","Minet"]},
+  {id:"set8",t:"Brass: qual set fica?",e:"",o:["Cloud","Garuda ★"]},
+  {id:"set9",t:"Plate: qual set fica?",e:"",o:["Kantata","Rave ★"]},
+  {id:"set10",t:"Vine: qual set fica?",e:"",o:["Ceto","Drake ★"]},
+  {id:"set11",t:"Silk: qual set fica?",e:"",o:["Gaia ★","Fase"]},
+  {id:"set12",t:"Wind: qual set fica?",e:"",o:["Odin ★","Elvian"]},
+  {id:"set13",t:"Spirit: qual set fica?",e:"",o:["Argo ★","Karis"]},
+  {id:"set14",t:"Guardian: qual set fica?",e:"",o:["Aruan ★","Gywen"]},
+  {id:"set15",t:"Storm Crow: qual set fica?",e:"",o:["Gaion ★","Muren"]},
+  {id:"set26",t:"Adamantine: qual set fica?",e:"",o:["Agnis","Broy ★"]},
+  {id:"set40",t:"Rhino: qual set fica?",e:"",o:["Chrono ★","Sedemen"]},
+  {id:"setnomes",t:"Nomes novos para as armaduras sem set",e:"",o:["Gostei das sugestões ★","Quero outros nomes (escrevo no comentário)"]}
  ]],
  ["Score, árvore e atributos",[
   {id:"scoreuso",t:"O score vai servir para ranking ou para PvP?",e:"Se sim, ele passa a ser calculado no servidor.",o:["Sim, ranking e PvP","Só para mostrar no item ★"]},
@@ -1705,7 +1956,7 @@ window.NAVH=()=>document.querySelector('nav.menu').offsetHeight;
     if(i<SEC.length-1){const b=document.createElement('button');b.className='nx2';b.textContent=nm(SEC[i+1])+' →';b.onclick=()=>go(SEC[i+1].id);n.appendChild(b);}
     const op=s.querySelector(':scope>.opiniao');op?op.after(n):s.appendChild(n);});
   const HERO=document.getElementById('inicio');
-  const GR=[['Início',['inicio']],['Itens',['guia','tooltip','nivel','exc','ancient','outros','unicos','score']],['Joias',['custom']],['Personagem',['arvore','atributos']],['PvP',['dano']],['Galeria',['galeria']],['Plano',['porque','etapas','decidir']]];
+  const GR=[['Início',['inicio']],['Itens',['guia','tooltip','nivel','exc','ancient','sets','outros','unicos','score']],['Joias',['custom']],['Personagem',['arvore','atributos']],['PvP',['dano']],['Galeria',['galeria']],['Plano',['porque','etapas','decidir']]];
   const NM={};links.forEach(l=>NM[l.getAttribute('href').slice(1)]=l.textContent.replace(/^[^\wÀ-ú]+/,'').trim());NM.inicio='Início';NM.custom='Joias e corrupção';
   const NAV=document.querySelector('nav.menu');HERO.parentNode.insertBefore(NAV,HERO);
   NAV.innerHTML='<div class="bar"><a class="brand" href="#inicio">UltimateMU<span>plano de itens e PvP</span></a><div class="grp" id="grp">'+GR.map(g=>'<a href="#'+g[1][0]+'">'+g[0]+'</a>').join('')+'</div><div class="act"><button id="ednav">✏️ Números</button><a class="send" href="#enviar">Enviar</a></div></div><div class="subnav" id="subnav"></div>';
