@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UltimateMU · Como funciona o dano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0f14;--card:#191e29;--card2:#1f2533;--line:#2a3242;--txt:#e9edf3;--mut:#9aa6b8;--gold:#e8b84a;--green:#3ecf8e;--blue:#5aa2ff;--red:#ff6b6b;--pur:#b99cff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:17px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+b{color:#fff}
+a{color:var(--gold)}
+.hero{padding:54px 0 36px;text-align:center;background:radial-gradient(ellipse at 50% -10%,#3a2a0c 0%,transparent 60%),var(--bg);border-bottom:1px solid #5a4416}
+.hero h1{font-family:Cinzel,serif;font-weight:800;font-size:clamp(1.8em,5vw,2.8em);line-height:1.15;margin:0 0 12px;color:#f3d48a}
+.hero p{max-width:720px;margin:0 auto;color:#c9d2df}
+nav{position:sticky;top:0;z-index:5;background:#0d0f14ee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--mut);font-size:.88em;padding:5px 11px;border-radius:20px;border:1px solid var(--line)}
+nav a:hover{color:#fff;border-color:var(--gold)}
+section{padding:38px 0 8px}
+h2{font-family:Cinzel,serif;font-size:1.5em;color:#f3d48a;margin:0 0 6px}
+h3{margin:22px 0 8px;font-size:1.08em;color:#fff}
+.sub{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.aviso{border-left:4px solid var(--gold)}
+.tag{display:inline-block;font-size:.74em;font-weight:600;padding:2px 9px;border-radius:20px;white-space:nowrap;vertical-align:middle}
+.t-ok{background:#0f3a29;color:#7ff0bd;border:1px solid #1c6b4b}
+.t-sug{background:#12294a;color:#a8cbff;border:1px solid #24508f}
+.t-ab{background:#3d2e0c;color:#ffd780;border:1px solid #7a5a16}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.94em;min-width:560px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:.86em;text-transform:uppercase;letter-spacing:.04em}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* etapas */
+.passo{display:grid;grid-template-columns:54px 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin:12px 0}
+.passo .num{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:800 1.15em Cinzel,serif;color:#15171c;background:var(--c,#e8b84a)}
+.passo h3{margin:2px 0 4px}
+.passo p{margin:6px 0}
+.conta{font:600 .98em ui-monospace,Consolas,monospace;background:#11141b;border:1px solid var(--line);border-radius:9px;padding:9px 12px;margin:8px 0;color:#ffe3a3;overflow-x:auto;white-space:nowrap}
+.entra{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.entra span{font-size:.82em;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:#cfd8e6}
+.ex{color:#bfe9d3;font-size:.94em}
+.a1{--c:#e8b84a}.a2{--c:#ff9d5c}.a3{--c:#ff6b6b}.d1{--c:#5aa2ff}.d2{--c:#3fd6d0}.f1{--c:#b99cff}
+/* calculadora */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.calc{grid-template-columns:1fr}.passo{grid-template-columns:1fr}}
+.cx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.cx h3{margin:0 0 10px}
+.cx.at h3{color:#ffb38a}.cx.df h3{color:#9cc7ff}
+.f{display:grid;grid-template-columns:1fr 108px;gap:8px;align-items:center;margin:6px 0}
+.f label{font-size:.9em;color:#cfd8e6}
+.f small{display:block;color:var(--mut);font-size:.82em}
+.f input,.f select{width:100%;background:#11141b;border:1px solid var(--line);border-radius:8px;color:#fff;font:inherit;font-size:.94em;padding:6px 8px;text-align:right}
+.f input:focus,.f select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.presets button{background:var(--card2);border:1px solid var(--line);color:#fff;font:inherit;font-size:.88em;padding:7px 13px;border-radius:9px;cursor:pointer}
+.presets button:hover{border-color:var(--gold)}
+#res{margin-top:16px}
+.linha{display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.linha .d{font-size:.92em;color:#cfd8e6}
+.linha .d small{color:var(--mut)}
+.linha .v{font:700 1.05em ui-monospace,Consolas,monospace;color:#ffe3a3}
+.barra{height:8px;border-radius:5px;background:#11141b;margin-top:4px;overflow:hidden;grid-column:1/-1}
+.barra i{display:block;height:100%;background:linear-gradient(90deg,#a87a1e,#e8b84a)}
+.tot{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:820px){.tot{grid-template-columns:repeat(2,1fr)}}
+.tot div{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-align:center}
+.tot b{display:block;font:800 1.35em Cinzel,serif;color:#f3d48a}
+.tot span{font-size:.82em;color:var(--mut)}
+footer{padding:36px 0 60px;color:var(--mut);font-size:.9em}
+</style>
+</head>
+<body>
+<div class="hero"><div class="wrap">
+  <h1>Como funciona o dano</h1>
+  <p>O caminho de um golpe no sistema novo, etapa por etapa, e em qual etapa entra cada coisa: arma, atributo, skill, item, árvore, ascensão, asa, defesa e PvP. No fim tem uma calculadora para você mexer nos números.</p>
+</div></div>
+<nav><div class="wrap">
+  <a href="#resumo">Resumo</a><a href="#etapas">As 8 etapas</a><a href="#onde">Onde entra cada coisa</a><a href="#atributos">Atributos</a><a href="#itens">Itens</a><a href="#arvore">Árvore</a><a href="#skills">Skills</a><a href="#exemplo">Exemplo completo</a><a href="#calc">Calculadora</a><a href="#hoje">Diferença para hoje</a><a href="#falta">O que falta decidir</a><a href="plano-pvp-itens.html#dano">← Voltar ao plano</a>
+</div></nav>
+
+<div class="wrap">
+
+<section id="resumo">
+  <h2>Resumo em uma linha</h2>
+  <div class="conta" style="font-size:1.05em;white-space:normal">(arma + atributo) × skill × (1 + soma dos bônus %) + bônus fixos → sorte → defesa do alvo → redução do alvo → fator PvP</div>
+  <div class="card aviso">
+    <p style="margin:0 0 6px"><b>Como ler esta página</b></p>
+    <p style="margin:0">A <b>ordem das etapas</b> e a ideia de <b>somar os bônus</b> em vez de multiplicar são a proposta do plano (Parte 11). <b>Os números são exemplos meus</b>: servem para mostrar como a conta anda, e todos ficam em arquivo de configuração. Nada disto foi testado no jogo. O acerto dos números vem do simulador, antes de entrar no servidor.</p>
+    <p style="margin:8px 0 0"><span class="tag t-ok">Combinado</span> já decidido por você &nbsp; <span class="tag t-sug">Sugestão</span> proposta minha &nbsp; <span class="tag t-ab">Aberto</span> ainda sem definição</p>
+  </div>
+  <h3>As três ideias por trás</h3>
+  <div class="card">
+    <p><b>1. Bônus do mesmo tipo somam.</b> "Dano +10%" do item, "+16%" da árvore e "+15%" da asa viram +41%. Hoje cada um multiplica em cima do outro, e é isso que faz o dano explodir.</p>
+    <p><b>2. Cada coisa entra em um lugar só.</b> São poucas "caixas". Qualquer bônus do jogo cai em uma delas, então dá para saber o efeito de cada linha de item.</p>
+    <p style="margin-bottom:0"><b>3. Limites gerais.</b> Crítico no máximo 50%, redução de dano no máximo 75%, resistência elemental no máximo 60%.</p>
+  </div>
+</section>
+
+<section id="etapas">
+  <h2>As 8 etapas de um golpe</h2>
+  <p class="sub">As quatro primeiras são de quem bate. As três seguintes são de quem apanha. A última é o ajuste geral do PvP.</p>
+
+  <div class="passo a1"><div class="num">1</div><div>
+    <h3>Dano base <span class="tag t-sug">Sugestão</span></h3>
+    <p>É a força "crua" do personagem: a arma mais o atributo principal da classe.</p>
+    <div class="conta">dano base = dano da arma + atributo principal ÷ 8</div>
+    <p>O atributo rende cada vez menos: os primeiros 10.000 pontos contam inteiros, de 10.000 a 20.000 contam metade, e acima disso um quarto. Quem tem mais reset continua mais forte, mas sem disparar.</p>
+    <p class="ex">Exemplo: arma de 400 e 20.000 de Força. A Força conta como 15.000. Dano base = 400 + 15.000 ÷ 8 = <b>2.275</b>.</p>
+    <div class="entra"><span>dano da arma</span><span>nível +1 a +15</span><span>Bless e Soul</span><span>atributo principal</span><span>resets (dão atributo)</span><span>atributos da árvore</span></div>
+  </div></div>
+
+  <div class="passo a1"><div class="num">2</div><div>
+    <h3>Força da skill <span class="tag t-sug">Sugestão</span></h3>
+    <p>Cada skill tem um número só, a força dela. Skill de um alvo bate mais forte; skill de área bate mais fraco em cada alvo.</p>
+    <div class="conta">dano da skill = dano base × força da skill</div>
+    <p class="ex">Exemplo: Death Stab com força 160%. 2.275 × 1,60 = <b>3.640</b>.</p>
+    <p>Para ajustar uma classe, mexe-se neste número, que fica visível no arquivo.</p>
+    <div class="entra"><span>skill usada</span><span>implícito da arma ou do escudo (a skill)</span></div>
+  </div></div>
+
+  <div class="passo a2"><div class="num">3</div><div>
+    <h3>Bônus de dano: uma caixa de % e uma de valor fixo <span class="tag t-sug">Sugestão</span></h3>
+    <p>Todo "Dano +X%" do jogo cai na mesma caixa e <b>soma</b>. Depois entram os bônus de valor fixo, como "Dano de skill +50" e "Dano em PvP +80".</p>
+    <div class="conta">golpe = dano da skill × (1 + soma dos %) + soma dos fixos</div>
+    <p class="ex">Exemplo: item +10%, set ancient +5%, árvore +16%, asa +15% = +46%. Fixos: +130. Golpe = 3.640 × 1,46 + 130 = <b>5.444</b>.</p>
+    <div class="entra"><span>prefixos excellent de dano</span><span>linhas e bônus do set ancient</span><span>árvore</span><span>ascensão</span><span>asa</span><span>pet e montaria</span><span>buffs</span><span>Harmony (sobe o valor das linhas)</span><span>linha única e corrupção (só em PvP)</span></div>
+  </div></div>
+
+  <div class="passo a3"><div class="num">4</div><div>
+    <h3>Sorte: excelente, crítico e dano duplo <span class="tag t-sug">Sugestão</span></h3>
+    <p>O jogo testa primeiro o <b>excelente</b>. Se não sair, testa o <b>crítico</b>. Nunca os dois no mesmo golpe.</p>
+    <div class="conta">excelente: golpe × 1,20 + dano excelente fixo<br>crítico: &nbsp;&nbsp;golpe × 1,15 + dano crítico fixo</div>
+    <p>O <b>dano duplo</b> é uma chance à parte de o golpe valer por dois. O triplo deixa de existir junto com o duplo.</p>
+    <p class="ex">Exemplo: o golpe de 5.444 vira <b>6.371</b> no crítico (com +110 de dano crítico) e <b>6.592</b> no excelente (com +59).</p>
+    <div class="entra"><span>chance de crítico (máximo 50%)</span><span>dano crítico</span><span>chance de excelente</span><span>dano excelente</span><span>chance de dano duplo</span><span>do alvo: resistência a crítico, excelente e duplo</span></div>
+  </div></div>
+
+  <div class="passo d1"><div class="num">5</div><div>
+    <h3>Acertou? <span class="tag t-sug">Sugestão</span></h3>
+    <p>Antes de aplicar o dano, o jogo vê se o golpe acerta. É o acerto de quem bate contra a taxa de defesa de quem apanha, sempre entre 60% e 97%.</p>
+    <div class="conta">chance de acertar = 85% + (acerto − taxa de defesa) × 0,15%</div>
+    <div class="entra"><span>acerto em PvP</span><span>taxa de defesa do alvo</span><span>bloqueio do escudo</span></div>
+  </div></div>
+
+  <div class="passo d1"><div class="num">6</div><div>
+    <h3>Defesa do alvo, em % <span class="tag t-sug">Sugestão</span></h3>
+    <p>A defesa deixa de ser um número que se subtrai e passa a <b>cortar uma porcentagem</b> do golpe. Quanto mais defesa, mais corta, mas cada ponto a mais rende menos. Ela nunca zera o dano.</p>
+    <div class="conta">força da defesa = 0,25 × (1 + defesa % + defesa fixa ÷ 1.650)<br>corte = força ÷ (1 + força)</div>
+    <p class="ex">Exemplo: sem bônus nenhum, corta 20%. Com +12% de defesa e +71 de defesa em PvP, corta 22,5%. O golpe de 5.444 passa a <b>4.218</b>.</p>
+    <p><b>Ignorar defesa</b> é a chance de o golpe pular esta etapa inteira.</p>
+    <div class="entra"><span>defesa da armadura e do escudo</span><span>sufixos de defesa</span><span>defesa da árvore</span><span>ignorar defesa (de quem bate)</span><span>resistência a ignorar defesa</span></div>
+  </div></div>
+
+  <div class="passo d2"><div class="num">7</div><div>
+    <h3>Redução de dano do alvo <span class="tag t-ok">Teto combinado</span></h3>
+    <p>Todas as "Redução de dano X%" do alvo somam em uma caixa só, com <b>teto de 75%</b>.</p>
+    <div class="conta">dano = golpe × (1 − redução somada)</div>
+    <p class="ex">Exemplo: asa 15% + itens 15% + árvore 5% = 35%. O golpe de 4.218 passa a <b>2.742</b>.</p>
+    <div class="entra"><span>asa de quem apanha</span><span>sufixo excellent de redução</span><span>árvore</span><span>Mana Shield do DW</span><span>pet</span><span>buffs de defesa</span></div>
+  </div></div>
+
+  <div class="passo f1"><div class="num">8</div><div>
+    <h3>Fator PvP <span class="tag t-ab">Aberto</span></h3>
+    <p>Um número geral que regula a duração das lutas. Se as lutas estiverem rápidas demais, baixa-se este número e tudo acompanha. Ele substitui as cerca de 240 casas da tabela de hoje.</p>
+    <div class="conta">dano final = dano × fator PvP</div>
+    <p class="ex">Exemplo: fator 100% mantém <b>2.742</b>. Esse valor sai primeiro do SD e depois do HP, como hoje.</p>
+    <p>O valor certo do fator e a divisão entre SD e HP saem do simulador.</p>
+    <div class="entra"><span>fator geral de PvP</span><span>SD e HP do alvo</span><span>tirar SD e ignorar SD (de quem bate)</span><span>refletir dano</span></div>
+  </div></div>
+</section>
+
+<section id="onde">
+  <h2>Onde entra cada coisa</h2>
+  <p class="sub">Para qualquer linha de item ou ponto da árvore, esta tabela diz em qual etapa ela pesa.</p>
+  <div class="scroll"><table>
+    <tr><th style="width:30%">O quê</th><th style="width:20%">Etapa</th><th>Como entra</th></tr>
+    <tr><td>Dano da arma, nível +, Bless e Soul</td><td>1 · Dano base</td><td>Soma direto no dano base</td></tr>
+    <tr><td>Atributo principal (Força, Energia, Agilidade)</td><td>1 · Dano base</td><td>Dividido por 8, rendendo menos depois de 10.000</td></tr>
+    <tr><td>Resets</td><td>1 · Dano base</td><td>Só dão pontos de atributo. Não existe mais bônus escondido por faixa de reset</td></tr>
+    <tr><td>Skill (implícito da arma ou do escudo)</td><td>2 · Força da skill</td><td>Multiplica o dano base pelo número da skill</td></tr>
+    <tr><td>Prefixos excellent de dano</td><td>3 · Caixa de %</td><td>Somam com todos os outros "Dano +%"</td></tr>
+    <tr><td>Linhas e bônus do set ancient</td><td>3, 4, 6 ou 7</td><td>Cada linha cai na caixa do tipo dela (dano, crítico, defesa, redução)</td></tr>
+    <tr><td>Pontos da árvore</td><td>Todas</td><td>Somam na mesma caixa do bônus de item com o mesmo nome. A árvore não tem conta própria</td></tr>
+    <tr><td>Ascensão da classe</td><td>Todas</td><td>Igual à árvore, mais os efeitos só da classe (combo, Mana Shield, Corvo)</td></tr>
+    <tr><td>Asa de quem bate</td><td>3 · Caixa de %</td><td>O "aumento de dano" da asa soma com os outros %</td></tr>
+    <tr><td>Asa de quem apanha</td><td>7 · Redução</td><td>A "absorção" da asa soma com as outras reduções, até 75%</td></tr>
+    <tr><td>Pet, montaria e buffs</td><td>3 ou 7</td><td>Dano vai para a caixa de %, proteção vai para a redução</td></tr>
+    <tr><td>Harmony e Refining Stones</td><td>—</td><td>Não têm etapa própria. Sobem o valor das linhas que o item já tem</td></tr>
+    <tr><td>Chance e dano de crítico e excelente</td><td>4 · Sorte</td><td>Chance até o teto; o valor fixo soma depois do multiplicador</td></tr>
+    <tr><td>Sufixos de defesa, vida e SD</td><td>6 e reserva do alvo</td><td>Defesa entra na etapa 6; vida e SD aumentam quanto o alvo aguenta</td></tr>
+    <tr><td>Linha única e linhas de corrupção</td><td>3, 4, 6 ou 7</td><td>Mesmas caixas, valendo só contra jogadores</td></tr>
+    <tr><td>Resistência elemental</td><td>Nenhuma</td><td>Não mexe no dano. Só reduz a chance de ser congelado, envenenado ou empurrado</td></tr>
+  </table></div>
+</section>
+
+
+<section id="atributos">
+  <h2>Atributos: para onde vai cada ponto</h2>
+  <p class="sub">Os pontos que você distribui (e os que vêm da árvore e dos itens) entram todos no mesmo lugar. A coluna "Novo" é proposta; só a regra do atributo principal está escrita no plano.</p>
+  <div class="scroll"><table><tr><th style="width:14%">Atributo</th><th style="width:36%">Hoje</th><th>Novo</th><th style="width:16%">Etapa</th></tr><tr><td><b>Força</b></td><td>BK: dano de Força÷8 a Força÷4. Outras classes têm contas próprias</td><td><span class="tag t-sug">Sugestão</span> Principal do BK, MG e DL: <b>÷ 8</b> no dano base. Para as outras classes, só requisito de item</td><td>1 · Dano base</td></tr><tr><td><b>Energia</b></td><td>DW: dano mágico. BK: multiplicador de skill que chega a ×5</td><td><span class="tag t-sug">Sugestão</span> Principal do DW e do MG mágico: <b>÷ 8</b> no dano base. Também dá mana e força dos buffs. O multiplicador ×5 do BK acaba</td><td>1 · Dano base</td></tr><tr><td><b>Agilidade</b></td><td>Defesa (BK ÷3, Elf ÷10), taxa de defesa e velocidade de ataque</td><td><span class="tag t-sug">Sugestão</span> Principal da Elf: <b>÷ 8</b> no dano base. Para todos: defesa fixa, taxa de defesa e velocidade. <span class="tag t-ab">Aberto</span> os divisores</td><td>1, 5 e 6</td></tr><tr><td><b>Vitalidade</b></td><td>HP: BK 3 por ponto, os outros 2</td><td><span class="tag t-sug">Sugestão</span> HP igual para todas as classes (usei <b>2,5 por ponto</b> nas contas da árvore)</td><td>Reserva do alvo</td></tr><tr><td><b>Comando</b></td><td>Só DL: dano, Corvo e Dark Horse</td><td><span class="tag t-sug">Sugestão</span> Segundo atributo do DL: entra no dano base com metade do peso (<b>÷ 16</b>) e fortalece Corvo e Dark Horse</td><td>1 e pets</td></tr></table></div>
+  <div class="card">
+    <p><b>O atributo rende cada vez menos</b> <span class="tag t-sug">Sugestão</span>. Vale para todos os atributos, somando os pontos distribuídos, os da árvore e os dos itens:</p>
+    <div class="scroll"><table><tr><th>Faixa do atributo</th><th>Quanto conta</th><th>Exemplo com Força</th></tr><tr><td>0 a 10.000</td><td>100%</td><td>10.000 de Força = 1.250 de dano base</td></tr><tr><td>10.000 a 20.000</td><td>50%</td><td>20.000 de Força = 1.875 de dano base</td></tr><tr><td>Acima de 20.000</td><td>25%</td><td>32.767 de Força = 2.274 de dano base</td></tr></table></div>
+    <p style="margin-bottom:0">Quem tem o atributo no máximo bate 82% mais forte na base do que quem tem 10.000, e não mais de 3 vezes como seria sem a curva.</p>
+  </div>
+</section>
+
+<section id="itens">
+  <h2>Itens: em qual etapa entra cada linha</h2>
+  <p class="sub">As faixas são as do catálogo de opções do plano (valores de exemplo). Prefixo, sufixo, linha do ancient, linha única e corrupção usam as mesmas caixas: o que muda é só de onde a linha vem.</p>
+  <h3>Linhas de ataque</h3>
+  <div class="scroll"><table><tr><th style="width:30%">Linha do item</th><th style="width:20%">Faixa</th><th style="width:18%">Etapa</th><th>Como entra</th></tr><tr><td>Dano da arma, nível + e Dano adicional</td><td>+4 a +28 (adicional)</td><td>1 · Dano base</td><td>Soma no dano da arma</td></tr><tr><td>Dano mínimo e Dano máximo</td><td>+10 a +40</td><td>1 · Dano base</td><td>Mexem na faixa de dano da arma. Na conta entra a média</td></tr><tr><td>Dano +%</td><td>1% a 4% por linha</td><td>3 · Caixa de %</td><td>Soma com árvore, asa, ancient e pet</td></tr><tr><td>Dano com arma de duas mãos</td><td>2% a 6%</td><td>3 · Caixa de %</td><td>Igual, só com arma de duas mãos</td></tr><tr><td>Dano de skill</td><td>+5 a +30</td><td>3 · Fixos</td><td>Soma depois da %</td></tr><tr><td>Dano por nível do personagem</td><td>+1 a cada 20 ou 10 níveis</td><td>3 · Fixos</td><td>Soma depois da %</td></tr><tr><td>Dano em PvP</td><td>+50 a +200</td><td>3 · Fixos</td><td>Soma depois da %, só contra jogador</td></tr><tr><td>Chance de crítico</td><td>2% a 5%</td><td>4 · Sorte</td><td>Soma até o teto de 50%</td></tr><tr><td>Dano crítico</td><td>+10 a +50</td><td>4 · Sorte</td><td>Soma no golpe crítico</td></tr><tr><td>Chance de dano excelente</td><td>4% a 10%</td><td>4 · Sorte</td><td>Soma na chance</td></tr><tr><td>Dano excelente</td><td>+10 a +50</td><td>4 · Sorte</td><td>Soma no golpe excelente</td></tr><tr><td>Chance de dano duplo</td><td>1% a 4%</td><td>4 · Sorte</td><td>Chance de o golpe valer por dois</td></tr><tr><td>Taxa de acerto em PvP</td><td>+5 a +20</td><td>5 · Acertou?</td><td>Cada ponto vale 0,15% de acerto</td></tr><tr><td>Ignorar defesa</td><td>1% a 3% (asa até 5%)</td><td>6 · Defesa</td><td>Chance de pular a defesa do alvo</td></tr><tr><td>Ignorar SD e Tirar SD do alvo</td><td>1% a 6%</td><td>8 · SD e HP</td><td>Parte do golpe vai direto no HP, ou tira SD extra</td></tr><tr><td>Velocidade de ataque</td><td>+3 a +7</td><td>Ritmo</td><td>Não muda o golpe: dá mais golpes por segundo (0,4% por ponto)</td></tr></table></div>
+  <h3>Linhas de defesa</h3>
+  <div class="scroll"><table><tr><th style="width:30%">Linha do item</th><th style="width:20%">Faixa</th><th style="width:18%">Etapa</th><th>Como entra</th></tr><tr><td>Defesa da peça, Defesa adicional, Defesa em PvP</td><td>+12 a +28 · +50 a +200</td><td>6 · Defesa</td><td>Defesa fixa: aumenta a % que a defesa corta</td></tr><tr><td>Defesa do escudo +%</td><td>2% a 6%</td><td>6 · Defesa</td><td>Defesa em %</td></tr><tr><td>Taxa de defesa e Taxa de defesa em PvP</td><td>5% a 10% · +5 a +20</td><td>5 · Acertou?</td><td>Baixa a chance de o golpe acertar</td></tr><tr><td>Taxa de bloqueio (escudo)</td><td>5% a 10%</td><td>5 · Acertou?</td><td>Chance de bloquear o golpe</td></tr><tr><td>Redução de dano</td><td>2% a 5% por linha</td><td>7 · Redução</td><td>Soma com asa e árvore, até 75%</td></tr><tr><td>HP máx +% e HP fixo</td><td>2% a 6% · +50 a +200</td><td>Reserva</td><td>Mais vida para gastar</td></tr><tr><td>SD e Recuperação de SD</td><td>+5 a +20</td><td>Reserva</td><td>Mais escudo e volta mais rápido</td></tr><tr><td>Recuperação de HP</td><td>1% a 3%</td><td>Reserva</td><td>Vida que volta durante a luta</td></tr><tr><td>Refletir dano e Devolver dano</td><td>1% a 6%</td><td>Depois do golpe</td><td>Uma parte do dano recebido volta para quem bateu</td></tr><tr><td>Resistência elemental</td><td>3% a 10% por linha</td><td>Nenhuma</td><td>Só contra congelar, envenenar e empurrar. Teto de 60%</td></tr></table></div>
+  <div class="card"><p style="margin:0"><b>Harmony e Refining Stones</b> não têm etapa: elas sobem o valor das linhas que o item já tem. <b>Linha única e corrupção</b> usam as mesmas caixas e valem só contra jogadores. <b>Zen extra, drop e vida ao matar</b> não entram no dano de PvP.</p></div>
+</section>
+
+<section id="arvore">
+  <h2>Árvore: em qual etapa entra cada bônus</h2>
+  <p class="sub">A árvore não tem conta própria. Cada ponto soma na mesma caixa do bônus de item com o mesmo nome. A coluna "Na árvore toda" mostra quanto existe somando todos os pontos; com 100 pontos você pega só uma parte.</p>
+  <div class="scroll"><table><tr><th style="width:32%">Bônus</th><th style="width:16%">Na árvore toda</th><th style="width:18%">Etapa</th><th>Como entra</th></tr><tr><td>Força, Energia, Agilidade, Vitalidade</td><td>600 a 800 cada</td><td>1 e reserva</td><td>Viram atributo, com a mesma curva</td></tr><tr><td>Dano mínimo e máximo, Poder mágico</td><td>+35, +65, +100</td><td>1 · Dano base</td><td>Somam no dano da arma ou do cajado</td></tr><tr><td>Dano e Dano mágico</td><td>16%</td><td>3 · Caixa de %</td><td>Soma com os % dos itens</td></tr><tr><td>Dano com arma de duas mãos</td><td>4%</td><td>3 · Caixa de %</td><td>Soma, só com arma de duas mãos</td></tr><tr><td>Dano de skill</td><td>+82</td><td>3 · Fixos</td><td>Soma depois da %</td></tr><tr><td>Dano em PvP</td><td>+80</td><td>3 · Fixos</td><td>Soma depois da %</td></tr><tr><td>Chance de crítico e Dano crítico</td><td>14% e +107</td><td>4 · Sorte</td><td>Somam com os dos itens</td></tr><tr><td>Chance de excelente e Dano excelente</td><td>7% e +59</td><td>4 · Sorte</td><td>Somam com os dos itens</td></tr><tr><td>Chance de dano duplo</td><td>5%</td><td>4 · Sorte</td><td>Soma com a dos itens</td></tr><tr><td>Taxa de acerto em PvP</td><td>+27</td><td>5 · Acertou?</td><td>Soma com a dos itens</td></tr><tr><td>Ignorar defesa</td><td>6%</td><td>6 · Defesa</td><td>Soma com a dos itens</td></tr><tr><td>Ignorar SD e Tirar SD</td><td>3,5% e 4,5%</td><td>8 · SD e HP</td><td>Somam com os dos itens</td></tr><tr><td>Velocidade de ataque</td><td>+24</td><td>Ritmo</td><td>Mais golpes por segundo</td></tr><tr><td>Defesa, Defesa fixa e Defesa em PvP</td><td>11,2%, +34, +71</td><td>6 · Defesa</td><td>Aumentam o corte da defesa</td></tr><tr><td>Taxa de defesa e bloqueio</td><td>3%, +26, 3%</td><td>5 · Acertou?</td><td>Baixam a chance de levar o golpe</td></tr><tr><td>Redução de dano</td><td>5,2%</td><td>7 · Redução</td><td>Soma com asa e itens, até 75%</td></tr><tr><td>Resistir a crítico, excelente, duplo e ignorar</td><td>1,7% a 4,3%</td><td>4 e 6</td><td>Baixam a chance do atacante</td></tr><tr><td>HP máx, HP fixo, SD máx</td><td>13,8%, +475, 18,9%</td><td>Reserva</td><td>Mais vida e escudo</td></tr><tr><td>Recuperação de HP e SD</td><td>1,9% e +30</td><td>Reserva</td><td>Voltam durante a luta</td></tr><tr><td>Refletir dano</td><td>3,4%</td><td>Depois do golpe</td><td>Devolve parte do dano</td></tr><tr><td>Resistência elemental</td><td>17,2%</td><td>Nenhuma</td><td>Só controle</td></tr><tr><td>Pet, Corvo, buffs e invocações</td><td>7% a 32%</td><td>3 ou 7</td><td>Fortalecem o bônus que o pet ou o buff já dá</td></tr></table></div>
+  <div class="card"><p style="margin:0"><b>Ascensão:</b> os 12 pontos da classe usam as mesmas caixas e trazem os efeitos só da classe, como dano do combo do BK, força do Mana Shield do DW (redução, etapa 7), chance de congelar da Elf e dano do Corvo do DL.</p></div>
+</section>
+
+<section id="skills">
+  <h2>Skills: onde elas pesam</h2>
+  <p class="sub">A skill entra na etapa 2, com um número só. <span class="tag t-ab">Aberto</span> A tabela de força de cada skill ainda não existe; só dois exemplos estão no plano.</p>
+  <div class="scroll"><table><tr><th style="width:26%">Tipo de skill</th><th style="width:22%">Força</th><th>Por quê</th></tr><tr><td>Um alvo (Death Stab)</td><td>160% <small>(exemplo do plano)</small></td><td>Bate forte porque acerta um só</td></tr><tr><td>Área (Evil Spirit)</td><td>90% <small>(exemplo do plano)</small></td><td>Bate menos em cada alvo porque acerta vários</td></tr><tr><td>Com controle (Ice Arrow)</td><td>A definir, mais baixa</td><td>O valor está em congelar, não no dano</td></tr><tr><td>Buffs (Swell Life, Mana Shield, Critical Damage)</td><td>Sem força de dano</td><td>Colocam um bônus numa caixa: vida, redução ou dano crítico</td></tr><tr><td>Combo do BK</td><td>A definir</td><td>Hoje é um golpe extra. No novo entra como bônus de dano do combo, pela ascensão</td></tr></table></div>
+  <div class="card">
+    <p><b>Regras propostas para a tabela de skills</b> <span class="tag t-sug">Sugestão</span></p>
+    <p>Quanto mais alvos, alcance ou controle a skill tem, menor a força. Skill de um alvo e corpo a corpo fica com a força mais alta.</p>
+    <p style="margin-bottom:0">Balancear uma classe passa a ser mexer na força das skills dela, em um arquivo, sem recompilar.</p>
+  </div>
+</section>
+
+<section id="exemplo">
+  <h2>Exemplo completo</h2>
+  <p class="sub">Um BK dando Death Stab em um DW. São os mesmos números usados nas etapas acima.</p>
+  <div class="scroll"><table>
+    <tr><th>Etapa</th><th>Conta</th><th class="n">Dano</th></tr>
+    <tr><td>1 · Dano base</td><td>arma 400 + Força 20.000 (conta 15.000) ÷ 8</td><td class="n">2.275</td></tr>
+    <tr><td>2 · Skill</td><td>Death Stab × 160%</td><td class="n">3.640</td></tr>
+    <tr><td>3 · Bônus</td><td>× 1,46 (item 10 + ancient 5 + árvore 16 + asa 15) + 130 fixos</td><td class="n">5.444</td></tr>
+    <tr><td>4 · Sorte</td><td>golpe normal (crítico 6.371, excelente 6.592)</td><td class="n">5.444</td></tr>
+    <tr><td>6 · Defesa do DW</td><td>corta 22,5%</td><td class="n">4.218</td></tr>
+    <tr><td>7 · Redução do DW</td><td>35% (asa 15 + itens 15 + árvore 5)</td><td class="n">2.742</td></tr>
+    <tr><td>8 · Fator PvP</td><td>× 100%</td><td class="n"><b>2.742</b></td></tr>
+  </table></div>
+  <div class="card">
+    <p style="margin:0">Se o DW tiver 20.000 de HP e 20.000 de SD, este BK precisa de cerca de <b>12 golpes</b> seguidos acertando, contando os críticos e excelentes na média. Com 2,5 golpes por segundo e 85% de acerto, dá perto de <b>6 segundos</b>. Na calculadora abaixo você muda qualquer número e vê o efeito.</p>
+  </div>
+</section>
+
+<section id="calc">
+  <h2>Calculadora</h2>
+  <p class="sub">Mude os números e veja o golpe andar pelas etapas. Ela usa exatamente as contas desta página.</p>
+  <div class="presets" id="presets"></div>
+  <div class="calc">
+    <div class="cx at"><h3>Quem bate</h3><div id="fa"></div></div>
+    <div class="cx df"><h3>Quem apanha</h3><div id="fd"></div></div>
+  </div>
+  <div class="cx" id="res" aria-live="polite"></div>
+</section>
+
+<section id="hoje">
+  <h2>Diferença para hoje</h2>
+  <div class="scroll"><table>
+    <tr><th style="width:22%">O quê</th><th style="width:39%">Hoje</th><th>Novo</th></tr>
+    <tr><td>Caminho do golpe</td><td>Mais de 15 multiplicações em sequência, e cada classe com uma conta diferente</td><td>8 etapas, a mesma conta para todas as classes</td></tr>
+    <tr><td>Bônus de dano</td><td>Asa, pet, multiplicador de classe e tabelas multiplicam um em cima do outro</td><td>Somam na mesma caixa</td></tr>
+    <tr><td>Defesa</td><td>É subtraída e cortada pela metade no PvP. No exemplo do plano tirava só 14% do golpe</td><td>Corta uma % do golpe, com retorno decrescente</td></tr>
+    <tr><td>Sorte</td><td>Excelente, duplo e triplo juntos chegam a triplicar o golpe</td><td>Excelente ou crítico, nunca os dois. Sem triplo</td></tr>
+    <tr><td>Reset</td><td>Muda de faixa numa tabela e ganha poder que não vem do personagem</td><td>Só dá atributo, em curva suave</td></tr>
+    <tr><td>Balancear</td><td>Cerca de 240 números em tabelas por faixa</td><td>Força de cada skill, fator PvP e os valores das linhas</td></tr>
+  </table></div>
+</section>
+
+<section id="falta">
+  <h2>O que falta decidir</h2>
+  <div class="card">
+    <p><span class="tag t-ab">Aberto</span> <b>Os números de verdade.</b> Divisor do atributo (÷ 8), força de cada skill, o 0,25 da defesa, +20% do excelente e +15% do crítico são pontos de partida. O simulador com as fórmulas de hoje vem antes, para comparar lado a lado.</p>
+    <p><span class="tag t-ab">Aberto</span> <b>Atributos de apoio.</b> Quanto de defesa e velocidade cada ponto de Agilidade dá, quanto de HP por Vitalidade e o peso do Comando.</p>
+    <p><span class="tag t-ab">Aberto</span> <b>Tabela de skills.</b> A força de cada skill de cada classe.</p>
+    <p><span class="tag t-ab">Aberto</span> <b>Asa.</b> Quanto cada asa dá de dano e de redução dentro das caixas. Hoje uma asa 3ª +15 multiplica por 1,69 e corta para 31%; somando, ela precisa de valores novos.</p>
+    <p><span class="tag t-ab">Aberto</span> <b>SD e HP.</b> Hoje 82% do dano vai no SD e 18% no HP. Mantém, ou o SD passa a ser um escudo que acaba primeiro?</p>
+    <p><span class="tag t-ab">Aberto</span> <b>Dano duplo.</b> Fica como chance de dobrar o golpe, ou sai também?</p>
+    <p style="margin-bottom:0"><span class="tag t-ab">Aberto</span> <b>Fator PvP por reset.</b> Um número só, ou uma curva suave conforme o reset de quem luta?</p>
+  </div>
+</section>
+
+<footer>UltimateMU · página de estudo do sistema novo. <a href="plano-pvp-itens.html#dano">Voltar ao plano</a> · <a href="arvore.html">Árvore de habilidades</a></footer>
+</div>
+
+<script>
+(function(){
+  var CAMPOS_A=[
+    ['arma','Dano da arma','',400],
+    ['attr','Atributo principal','Força, Energia ou Agilidade',20000],
+    ['skill','Força da skill (%)','Death Stab 160, Evil Spirit 90',160],
+    ['pct','Soma dos bônus de dano (%)','item + ancient + árvore + asa + pet',46],
+    ['fixo','Bônus fixos de dano','dano de skill, dano em PvP',130],
+    ['crit','Chance de crítico (%)','máximo 50',27],
+    ['critd','Dano crítico fixo','',110],
+    ['exc','Chance de excelente (%)','',17],
+    ['excd','Dano excelente fixo','',59],
+    ['duplo','Chance de dano duplo (%)','',9],
+    ['ign','Chance de ignorar defesa (%)','',10],
+    ['acerto','Acerto em PvP','',0],
+    ['vel','Golpes por segundo','',2.5]
+  ];
+  var CAMPOS_D=[
+    ['defp','Bônus de defesa (%)','',12],
+    ['deff','Defesa fixa extra','defesa em PvP e afins',71],
+    ['red','Redução de dano somada (%)','asa + itens + árvore, máximo 75',35],
+    ['txdef','Taxa de defesa','',0],
+    ['hp','HP','',20000],
+    ['sd','SD','',20000],
+    ['pvp','Fator PvP (%)','',100]
+  ];
+  var PRE={
+    'BK atacante × DW':{},
+    'Sem árvore e sem item':{pct:15,fixo:0,crit:12,critd:0,exc:10,excd:0,duplo:4,ign:4,defp:0,deff:0,red:30},
+    'BK atacante × tanque':{defp:12,deff:71,red:41,hp:26000,sd:22000},
+    'DW Evil Spirit × BK':{skill:90,pct:42,fixo:190,crit:20,red:38,hp:24000},
+    'Novato (5.000 de atributo)':{arma:150,attr:5000,pct:10,fixo:0,crit:8,critd:0,exc:5,excd:0,duplo:0,ign:0,defp:0,deff:0,red:15,hp:8000,sd:6000}
+  };
+  var DEF={};
+  function monta(id,campos){
+    var h='';campos.forEach(function(c){DEF[c[0]]=c[3];
+      h+='<div class="f"><label for="i_'+c[0]+'">'+c[1]+(c[2]?'<small>'+c[2]+'</small>':'')+'</label><input id="i_'+c[0]+'" type="number" step="any" value="'+c[3]+'"></div>';});
+    document.getElementById(id).innerHTML=h;
+  }
+  monta('fa',CAMPOS_A);monta('fd',CAMPOS_D);
+  var pb=document.getElementById('presets');
+  Object.keys(PRE).forEach(function(k){var b=document.createElement('button');b.type='button';b.textContent=k;
+    b.onclick=function(){for(var x in DEF)document.getElementById('i_'+x).value=(x in PRE[k])?PRE[k][x]:DEF[x];calc();};pb.appendChild(b);});
+  function v(k){var n=parseFloat(document.getElementById('i_'+k).value);return isFinite(n)?n:0;}
+  function fmt(n){return Math.round(n).toLocaleString('pt-BR');}
+  function lim(n,a,b){return Math.max(a,Math.min(b,n));}
+  function calc(){
+    var attr=Math.max(0,v('attr'));
+    var ef=Math.min(attr,10000)+Math.max(0,Math.min(attr,20000)-10000)*0.5+Math.max(0,attr-20000)*0.25;
+    var base=v('arma')+ef/8;
+    var sk=base*v('skill')/100;
+    var golpe=sk*(1+v('pct')/100)+v('fixo');
+    var crit=lim(v('crit'),0,50)/100, exc=lim(v('exc'),0,100)/100, dup=lim(v('duplo'),0,100)/100, ign=lim(v('ign'),0,100)/100;
+    var gC=golpe*1.15+v('critd'), gE=golpe*1.20+v('excd');
+    var media=exc*gE+(1-exc)*(crit*gC+(1-crit)*golpe);
+    media*=1+dup;
+    var k=0.25*(1+v('defp')/100+v('deff')/1650); if(k<0)k=0; var corte=k/(1+k);
+    var red=lim(v('red'),0,75)/100, pvp=Math.max(0,v('pvp'))/100;
+    var fim=function(g,ignora){return g*(ignora?1:(1-corte))*(1-red)*pvp;};
+    var normalFinal=fim(golpe,false);
+    var mediaFinal=media*((1-ign)*(1-corte)+ign)*(1-red)*pvp;
+    var acerto=lim(0.85+(v('acerto')-v('txdef'))*0.0015,0.6,0.97);
+    var pool=Math.max(1,v('hp')+v('sd'));
+    var golpes=mediaFinal>0?pool/mediaFinal:Infinity;
+    var seg=mediaFinal>0&&v('vel')>0?pool/(mediaFinal*acerto*v('vel')):Infinity;
+    var maior=fim(gE*2,true);
+    var linhas=[
+      ['1 · Dano base','arma '+fmt(v('arma'))+' + atributo '+fmt(attr)+' (conta '+fmt(ef)+') ÷ 8',base],
+      ['2 · Skill','× '+v('skill')+'%',sk],
+      ['3 · Bônus','× '+(1+v('pct')/100).toFixed(2).replace('.',',')+' + '+fmt(v('fixo'))+' fixos',golpe],
+      ['6 · Defesa do alvo','corta '+(corte*100).toFixed(1).replace('.',',')+'%',golpe*(1-corte)],
+      ['7 · Redução do alvo','corta '+Math.round(red*100)+'%',golpe*(1-corte)*(1-red)],
+      ['8 · Fator PvP','× '+Math.round(pvp*100)+'% · golpe normal',normalFinal]
+    ];
+    var mx=Math.max.apply(null,linhas.map(function(l){return l[2];}))||1;
+    var h='<h3 style="margin:0 0 6px">O golpe normal, etapa por etapa</h3>';
+    linhas.forEach(function(l){h+='<div class="linha"><div class="d">'+l[0]+' <small>· '+l[1]+'</small></div><div class="v">'+fmt(l[2])+'</div><div class="barra"><i style="width:'+Math.max(1,l[2]/mx*100)+'%"></i></div></div>';});
+    h+='<div class="tot">'
+      +'<div><b>'+fmt(normalFinal)+'</b><span>golpe normal</span></div>'
+      +'<div><b>'+fmt(fim(gC,false))+'</b><span>golpe crítico</span></div>'
+      +'<div><b>'+fmt(fim(gE,false))+'</b><span>golpe excelente</span></div>'
+      +'<div><b>'+fmt(maior)+'</b><span>maior golpe possível<br>(excelente, duplo, ignorando defesa)</span></div>'
+      +'<div><b>'+fmt(mediaFinal)+'</b><span>média por golpe<br>(com a sorte na conta)</span></div>'
+      +'<div><b>'+Math.round(acerto*100)+'%</b><span>chance de acertar</span></div>'
+      +'<div><b>'+(isFinite(golpes)?Math.ceil(golpes):'—')+'</b><span>golpes para zerar HP + SD</span></div>'
+      +'<div><b>'+(isFinite(seg)?seg.toFixed(1).replace('.',',')+' s':'—')+'</b><span>tempo para matar</span></div>'
+      +'</div>'
+      +'<p style="color:var(--mut);font-size:.86em;margin:12px 0 0">O maior golpe tira '+(maior/pool*100).toFixed(1).replace('.',',')+'% do HP + SD do alvo. A conta não inclui recuperação de vida, poções nem efeitos com condição.</p>';
+    document.getElementById('res').innerHTML=h;
+  }
+  document.querySelectorAll('#fa input,#fd input').forEach(function(i){i.addEventListener('input',calc);});
+  calc();
+})();
+</script>
+</body>
+</html>
