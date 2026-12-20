@@ -676,20 +676,20 @@ footer.final{background:var(--card)}
     <tr class="r-muda"><td>A linha "+4 até +28"</td><td>Linha azul separada</td><td class="muda">Continua existindo, mas como <b>uma das opções excellent que podem ser sorteadas</b> (ex.: <span class="k1">Defesa adicional +24</span> <span class="fx">(12 a 28)</span>)</td></tr>
   </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
 
-  <h3>A Chaos Machine e o adicional <span class="tag t-sug">sugestão</span></h3>
-  <p style="color:#c9d2df">Várias receitas pedem um item com <b>adicional</b> (o "+4 ou mais" na linha azul). Como no excellent o adicional deixa de ser uma linha fixa, cada receita precisa de uma regra. Estas são as receitas do nosso servidor que pedem o adicional (tirado do código da Chaos Machine):</p>
+  <h3>A Chaos Machine e o adicional <span class="tag t-ok">Combinado</span></h3>
+  <p style="color:#c9d2df">Várias receitas pedem um item com <b>adicional</b> (o "+4 ou mais" na linha azul). Como no excellent o adicional deixa de ser uma linha fixa, cada receita precisa de uma regra. <b>Conferido no código:</b> todas pedem só o primeiro degrau do adicional (<b>+4</b>, uma Life que deu certo); nenhuma pede +8 ou mais. <b>Regra nova:</b> no item comum continua igual; no excellent e no ancient, no lugar do adicional a receita pede <b>pelo menos 1 afixo qualquer</b> (prefixo ou sufixo, tanto faz). Estas são as receitas do nosso servidor que pedem o adicional (tirado do código da Chaos Machine):</p>
   <div class="scroll"><table class="tb cmp">
     <tr><th style="width:20%">Receita</th><th style="width:36%">Hoje</th><th>Novo</th></tr>
-    <tr class="r-muda"><td><b>Chaos Weapon</b></td><td>Item +4 ou mais com adicional, + Chaos + zen. Chance 60%</td><td class="muda">Comum: igual a hoje. Excellent ou ancient: basta o +4, <b>não pede afixo</b></td></tr>
+    <tr class="r-muda"><td><b>Chaos Weapon</b></td><td>Item +4 ou mais com adicional, + Chaos + zen. Chance 60%</td><td class="muda">Comum: igual a hoje (adicional +4). Excellent ou ancient: +4 e <b>pelo menos 1 afixo qualquer</b></td></tr>
     <tr class="r-muda"><td><b>Asa 1</b></td><td>Chaos Weapon +4 ou mais com adicional. Chance 60%</td><td class="muda">Igual a hoje: o Chaos Weapon é item comum e continua com adicional</td></tr>
     <tr class="r-igual"><td><b>Asa 2</b></td><td>Asa 1 + item excellent +4 ou mais. Chance 50%</td><td class="igual">= Igual (qualquer excellent +4, os afixos não importam)</td></tr>
-    <tr class="r-muda"><td><b>Feather of Condor</b></td><td>Asa 2 +9 com adicional + item ancient +7 com adicional. Chance própria</td><td class="muda">Asa: igual a hoje. Ancient: basta o +7, <b>não pede afixo</b></td></tr>
-    <tr class="r-muda"><td><b>Asa 3</b></td><td>Condor + Flame + item excellent +9 com adicional. Chance 40%</td><td class="muda">Excellent: basta o +9, <b>não pede afixo</b></td></tr>
-    <tr class="r-muda"><td><b>Horn of Fenrir (melhorar)</b></td><td>Arma ou armadura +4 com adicional. Chance 30%</td><td class="muda">Comum: igual a hoje. Excellent ou ancient: basta o +4</td></tr>
-    <tr class="r-muda"><td><b>Item 380</b></td><td>Item +4 com adicional. Chance 40%</td><td class="muda">Depende do que for decidido para o 380 (Parte 5)</td></tr>
+    <tr class="r-muda"><td><b>Feather of Condor</b></td><td>Asa 2 +9 com adicional + item ancient +7 com adicional. Chance própria</td><td class="muda">Asa: igual a hoje. Ancient: +7 e <b>pelo menos 1 afixo qualquer</b></td></tr>
+    <tr class="r-muda"><td><b>Asa 3</b></td><td>Condor + Flame + item excellent +9 com adicional. Chance 40%</td><td class="muda">Excellent: +9 e <b>pelo menos 1 afixo qualquer</b></td></tr>
+    <tr class="r-muda"><td><b>Horn of Fenrir (melhorar)</b></td><td>Arma ou armadura +4 com adicional. Chance 30%</td><td class="muda">Comum: igual a hoje (adicional +4). Excellent ou ancient: +4 e <b>pelo menos 1 afixo qualquer</b></td></tr>
+    <tr class="r-muda"><td><b>Item 380</b></td><td>Item +4 com adicional. Chance 40%</td><td class="muda">Mesma regra: comum com adicional +4; excellent ou ancient com pelo menos 1 afixo qualquer</td></tr>
   </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
   <div class="grid g2" style="margin-top:12px">
-    <div class="card"><h4>✅ Por que não quebra</h4><p>A chance dessas receitas é <b>fixa no arquivo de configuração</b> (60%, 50%, 40%, 30%...), e não depende do valor do item. Então um item com mais afixos <b>não aumenta a chance</b>. Regra do novo sistema: <b>receita nunca lê afixo</b>. Ela olha só o nível, o tipo do item e o adicional do comum.</p></div>
+    <div class="card"><h4>✅ Por que não quebra</h4><p>A chance dessas receitas é <b>fixa no arquivo de configuração</b> (60%, 50%, 40%, 30%...), e não depende do valor do item. Então um item com mais afixos <b>não aumenta a chance</b>. Regra do novo sistema: a receita <b>só confere se o item tem pelo menos 1 afixo</b>. Não olha qual é nem o valor. No comum ela olha o adicional, como hoje.</p></div>
     <div class="card"><h4>⚠️ Dois cuidados</h4><p><b>1.</b> O servidor tem um modo em que a chance sai do <b>preço do item</b>. Hoje está desligado. Se um dia ligarem, um item com 6 afixos daria 100%. Proposta: o preço dos afixos não entra nessa conta.<br><b>2.</b> O jogador pode colocar um excellent bom numa receita e perder o item. Proposta: a Chaos Machine <b>avisa</b> quando um item com afixos vai ser usado.</p></div>
   </div>
   <p style="color:var(--mut);font-size:.88em;margin-top:8px">Os itens que <b>saem</b> da Chaos Machine (Chaos Weapon, asas, capas) continuam vindo com o adicional sorteado, como hoje. As asas têm a lista de opções delas (Parte 3).</p>
@@ -792,7 +792,7 @@ footer.final{background:var(--card)}
         <div><span class="i">👢</span><b>Bota</b><span>Agilidade +10 · Taxa de defesa +5%</span></div>
       </div>Usando as 5, o boneco ganha <b>Força +20, Agilidade +10, Vitalidade +10 e Energia +10</b>, mais os bônus pequenos e o <b>bônus do set completo</b>.</td></tr>
     <tr class="r-muda"><td>Ancient + excellent</td><td>Não vêm juntos</td><td class="muda"><span class="tag t-ok">Combinado</span> <b>Juntos</b> no mesmo item</td></tr>
-    <tr class="r-muda"><td>Drop</td><td><b>Quase não cai:</b> só de monstro num mapa (0,5%) e em bags de evento</td><td class="muda"><span class="tag t-sug">Sugestão</span> Mais fácil de conseguir: ajustar o drop e a Jewel of Ancient</td></tr>
+    <tr class="r-muda"><td>Drop</td><td><b>Quase não cai:</b> só de monstro num mapa (0,5%) e em bags de evento</td><td class="muda"><span class="tag t-sug">Sugestão</span> Mais fácil de conseguir: ajustar o drop. Nenhuma joia muda a base do item (comum, excellent ou ancient)</td></tr>
   </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
 
   <h3>A descrição do item ancient: hoje e no modelo novo</h3>
@@ -869,7 +869,7 @@ footer.final{background:var(--card)}
   <div class="card">
     <div class="st"><span class="tag t-ok">Combinado</span><div>Muitas armaduras não têm ancient hoje. Eu crio <b>todos os sets que faltam</b> (nome no estilo MU, linhas e bônus) e a gente aprova juntos.</div></div>
     <div class="st"><span class="tag t-ab">Falta decidir</span><div>Nas armaduras que hoje têm dois sets, <b>qual nome fica</b> (Hyon ou Vicious, por exemplo)? Eu mando a lista completa para escolher.</div></div>
-    <div class="st"><span class="tag t-sug">Sugestão</span><div><b>Ancient mais fácil de conseguir:</b> hoje ele quase não cai. Com poucos jogadores, o drop e a Jewel of Ancient precisam de ajuste.</div></div>
+    <div class="st"><span class="tag t-sug">Sugestão</span><div><b>Ancient mais fácil de conseguir:</b> hoje ele quase não cai. Com poucos jogadores, o drop precisa de ajuste. Não existe joia que transforme o item em ancient.</div></div>
   </div>
   <div class="dica"><b>Já existe um modelo pronto:</b> os 11 sets <b>[Lucky]</b> do jogo (Moros, Hegaton, Taros...) já são quase todos "a armadura inteira". A regra nova só aplica isso a todos.</div>
   <div class="opiniao" data-sec="ancient"></div>
@@ -1144,7 +1144,7 @@ footer.final{background:var(--card)}
  <div class="ns2-f"><i>✨ Set completo (5 peças)</i>Dano com arma de 2 mãos +8% · Dano duplo +4% · Ignorar defesa +2%</div>
  </div>
 <div class="ns2 novo"><div class="ns2-h"><b>Valor</b><span>Light Plate · DL · nível 50 · meio</span><span class="ns2-n">set novo</span></div>
- <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">Light Plate Mask</span><span class="pl">Comando +10 · Comando +10</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">Light Plate Armor</span><span class="pl">Vitalidade +10 · Defesa +5%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">Light Plate Pants</span><span class="pl">Força +10 · HP máx +3%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">Light Plate Gloves</span><span class="pl">Força +10 · Dano de skill +10</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">Light Plate Boots</span><span class="pl">Agilidade +10 · Taxa de defesa +5%</span></div></div>
+ <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">Light Plate Mask</span><span class="pl">Comando +10 · SD máx +5%</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">Light Plate Armor</span><span class="pl">Vitalidade +10 · Defesa +5%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">Light Plate Pants</span><span class="pl">Força +10 · HP máx +3%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">Light Plate Gloves</span><span class="pl">Força +10 · Dano de skill +10</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">Light Plate Boots</span><span class="pl">Agilidade +10 · Taxa de defesa +5%</span></div></div>
  <div class="ns2-f"><i>✨ Set completo (5 peças)</i>Comando +25 · Defesa +6% · HP máx +4%</div>
  </div>
 <div class="ns2"><div class="ns2-h"><b>Anubis</b><span>Legendary · DW · nível 53 · meio</span></div>
@@ -1172,7 +1172,7 @@ footer.final{background:var(--card)}
  <div class="ns2-f"><i>✨ Set completo (5 peças)</i>HP máx +6% · Energia +20 · Defesa +6%</div>
  </div>
 <div class="ns2"><div class="ns2-h"><b>Broy</b><span>Adamantine · DL · nível 70 · meio</span></div>
- <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">AdamantineMask<span class="nw">entrou</span></span><span class="pl">Comando +10 · Comando +10</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">AdamantineArmor<span class="nw">entrou</span></span><span class="pl">Vitalidade +10 · Defesa +5%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">AdamantinePants</span><span class="pl">Força +10 · HP máx +3%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">AdamantineGloves</span><span class="pl">Força +10 · Dano de skill +10</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">AdamantineBoots</span><span class="pl">Agilidade +10 · Taxa de defesa +5%</span></div></div>
+ <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">AdamantineMask<span class="nw">entrou</span></span><span class="pl">Comando +10 · SD máx +5%</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">AdamantineArmor<span class="nw">entrou</span></span><span class="pl">Vitalidade +10 · Defesa +5%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">AdamantinePants</span><span class="pl">Força +10 · HP máx +3%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">AdamantineGloves</span><span class="pl">Força +10 · Dano de skill +10</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">AdamantineBoots</span><span class="pl">Agilidade +10 · Taxa de defesa +5%</span></div></div>
  <div class="ns2-f"><i>✨ Set completo (5 peças)</i>Comando +30 · Dano de skill +20 · Ignorar defesa +3%</div>
  <div class="ns2-o">Saíram do set e viram ressonantes: Pendant of Ice</div></div>
 <div class="ns2"><div class="ns2-h"><b>Gaion</b><span>Storm Crow · MG · nível 74 · meio</span></div>
@@ -1196,7 +1196,7 @@ footer.final{background:var(--card)}
  <div class="ns2-f"><i>✨ Set completo (5 peças)</i>HP máx +6% · Defesa +8% · Energia +20</div>
  </div>
 <div class="ns2 novo"><div class="ns2-h"><b>Baron</b><span>Dark Steel · DL · nível 92 · meio</span><span class="ns2-n">set novo</span></div>
- <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">Dark Steel Mask</span><span class="pl">Comando +10 · Comando +10</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">Dark Steel Armor</span><span class="pl">Vitalidade +10 · Defesa +5%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">Dark Steel Pants</span><span class="pl">Força +10 · HP máx +3%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">Dark Steel Gloves</span><span class="pl">Força +10 · Dano de skill +10</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">Dark Steel Boots</span><span class="pl">Agilidade +10 · Taxa de defesa +5%</span></div></div>
+ <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">Dark Steel Mask</span><span class="pl">Comando +10 · SD máx +5%</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">Dark Steel Armor</span><span class="pl">Vitalidade +10 · Defesa +5%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">Dark Steel Pants</span><span class="pl">Força +10 · HP máx +3%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">Dark Steel Gloves</span><span class="pl">Força +10 · Dano de skill +10</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">Dark Steel Boots</span><span class="pl">Agilidade +10 · Taxa de defesa +5%</span></div></div>
  <div class="ns2-f"><i>✨ Set completo (5 peças)</i>Comando +35 · Dano físico +8% · Dano de skill +20</div>
  </div>
 <div class="ns2 novo"><div class="ns2-h"><b>Blaze</b><span>Dark Phoenix · BK · nível 96 · meio</span><span class="ns2-n">set novo</span></div>
@@ -1216,11 +1216,11 @@ footer.final{background:var(--card)}
  <div class="ns2-f"><i>✨ Set completo (4 peças)</i>Dano físico +8% · Dano mágico +8% · Vitalidade +25</div>
  </div>
 <div class="ns2 novo"><div class="ns2-h"><b>Regal</b><span>Glorious · DL · nível 101 · fim de jogo</span><span class="ns2-n">set novo</span></div>
- <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">Glorious Mask</span><span class="pl">Comando +15 · Comando +15</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">Glorious Armor</span><span class="pl">Vitalidade +15 · Defesa +7%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">Glorious Pants</span><span class="pl">Força +15 · HP máx +4%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">Glorious Gloves</span><span class="pl">Força +15 · Dano de skill +15</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">Glorious Boots</span><span class="pl">Agilidade +15 · Taxa de defesa +7%</span></div></div>
+ <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">Glorious Mask</span><span class="pl">Comando +15 · SD máx +7%</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">Glorious Armor</span><span class="pl">Vitalidade +15 · Defesa +7%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">Glorious Pants</span><span class="pl">Força +15 · HP máx +4%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">Glorious Gloves</span><span class="pl">Força +15 · Dano de skill +15</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">Glorious Boots</span><span class="pl">Agilidade +15 · Taxa de defesa +7%</span></div></div>
  <div class="ns2-f"><i>✨ Set completo (5 peças)</i>Comando +40 · Defesa +8% · Dano de skill +30</div>
  </div>
 <div class="ns2 novo"><div class="ns2-h"><b>Raze</b><span>Dark Master · DL · nível 110 · fim de jogo</span><span class="ns2-n">set novo</span></div>
- <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">Dark Master Mask</span><span class="pl">Comando +15 · Comando +15</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">Dark Master Armor</span><span class="pl">Vitalidade +15 · Defesa +7%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">Dark Master Pants</span><span class="pl">Força +15 · HP máx +4%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">Dark Master Gloves</span><span class="pl">Força +15 · Dano de skill +15</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">Dark Master Boots</span><span class="pl">Agilidade +15 · Taxa de defesa +7%</span></div></div>
+ <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">Dark Master Mask</span><span class="pl">Comando +15 · SD máx +7%</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">Dark Master Armor</span><span class="pl">Vitalidade +15 · Defesa +7%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">Dark Master Pants</span><span class="pl">Força +15 · HP máx +4%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">Dark Master Gloves</span><span class="pl">Força +15 · Dano de skill +15</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">Dark Master Boots</span><span class="pl">Agilidade +15 · Taxa de defesa +7%</span></div></div>
  <div class="ns2-f"><i>✨ Set completo (5 peças)</i>Comando +40 · Chance de crítico +5% · Dano crítico +30</div>
  </div>
 <div class="ns2 novo"><div class="ns2-h"><b>Titan</b><span>Great Dragon · BK · nível 113 · fim de jogo</span><span class="ns2-n">set novo</span></div>
@@ -1256,7 +1256,7 @@ footer.final{background:var(--card)}
  <div class="ns2-f"><i>✨ Set completo (4 peças)</i>Dano de skill +40 · Dano mágico +8% · Dano físico +8%</div>
  </div>
 <div class="ns2 novo"><div class="ns2-h"><b>Zenith</b><span>Sunlight · DL · nível 140 · fim de jogo</span><span class="ns2-n">set novo</span></div>
- <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">Sunlight Mask</span><span class="pl">Comando +15 · Comando +15</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">Sunlight Armor</span><span class="pl">Vitalidade +15 · Defesa +7%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">Sunlight Pants</span><span class="pl">Força +15 · HP máx +4%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">Sunlight Gloves</span><span class="pl">Força +15 · Dano de skill +15</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">Sunlight Boots</span><span class="pl">Agilidade +15 · Taxa de defesa +7%</span></div></div>
+ <div class="ns2-b"><div class="ns2-r"><span class="ic">⛑️</span><span class="pn">Sunlight Mask</span><span class="pl">Comando +15 · SD máx +7%</span></div><div class="ns2-r"><span class="ic">🥋</span><span class="pn">Sunlight Armor</span><span class="pl">Vitalidade +15 · Defesa +7%</span></div><div class="ns2-r"><span class="ic">👖</span><span class="pn">Sunlight Pants</span><span class="pl">Força +15 · HP máx +4%</span></div><div class="ns2-r"><span class="ic">🧤</span><span class="pn">Sunlight Gloves</span><span class="pl">Força +15 · Dano de skill +15</span></div><div class="ns2-r"><span class="ic">🥾</span><span class="pn">Sunlight Boots</span><span class="pl">Agilidade +15 · Taxa de defesa +7%</span></div></div>
  <div class="ns2-f"><i>✨ Set completo (5 peças)</i>Comando +50 · Chance de crítico +6% · Dano de skill +35</div>
  </div>
 <div class="ns2 novo"><div class="ns2-h"><b>Eternal</b><span>Kane · todas as classes · nível 200 · fim de jogo</span><span class="ns2-n">set novo</span></div>
@@ -1550,7 +1550,7 @@ footer.final{background:var(--card)}
   <div class="scroll"><table class="tb">
     <tr><th style="width:36%">O que pode sair <span class="tag t-ok">Combinado</span></th><th style="width:16%">Chance (exemplo)</th><th>Na prática</th></tr>
     <tr><td>Só trava</td><td>50%</td><td>Fica como está, para sempre</td></tr>
-    <tr><td>Uma linha passa um pouco do máximo</td><td>30%</td><td>Ex.: HP máx que ia até 6% vira 7%. Nenhuma joia consegue isso</td></tr>
+    <tr><td>Uma linha passa do máximo</td><td>30%</td><td>O valor novo é <b>sorteado entre o máximo e o dobro do máximo</b>. Ex.: HP máx que ia até 6% pode ficar de 7% a 12%. Nenhuma joia consegue isso</td></tr>
     <tr><td>Ganha uma <b style="color:#ff6b6b">linha corrompida</b></td><td>20%</td><td>Uma opção que <b>só existe em item corrompido</b> (lista abaixo). Ela fica numa faixa vermelha própria e <b>não ocupa vaga</b> de prefixo nem de sufixo</td></tr>
   </table></div>
   <div class="dica"><b>Fraturado x corrompido:</b> os dois travam o item para sempre. O <b>fraturado</b> acontece sozinho e não dá nada; o <b>corrompido</b> é escolha do jogador e pode dar prêmio. <span class="tag t-ok">Combinado</span> <b>O item nunca piora</b> ao corromper. <span class="tag t-sug">Sugestão</span> A <b>Harmony continua funcionando</b> nos dois (ela não gasta alteração), inclusive na linha corrompida.</div>
@@ -2358,7 +2358,6 @@ const PERGUNTAS=[
   {id:"chlife",t:"Chances da Life para cada opção nova (80, 75, 70, 65, 60 e 50%, ajustáveis)",e:"",o:["Estão boas ★","Mais fácil","Mais difícil"]},
   {id:"add",t:"Opção adicional (+4 a +28)",e:"",o:["No comum continua como hoje; no excellent e ancient vira uma das opções sorteadas ★","Continua como hoje em todo item"]},
   {id:"lifecomum",t:"Life no item comum (sobe o adicional) gasta alteração?",e:"Se não gastar, o item comum não precisa de pedrinhas.",o:["Não gasta: comum não tem pedrinhas ★","Gasta 1 por Life"]},
-  {id:"recexc",t:"Receitas que pedem adicional, quando o item é excellent ou ancient",e:"",o:["Pedem só o nível ★","Pedem o afixo de adicional"]},
   {id:"refino",t:"Refining Stones no sistema novo",e:"",o:["Aumentam a chance da Harmony e da Life (Lower +10%, Higher +20%) ★","Saem"]},
   {id:"aneisatr",t:"Força, Agilidade, Vitalidade e Energia como opção de anel",e:"Já funcionam no jogo hoje (o ancient dá +5/+10).",o:["Entram ★","Não entram"]},
   {id:"chharm",t:"Chance da Harmony",e:"Fica em arquivo de configuração; dá para mudar depois.",o:["Alta, uns 90% ★","Média, uns 70%","100%"]},
