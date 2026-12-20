@@ -546,7 +546,7 @@ footer.final{background:var(--card)}
 
   <h4 class="gh">Os tipos de item</h4>
   <div class="gtypes">
-    <a class="gty" href="#g-comum"><b>⚪ Comum</b><span>Item sem afixos: a base, o implícito, o nível e o <b>adicional</b> antigo (+4 até +28), que a Life sobe como hoje. É o item das receitas da Chaos Machine.</span></a>
+    <a class="gty" href="#g-comum"><b>⚪ Comum</b><span>Item sem afixos: a base, o implícito, o nível e a linha de <b>adicional</b> antiga, que a Life coloca uma vez só. Depois só a Harmony sobe. É o item das receitas da Chaos Machine.</span></a>
     <a class="gty" href="#g-exc"><b>🟢 Excellent</b><span>Tem afixos (prefixos e sufixos) sorteados. É o item principal do jogo.</span></a>
     <a class="gty" href="#g-anc"><b>🔷 Ancient</b><span>Peça de um set. Cada peça tem uma linha própria, e as 5 peças juntas dão um bônus forte. Também pode ter afixos.</span></a>
     <a class="gty" href="#unicos"><b>✦ Único</b><span>Um comum, excellent ou ancient que ganha <b>uma linha única</b> a mais, travada, voltada ao PvP.</span></a>
@@ -655,13 +655,13 @@ footer.final{background:var(--card)}
     <tr class="r-igual"><td><b>Bless</b></td><td>+1 até +6, sempre funciona</td><td class="igual">= Igual</td></tr>
     <tr class="r-igual"><td><b>Soul</b></td><td>+7 até +9. Chance de 50% (75% com Luck). Se falhar do +7 para cima, o item <b>volta a +0</b>; abaixo disso perde 1 nível</td><td class="igual">= Igual</td></tr>
     <tr class="r-igual"><td><b>Chaos Machine</b></td><td>+10/+11/+12/+13 com 70/65/55/45% (VIP 80/75/65/55%), +20% com Luck. Se falhar, o item é destruído (salvo com Chaos Amulet)</td><td class="igual">= Igual</td></tr>
-    <tr class="r-muda"><td><b>Life</b></td><td>Sobe a linha azul "adicional" de +4 em +4, até +28. Chance de 60%; se falhar, a linha desce um degrau</td><td class="muda"><b>No comum: igual a hoje.</b> No excellent e no ancient: adiciona uma <b>opção nova</b>, sorteada; se falhar, só a joia se perde (explicação logo abaixo)</td></tr>
+    <tr class="r-muda"><td><b>Life</b></td><td>Sobe a linha azul "adicional" de +4 em +4, até +28. Chance de 60%; se falhar, a linha desce um degrau</td><td class="muda"><b>No comum:</b> coloca a linha de adicional <b>uma vez só</b>; não sobe nada. No excellent e no ancient: adiciona uma <b>opção nova</b>, sorteada; se falhar, só a joia se perde (explicação logo abaixo)</td></tr>
   </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
 
   <h3>A Life, explicada com exemplo</h3>
   <p style="color:#c9d2df">Hoje todo item tem uma linha azul chamada <b>opção adicional</b>: "Dano adicional" na arma, "Defesa adicional" na armadura, "Recuperação automática de HP" no anel. A Life sobe essa linha. No novo, <b>a Life depende do tipo do item</b>:</p>
   <div class="grid g2">
-    <div class="card" style="border-left:4px solid #8a929e"><h4>⚪ No item comum: igual a hoje</h4><p>A Life <b>sobe o adicional</b> de +4 em +4 até +28, com 60%, e se falhar desce um degrau. É a única linha do item comum, e é ela que as <b>receitas da Chaos Machine</b> pedem (veja logo abaixo).</p></div>
+    <div class="card" style="border-left:4px solid #8a929e"><h4>⚪ No item comum: coloca o adicional, uma vez só</h4><p>Se o item ainda não tem a linha de adicional, a Life <b>coloca essa linha</b> (a única que um comum pode ter). Se o item já tem, a Life <b>nem entra</b>. A Life <b>não sobe nada</b>: quem sobe o valor é só a <b>Harmony</b>. É essa linha que as <b>receitas da Chaos Machine</b> pedem (veja logo abaixo).</p></div>
     <div class="card" style="border-left:4px solid #4fd18b"><h4>🟢 No excellent e no ancient: adiciona afixo</h4><p>A Life <b>adiciona uma opção nova</b>, sorteada, como prefixo ou sufixo. O adicional antigo vira uma das opções que podem sair. A tabela abaixo mostra a diferença.</p></div>
   </div>
   <div class="scroll"><table class="tb cmp">
@@ -677,7 +677,7 @@ footer.final{background:var(--card)}
   </table></div><div class="leg-cmp"><span><i></i>Verde = o que muda no novo</span></div>
 
   <h3>A Chaos Machine e o adicional <span class="tag t-ok">Combinado</span></h3>
-  <p style="color:#c9d2df">Várias receitas pedem um item com <b>adicional</b> (o "+4 ou mais" na linha azul). Como no excellent o adicional deixa de ser uma linha fixa, cada receita precisa de uma regra. <b>Conferido no código:</b> todas pedem só o primeiro degrau do adicional (<b>+4</b>, uma Life que deu certo); nenhuma pede +8 ou mais. <b>Regra nova:</b> no item comum continua igual; no excellent e no ancient, no lugar do adicional a receita pede <b>pelo menos 1 afixo qualquer</b> (prefixo ou sufixo, tanto faz). Estas são as receitas do nosso servidor que pedem o adicional (tirado do código da Chaos Machine):</p>
+  <p style="color:#c9d2df">Várias receitas pedem um item com <b>adicional</b> (o "+4 ou mais" na linha azul). Como no excellent o adicional deixa de ser uma linha fixa, cada receita precisa de uma regra. <b>Conferido no código:</b> todas pedem só o primeiro degrau do adicional (<b>+4</b>, a linha que a Life coloca); nenhuma pede +8 ou mais. <b>Regra nova:</b> no item comum continua igual; no excellent e no ancient, no lugar do adicional a receita pede <b>pelo menos 1 afixo qualquer</b> (prefixo ou sufixo, tanto faz). Estas são as receitas do nosso servidor que pedem o adicional (tirado do código da Chaos Machine):</p>
   <div class="scroll"><table class="tb cmp">
     <tr><th style="width:20%">Receita</th><th style="width:36%">Hoje</th><th>Novo</th></tr>
     <tr class="r-muda"><td><b>Chaos Weapon</b></td><td>Item +4 ou mais com adicional, + Chaos + zen. Chance 60%</td><td class="muda">Comum: igual a hoje (adicional +4). Excellent ou ancient: +4 e <b>pelo menos 1 afixo qualquer</b></td></tr>
@@ -1319,7 +1319,7 @@ footer.final{background:var(--card)}
   </div></div>
 
   <div class="jwg jg-muda"><div class="jwg-t" style="color:#e6c86e">Mudam de função</div><div class="jwl">
-    <div class="jw"><div class="jw-h"><span class="jw-i">➕</span><b>Jewel of Life</b></div><p><b>No comum:</b> sobe o adicional de +4 em +4 até +28, igual a hoje. <b>No excellent e no ancient:</b> adiciona uma opção nova, sorteada (prefixo ou sufixo), com chance de 80% a 50%. Se falhar, só a joia se perde. Gasta 1 alteração.</p><p class="jw-a"><b>Antes:</b> Subia a linha azul "adicional" de +4 em +4 até +28; se falhava, a linha descia.</p></div>
+    <div class="jw"><div class="jw-h"><span class="jw-i">➕</span><b>Jewel of Life</b></div><p><b>No comum:</b> coloca a linha de adicional uma vez só, se o item ainda não tiver; não sobe nada (quem sobe é a Harmony). <b>No excellent e no ancient:</b> adiciona uma opção nova, sorteada (prefixo ou sufixo), com chance de 80% a 50%. Se falhar, só a joia se perde. Gasta 1 alteração.</p><p class="jw-a"><b>Antes:</b> Subia a linha azul "adicional" de +4 em +4 até +28; se falhava, a linha descia.</p></div>
     <div class="jw"><div class="jw-h"><span class="jw-i">⬆️</span><b>Jewel of Harmony</b></div><p><b>Sobe um degrau numa linha sorteada</b> do item, até o máximo da faixa. Chance alta (90%). <b>Não gasta alteração.</b></p><p class="jw-a"><b>Antes:</b> Adicionava uma opção de reforço própria (10 tipos na arma, 8 no cajado, 8 na armadura).</p></div>
     <div class="jw"><div class="jw-h"><span class="jw-i">💎</span><b>Refining Stones</b><span class="tag t-sug">sugestão</span></div><p>Usadas junto com a Harmony ou a Life, <b>aumentam a chance</b>: Lower +10%, Higher +20%.</p><p class="jw-a"><b>Antes:</b> Serviam para refinar a opção de Harmony.</p></div>
   </div></div>
@@ -1539,9 +1539,8 @@ footer.final{background:var(--card)}
     <tr><td><b>Comum</b></td><td>1 a 3</td></tr>
     <tr><td><b>Excellent</b></td><td>2 a 5</td></tr>
     <tr><td><b>Ancient</b></td><td>2 a 5</td></tr>
-    <tr><td><b>Drop de boss ou evento</b></td><td>+2 em cima disso</td></tr>
   </table></div>
-  <p style="color:var(--mut);font-size:.9em"><span class="tag t-ok">Combinado</span> O número é <b>sorte do drop</b>: dois Dragon Armor nunca vêm iguais. Excellent e ancient vêm com mais que os comuns. O "+2 de boss" ainda é sugestão.</p>
+  <p style="color:var(--mut);font-size:.9em"><span class="tag t-ok">Combinado</span> O número é <b>sorte do drop</b>: dois Dragon Armor nunca vêm iguais. Excellent e ancient vêm com mais que os comuns.</p>
   <h4 style="margin:16px 0 6px">Quando zera: o item fica fraturado <span class="tag t-ok">Combinado</span></h4>
   <p style="color:#c9d2df">Gastou a última alteração, o item <b>trava do jeito que está</b>: rachaduras e brilho <b>azul-gelo</b> e o selo <b>FRATURADO</b> no tooltip. Não ganha nem perde nada. É o fim normal de um item bem trabalhado.</p>
   <h4 class="split" data-t="🩸 Jewel of Corruption" style="margin:16px 0 6px">🩸 Jewel of Corruption: a aposta <span class="tag t-ok">Combinado</span> <span class="tag t-cfg">⚙️ ajustável</span></h4>
@@ -1605,7 +1604,7 @@ footer.final{background:var(--card)}
     <tr><td><b>Raridade de cada opção</b> no sorteio</td><td>[Lendário] mais rara que [Normal]</td><td>Deixar [Lendário] um pouco mais comum</td></tr>
     <tr><td><b>Drop</b> de excellent e ancient</td><td>Como hoje</td><td>Dobrar o drop de ancient num evento</td></tr>
     <tr><td><b>Tetos</b> (crítico, redução de dano, Resistência elemental)</td><td>50% · 75% · 60%</td><td>Redução de dano no máximo 70%</td></tr>
-    <tr><td><b>Alterações</b> de cada tipo de item e chances da corrupção</td><td>Comum 1–3 · Excellent 2–5 · Ancient 2–5 · boss +2 · Jewel of Corruption 50/30/20%</td><td>Ancient 3–6</td></tr>
+    <tr><td><b>Alterações</b> de cada tipo de item e chances da corrupção</td><td>Comum 1–3 · Excellent 2–5 · Ancient 2–5 · Jewel of Corruption 50/30/20%</td><td>Ancient 3–6</td></tr>
     <tr><td><b>Imunidade</b> depois de congelar ou empurrar</td><td>3 segundos</td><td>2 segundos</td></tr>
     <tr><td><b>Força de cada skill</b> e valor dos nós da árvore</td><td>Saem do simulador</td><td>Death Stab de 160% para 150%</td></tr>
   </table></div>
@@ -2357,7 +2356,7 @@ const PERGUNTAS=[
  ["Itens",[
   {id:"chlife",t:"Chances da Life para cada opção nova (80, 75, 70, 65, 60 e 50%, ajustáveis)",e:"",o:["Estão boas ★","Mais fácil","Mais difícil"]},
   {id:"add",t:"Opção adicional (+4 a +28)",e:"",o:["No comum continua como hoje; no excellent e ancient vira uma das opções sorteadas ★","Continua como hoje em todo item"]},
-  {id:"lifecomum",t:"Life no item comum (sobe o adicional) gasta alteração?",e:"Se não gastar, o item comum não precisa de pedrinhas.",o:["Não gasta: comum não tem pedrinhas ★","Gasta 1 por Life"]},
+  {id:"lifecomum",t:"O item comum tem alterações (losangos)?",e:"No comum a Life só coloca o adicional uma vez, então quase não há o que gastar.",o:["Não tem: comum sem losangos ★","Tem 1 a 3, como combinado antes"]},
   {id:"refino",t:"Refining Stones no sistema novo",e:"",o:["Aumentam a chance da Harmony e da Life (Lower +10%, Higher +20%) ★","Saem"]},
   {id:"aneisatr",t:"Força, Agilidade, Vitalidade e Energia como opção de anel",e:"Já funcionam no jogo hoje (o ancient dá +5/+10).",o:["Entram ★","Não entram"]},
   {id:"chharm",t:"Chance da Harmony",e:"Fica em arquivo de configuração; dá para mudar depois.",o:["Alta, uns 90% ★","Média, uns 70%","100%"]},
