@@ -404,11 +404,15 @@ footer.final{background:var(--card)}
 .ns2-r{display:grid;grid-template-columns:24px 1fr;gap:0 8px;padding:6px 0;border-top:1px solid #23262c}.ns2-r .ic{grid-row:span 2}.ns2-r .pn{font-size:.82em;color:var(--mut)}.ns2-r .pl{font-size:.92em;color:#e3dfd6}.nw{margin-left:6px;font-size:.85em;color:#7ff0b0;font-weight:700}
 .ns2-f{margin-top:8px;background:#1d1a12;border-radius:8px;padding:8px 10px;color:#e8d6a8;font-size:.92em}.ns2-f i{display:block;font-style:normal;color:#d8b36a;font-size:.82em;font-weight:700;margin-bottom:2px}.ns2-o{margin-top:6px;font-size:.8em;color:#9aa6b8}
 @media(max-width:820px){.ns2l{grid-template-columns:1fr}}
-.mt.uni{border-color:#8a6d2a;box-shadow:0 0 0 1px #e8c46a40,0 0 30px #e8c46a22,0 14px 40px #000a}.mt.uni.corr{border-image:linear-gradient(135deg,#e8c46a,#b0303a) 1;box-shadow:0 0 0 1px #e8c46a40,0 0 30px #ff3b3b22,0 14px 40px #000a}
+
 .unitag{display:inline-block;font:700 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#121315;background:#e8c46a;border-radius:4px;padding:3px 7px;margin:2px 0 6px;box-shadow:0 0 10px #e8c46a66}.unitag.cr{background:#c0392b;color:#fff;box-shadow:0 0 10px #ff3b3b55}
 .band.cu{color:#f3d58a;background:linear-gradient(90deg,transparent,#3a2f12,transparent)}.band.cu .lk{font-size:.8em;opacity:.8}.l.cu{color:#f6e7bf;font-weight:600}
 .crc.uq{background:linear-gradient(180deg,#2a2210,#16140f 70px);border-color:#5a4a1d;box-shadow:0 0 22px #e8c46a12}.crc.uq .crc-h b{color:#f0d27a}.crc.uq .crc-o{background:#14120c;border-color:#3a321a;border-left-color:#e8c46a}.crc.uq .crc-o.med{border-left-color:#ffb02e}
 .crc.uq .crc-o .un{display:block;color:#f3d58a;font-weight:800;font-size:.95em;margin-bottom:1px}.crc.uq .crc-o .n{color:#efe6cf;font-weight:500}.crc.uq .crc-o .f{color:#e8d6a8}.crw.nv{background:#1d2a3a;color:#8fc8ff}
+.mtx{overflow-x:auto;padding:0 24px 10px;width:100vw;margin-left:calc(50% - 50vw);box-sizing:border-box}.mtx-g{display:grid;gap:12px;align-items:start;width:max-content;margin:0 auto}.mtx-g .tipbox{margin:0}.mtx-g .mt{width:270px;font-size:.95em}
+.mtx-c{text-align:center;padding:6px 0;position:sticky;top:0}.mtx-c b{display:block;color:var(--txt)}.mtx-c small{color:var(--mut);font-size:.8em}
+.mtx-r{writing-mode:vertical-rl;transform:rotate(180deg);font-weight:800;letter-spacing:.15em;align-self:center;justify-self:center;font-size:1.1em}
+.cortag{display:inline-block;margin:-4px 0 6px;padding:1px 10px;border:1px solid #ff5a5a;border-radius:3px;color:#ffd6d6;background:#3a0f12;font-weight:700;letter-spacing:.08em;text-shadow:0 0 6px #ff3b3b}
 </style>
 </head>
 <body>
@@ -1351,7 +1355,7 @@ footer.final{background:var(--card)}
       <div class="tipcap"><span class="tag t-sug">Novo</span> arma com implícito; ainda pode ser mexida 3 vezes</div>
     </div>
     <div class="tipbox" data-g="fra-arma">
-      <div class="mt fra" style="--acc:#8fc8ff">
+      <div class="mt fra" style="--acc:#E6A23C">
         <div class="dia"></div>
         <div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
         <div class="ic">⚔️</div>
@@ -1903,7 +1907,165 @@ footer.final{background:var(--card)}
   <div class="num">GALERIA</div>
   <h2>Todos os tipos de item</h2>
   <p class="lead">Os tooltips do modelo novo num lugar só, do mais simples ao mais raro. Os números são só exemplo.</p>
-  <div class="cxnav"><a href="#g-comum">⚪ Comum</a><a href="#g-exc">🟢 Excellent</a><a href="#g-anc">🔷 Ancient</a><a href="#g-fra">⚫ Fraturado</a><a href="#g-cor">🔴 Corrompido</a><a href="#g-uni">🟠 Único</a><a href="#g-hoje">📜 Como é hoje</a></div>
+  <div class="cxnav"><a href="#g-mat">🧭 Todos os estados</a><a href="#g-comum">⚪ Comum</a><a href="#g-exc">🟢 Excellent</a><a href="#g-anc">🔷 Ancient</a><a href="#g-fra">⚫ Fraturado</a><a href="#g-cor">🔴 Corrompido</a><a href="#g-uni">🟠 Único</a><a href="#g-hoje">📜 Como é hoje</a></div>
+  <h3 class="gtit"><span id="g-mat"></span>🧭 Todos os estados, lado a lado</h3>
+  <p style="color:var(--mut);font-size:.9em;margin-top:-4px">Cada linha é o mesmo item em um rank. Cada coluna é um estado. Arraste para o lado para ver todos.</p>
+  <div class="grid g3" style="margin:8px 0 12px">
+    <div class="card"><h4>🎨 O rank manda no topo</h4><p>A cor do rank fica <b>sempre</b> no brilho do topo, no losango e no "RANK". Nenhum estado muda isso.</p></div>
+    <div class="card"><h4>🧊 Fraturado ou 🩸 corrompido, nunca os dois</h4><p>Os dois travam o item. <b>Fraturado</b>: borda e rachaduras de gelo. <b>Corrompido</b>: borda e brilho vermelhos, sempre, mesmo que tenha zerado as alterações.</p></div>
+    <div class="card"><h4>★ Único não tem cor própria</h4><p>O único não muda a borda. Ele só ganha o <b>selo ★ Único</b> e o <b>bloco da linha única</b>. Por isso pode ser também fraturado ou corrompido.</p></div>
+  </div>
+  <div class="mtx"><div class="mtx-g" style="grid-template-columns:50px repeat(6,270px)">
+    <div></div><div class="mtx-c"><b>Normal</b><small>pode mexer</small></div><div class="mtx-c"><b>Fraturado</b><small>gastou as alterações</small></div><div class="mtx-c"><b>Corrompido</b><small>usou a Corruption</small></div><div class="mtx-c"><b>Único</b><small>linha única a mais</small></div><div class="mtx-c"><b>Único fraturado</b><small></small></div><div class="mtx-c"><b>Único corrompido</b><small>as 2 linhas especiais</small></div>
+    <div class="mtx-r" style="color:#E6A23C">RANK A</div><div class="tipbox"><div class="mt" style="--acc:#E6A23C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
+  <div class="ic">⚔️</div><div class="nm c-gg">Excellent Lightning Sword</div>
+  <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>59~67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div><div class="altA"><div class="d"><i></i><i></i><i></i><i class="u"></i><i class="u"></i></div><small>Alterações <b>3</b> de 5</small></div><div class="sep"></div>
+  <div class="sub">Implícito</div><div class="l imp">Skill: Cyclone (Mana: 9)</div><div class="gap"></div>
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] Dano +3% <span class="fx">(1 a 4)</span></div><div class="l k2">[Raro] Dano de skill +20 <span class="fx">(5 a 30)</span></div><div class="sub">Sufixos</div><div class="l k2">[Raro] Chance de crítico +3% <span class="fx">(2 a 5)</span></div>
+  
+  
+ </div></div><div class="tipbox"><div class="mt fra" style="--acc:#E6A23C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
+  <div class="ic">⚔️</div><div class="nm c-gg">Excellent Lightning Sword</div><div><span class="fratag">FRATURADO</span></div>
+  <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>59~67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div><div class="altA fra"><div class="d"><i></i><i></i><i></i><i></i><i></i></div><small>Fraturado · não aceita mais alterações</small></div><div class="sep"></div>
+  <div class="sub">Implícito</div><div class="l imp">Skill: Cyclone (Mana: 9)</div><div class="gap"></div>
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] Dano +3% <span class="fx">(1 a 4)</span></div><div class="l k2">[Raro] Dano de skill +20 <span class="fx">(5 a 30)</span></div><div class="sub">Sufixos</div><div class="l k2">[Raro] Chance de crítico +3% <span class="fx">(2 a 5)</span></div>
+  
+  
+ </div></div><div class="tipbox"><div class="mt corr" style="--acc:#E6A23C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
+  <div class="ic">⚔️</div><div class="nm c-gg">Excellent Lightning Sword</div><div><span class="cortag">CORROMPIDO</span></div>
+  <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>59~67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div><div class="altA cor"><div class="d"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><small>Corrompido · não aceita mais alterações</small></div><div class="sep"></div>
+  <div class="sub">Implícito</div><div class="l imp">Skill: Cyclone (Mana: 9)</div><div class="gap"></div>
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] Dano +3% <span class="fx">(1 a 4)</span></div><div class="l k2">[Raro] Dano de skill +20 <span class="fx">(5 a 30)</span></div><div class="sub">Sufixos</div><div class="l k2">[Raro] Chance de crítico +3% <span class="fx">(2 a 5)</span></div>
+  
+  <div class="band cb">Corrupção</div><div class="l cor2">◈ Ao acertar um golpe excelente em jogador: 10% de chance de recuperar 3% do SD</div>
+ </div></div><div class="tipbox"><div class="mt uni" style="--acc:#E6A23C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
+  <div class="ic">⚔️</div><div class="nm c-gg">Excellent Lightning Sword</div><div><span class="unitag">★ Único</span></div>
+  <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>59~67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div><div class="altA"><div class="d"><i></i><i></i><i></i><i class="u"></i><i class="u"></i></div><small>Alterações <b>3</b> de 5</small></div><div class="sep"></div>
+  <div class="sub">Implícito</div><div class="l imp">Skill: Cyclone (Mana: 9)</div><div class="gap"></div>
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] Dano +3% <span class="fx">(1 a 4)</span></div><div class="l k2">[Raro] Dano de skill +20 <span class="fx">(5 a 30)</span></div><div class="sub">Sufixos</div><div class="l k2">[Raro] Chance de crítico +3% <span class="fx">(2 a 5)</span></div>
+  <div class="band cu">✦ Fúria Crescente <span class="lk">🔒</span></div><div class="l cu">Cada golpe em jogador dá +1% de velocidade de ataque, até 4 vezes</div>
+  
+ </div></div><div class="tipbox"><div class="mt fra uni" style="--acc:#E6A23C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
+  <div class="ic">⚔️</div><div class="nm c-gg">Excellent Lightning Sword</div><div><span class="unitag">★ Único</span> <span class="fratag">FRATURADO</span></div>
+  <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>59~67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div><div class="altA fra"><div class="d"><i></i><i></i><i></i><i></i><i></i></div><small>Fraturado · não aceita mais alterações</small></div><div class="sep"></div>
+  <div class="sub">Implícito</div><div class="l imp">Skill: Cyclone (Mana: 9)</div><div class="gap"></div>
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] Dano +3% <span class="fx">(1 a 4)</span></div><div class="l k2">[Raro] Dano de skill +20 <span class="fx">(5 a 30)</span></div><div class="sub">Sufixos</div><div class="l k2">[Raro] Chance de crítico +3% <span class="fx">(2 a 5)</span></div>
+  <div class="band cu">✦ Fúria Crescente <span class="lk">🔒</span></div><div class="l cu">Cada golpe em jogador dá +1% de velocidade de ataque, até 4 vezes</div>
+  
+ </div></div><div class="tipbox"><div class="mt corr uni" style="--acc:#E6A23C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK A</span></div>
+  <div class="ic">⚔️</div><div class="nm c-gg">Excellent Lightning Sword</div><div><span class="unitag">★ Único</span> <span class="cortag">CORROMPIDO</span></div>
+  <div class="cards"><div class="cd" style="color:#FF9A6B"><small>DANO</small><b>59~67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>50/50</b></div></div><div class="altA cor"><div class="d"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><small>Corrompido · não aceita mais alterações</small></div><div class="sep"></div>
+  <div class="sub">Implícito</div><div class="l imp">Skill: Cyclone (Mana: 9)</div><div class="gap"></div>
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] Dano +3% <span class="fx">(1 a 4)</span></div><div class="l k2">[Raro] Dano de skill +20 <span class="fx">(5 a 30)</span></div><div class="sub">Sufixos</div><div class="l k2">[Raro] Chance de crítico +3% <span class="fx">(2 a 5)</span></div>
+  <div class="band cu">✦ Fúria Crescente <span class="lk">🔒</span></div><div class="l cu">Cada golpe em jogador dá +1% de velocidade de ataque, até 4 vezes</div>
+  <div class="band cb">Corrupção</div><div class="l cor2">◈ Ao acertar um golpe excelente em jogador: 10% de chance de recuperar 3% do SD</div>
+ </div></div>
+    <div class="mtx-r" style="color:#9B59B6">RANK B</div><div class="tipbox"><div class="mt" style="--acc:#9B59B6">
+  <div class="dia"></div><div class="hd"><span class="lv">+9</span><span class="rk">RANK B</span></div>
+  <div class="ic">⛑️</div><div class="nm c-gg">Excellent Dragon Helm</div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>62/62</b></div></div><div class="altA"><div class="d"><i></i><i></i><i class="u"></i><i class="u"></i></div><small>Alterações <b>2</b> de 4</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k1">[Incomum] Defesa adicional +16 <span class="fx">(12 a 28)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +6% <span class="fx">(5 a 10)</span></div>
+  
+  
+ </div></div><div class="tipbox"><div class="mt fra" style="--acc:#9B59B6">
+  <div class="dia"></div><div class="hd"><span class="lv">+9</span><span class="rk">RANK B</span></div>
+  <div class="ic">⛑️</div><div class="nm c-gg">Excellent Dragon Helm</div><div><span class="fratag">FRATURADO</span></div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>62/62</b></div></div><div class="altA fra"><div class="d"><i></i><i></i><i></i><i></i></div><small>Fraturado · não aceita mais alterações</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k1">[Incomum] Defesa adicional +16 <span class="fx">(12 a 28)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +6% <span class="fx">(5 a 10)</span></div>
+  
+  
+ </div></div><div class="tipbox"><div class="mt corr" style="--acc:#9B59B6">
+  <div class="dia"></div><div class="hd"><span class="lv">+9</span><span class="rk">RANK B</span></div>
+  <div class="ic">⛑️</div><div class="nm c-gg">Excellent Dragon Helm</div><div><span class="cortag">CORROMPIDO</span></div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>62/62</b></div></div><div class="altA cor"><div class="d"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><small>Corrompido · não aceita mais alterações</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k1">[Incomum] Defesa adicional +16 <span class="fx">(12 a 28)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +6% <span class="fx">(5 a 10)</span></div>
+  
+  <div class="band cb">Corrupção</div><div class="l cor2">◈ Atordoamento e sono causados por jogadores duram 15% menos</div>
+ </div></div><div class="tipbox"><div class="mt uni" style="--acc:#9B59B6">
+  <div class="dia"></div><div class="hd"><span class="lv">+9</span><span class="rk">RANK B</span></div>
+  <div class="ic">⛑️</div><div class="nm c-gg">Excellent Dragon Helm</div><div><span class="unitag">★ Único</span></div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>62/62</b></div></div><div class="altA"><div class="d"><i></i><i></i><i class="u"></i><i class="u"></i></div><small>Alterações <b>2</b> de 4</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k1">[Incomum] Defesa adicional +16 <span class="fx">(12 a 28)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +6% <span class="fx">(5 a 10)</span></div>
+  <div class="band cu">✦ Mente Clara <span class="lk">🔒</span></div><div class="l cu">A cada 10 s sem sofrer controle: o próximo atordoamento ou sono dura 50% menos</div>
+  
+ </div></div><div class="tipbox"><div class="mt fra uni" style="--acc:#9B59B6">
+  <div class="dia"></div><div class="hd"><span class="lv">+9</span><span class="rk">RANK B</span></div>
+  <div class="ic">⛑️</div><div class="nm c-gg">Excellent Dragon Helm</div><div><span class="unitag">★ Único</span> <span class="fratag">FRATURADO</span></div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>62/62</b></div></div><div class="altA fra"><div class="d"><i></i><i></i><i></i><i></i></div><small>Fraturado · não aceita mais alterações</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k1">[Incomum] Defesa adicional +16 <span class="fx">(12 a 28)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +6% <span class="fx">(5 a 10)</span></div>
+  <div class="band cu">✦ Mente Clara <span class="lk">🔒</span></div><div class="l cu">A cada 10 s sem sofrer controle: o próximo atordoamento ou sono dura 50% menos</div>
+  
+ </div></div><div class="tipbox"><div class="mt corr uni" style="--acc:#9B59B6">
+  <div class="dia"></div><div class="hd"><span class="lv">+9</span><span class="rk">RANK B</span></div>
+  <div class="ic">⛑️</div><div class="nm c-gg">Excellent Dragon Helm</div><div><span class="unitag">★ Único</span> <span class="cortag">CORROMPIDO</span></div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>67</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>62/62</b></div></div><div class="altA cor"><div class="d"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><small>Corrompido · não aceita mais alterações</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k1">[Incomum] Defesa adicional +16 <span class="fx">(12 a 28)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +6% <span class="fx">(5 a 10)</span></div>
+  <div class="band cu">✦ Mente Clara <span class="lk">🔒</span></div><div class="l cu">A cada 10 s sem sofrer controle: o próximo atordoamento ou sono dura 50% menos</div>
+  <div class="band cb">Corrupção</div><div class="l cor2">◈ Atordoamento e sono causados por jogadores duram 15% menos</div>
+ </div></div>
+    <div class="mtx-r" style="color:#E74C3C">RANK S</div><div class="tipbox"><div class="mt" style="--acc:#E74C3C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
+  <div class="ic">🥋</div><div class="nm c-gg">Excellent Dragon Armor</div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div><div class="altA"><div class="d"><i></i><i></i><i></i><i class="u"></i><i class="u"></i></div><small>Alterações <b>3</b> de 5</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] HP máx +6% <span class="fx">(2 a 6)</span></div><div class="l k4">[Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +9% <span class="fx">(5 a 10)</span></div><div class="l k2">[Raro] Resistência elemental +7% <span class="fx">(3 a 10)</span></div>
+  
+  
+ </div></div><div class="tipbox"><div class="mt fra" style="--acc:#E74C3C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
+  <div class="ic">🥋</div><div class="nm c-gg">Excellent Dragon Armor</div><div><span class="fratag">FRATURADO</span></div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div><div class="altA fra"><div class="d"><i></i><i></i><i></i><i></i><i></i></div><small>Fraturado · não aceita mais alterações</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] HP máx +6% <span class="fx">(2 a 6)</span></div><div class="l k4">[Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +9% <span class="fx">(5 a 10)</span></div><div class="l k2">[Raro] Resistência elemental +7% <span class="fx">(3 a 10)</span></div>
+  
+  
+ </div></div><div class="tipbox"><div class="mt corr" style="--acc:#E74C3C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
+  <div class="ic">🥋</div><div class="nm c-gg">Excellent Dragon Armor</div><div><span class="cortag">CORROMPIDO</span></div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div><div class="altA cor"><div class="d"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><small>Corrompido · não aceita mais alterações</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] HP máx +6% <span class="fx">(2 a 6)</span></div><div class="l k4">[Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +9% <span class="fx">(5 a 10)</span></div><div class="l k2">[Raro] Resistência elemental +7% <span class="fx">(3 a 10)</span></div>
+  
+  <div class="band cb">Corrupção</div><div class="l cor2">◈ Ao seu SD ser zerado por um jogador: 20% de chance de recuperar 10% do SD</div>
+ </div></div><div class="tipbox"><div class="mt uni" style="--acc:#E74C3C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
+  <div class="ic">🥋</div><div class="nm c-gg">Excellent Dragon Armor</div><div><span class="unitag">★ Único</span></div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div><div class="altA"><div class="d"><i></i><i></i><i></i><i class="u"></i><i class="u"></i></div><small>Alterações <b>3</b> de 5</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] HP máx +6% <span class="fx">(2 a 6)</span></div><div class="l k4">[Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +9% <span class="fx">(5 a 10)</span></div><div class="l k2">[Raro] Resistência elemental +7% <span class="fx">(3 a 10)</span></div>
+  <div class="band cu">✦ Pele de Dragão <span class="lk">🔒</span></div><div class="l cu">Cada golpe de jogador recebido dá +1% de defesa, até 5 vezes</div>
+  
+ </div></div><div class="tipbox"><div class="mt fra uni" style="--acc:#E74C3C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
+  <div class="ic">🥋</div><div class="nm c-gg">Excellent Dragon Armor</div><div><span class="unitag">★ Único</span> <span class="fratag">FRATURADO</span></div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div><div class="altA fra"><div class="d"><i></i><i></i><i></i><i></i><i></i></div><small>Fraturado · não aceita mais alterações</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] HP máx +6% <span class="fx">(2 a 6)</span></div><div class="l k4">[Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +9% <span class="fx">(5 a 10)</span></div><div class="l k2">[Raro] Resistência elemental +7% <span class="fx">(3 a 10)</span></div>
+  <div class="band cu">✦ Pele de Dragão <span class="lk">🔒</span></div><div class="l cu">Cada golpe de jogador recebido dá +1% de defesa, até 5 vezes</div>
+  
+ </div></div><div class="tipbox"><div class="mt corr uni" style="--acc:#E74C3C">
+  <div class="dia"></div><div class="hd"><span class="lv">+13</span><span class="rk">RANK S</span></div>
+  <div class="ic">🥋</div><div class="nm c-gg">Excellent Dragon Armor</div><div><span class="unitag">★ Único</span> <span class="cortag">CORROMPIDO</span></div>
+  <div class="cards"><div class="cd" style="color:#78AFFF"><small>DEFESA</small><b>98</b></div><div class="cd" style="color:#74CFB2"><small>DURABILIDADE</small><b>68/68</b></div></div><div class="altA cor"><div class="d"><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i><i class="x"></i></div><small>Corrompido · não aceita mais alterações</small></div><div class="sep"></div>
+  
+  <div class="band c-gg">Excellent Option</div><div class="sub">Prefixos</div><div class="l k3">[Épico] HP máx +6% <span class="fx">(2 a 6)</span></div><div class="l k4">[Lendário] Redução de dano +4% <span class="fx">(2 a 5)</span></div><div class="sub">Sufixos</div><div class="l k0">[Normal] Taxa de defesa +9% <span class="fx">(5 a 10)</span></div><div class="l k2">[Raro] Resistência elemental +7% <span class="fx">(3 a 10)</span></div>
+  <div class="band cu">✦ Pele de Dragão <span class="lk">🔒</span></div><div class="l cu">Cada golpe de jogador recebido dá +1% de defesa, até 5 vezes</div>
+  <div class="band cb">Corrupção</div><div class="l cor2">◈ Ao seu SD ser zerado por um jogador: 20% de chance de recuperar 10% do SD</div>
+ </div></div>
+  </div></div>
+
   <h3 class="gtit"><span id="g-comum"></span>⚪ Comum</h3>
   <div class="tips" data-gal="">
     <div class="tipbox">
