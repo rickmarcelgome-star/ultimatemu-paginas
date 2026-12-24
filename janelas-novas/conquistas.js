@@ -1,6 +1,6 @@
 // Conquistas de teste: as 52 do jogo (dados.js), liberadas em ordem, em 3 desenhos.
 const ELOS = [['Bronze','#d98348','Bronze'],['Prata','#c3cede','Prata'],['Ouro','#f2bd45','Ouro'],['Épico','#b573ff','Epico'],['Lendário','#ff7a45','Lendario'],['Ultimate','#4fb4ff','Ultimate']];
-const CATS = [['Cosmetico','Visual'],['Conveniencia','Conveniência'],['Economia','Economia'],['Sobrevivencia','Sobrevivência'],['XpDrop','XP e drop'],['FarmCombate','Contra monstro'],['Progressao','Progressão'],['Chaos','Chaos Machine'],['QoL','Praticidade'],['Especial','Especial']];
+const CATS = [['Cosmetico','Visual'],['QoL','Praticidade'],['Economia','Economia'],['Sobrevivencia','Sobrevivência'],['XpDrop','XP e drop'],['FarmCombate','Contra monstro'],['Progressao','Progressão'],['Chaos','Chaos Machine'],['Conveniencia','Conveniência'],['Especial','Especial']];
 const AURAS = [2,12,22,32,42,52];
 let feitas = 33, aura = 22, eloSel = 3, conqSel = 34;
 const doElo = e => CONQ.filter(c => c[1] === e), estado = s => s <= feitas ? 'ok' : s === feitas + 1 ? 'prox' : 'nao';
@@ -10,7 +10,7 @@ const somas = () => SOMAS.map(([n, s, v, u, l]) => { const t = l.filter(x => x <
 function detalhe(c, grande) {
  const e = estado(c[0]), [n, cor] = ELOS[c[1]];
  return `<div class="det ${e}" style="--el:${cor}"><div class="medal g"><img src="${AURAS.includes(c[0]) || c[2] === 0 ? brasao(c[1]) : icone(c)}"></div><small>${String(c[0]).padStart(2, '0')} · ${n} · ${CATS[c[2]][1]}</small><h3>${c[3]}</h3><strong>${c[4]}</strong><p>${c[5]}</p>${
- e === 'ok' ? (AURAS.includes(c[0]) ? `<button class="b-aura ${aura === c[0] ? 'on' : ''}" data-a="${c[0]}">${aura === c[0] ? 'Aura ligada' : 'Ligar aura'}</button>` : '<div class="selo">Ativa na sua conta</div>') : e === 'prox' ? '<div class="custo"><span>Precisa de</span><b>91,7 bi de XP</b></div><button class="b-lib">Simular</button>' : `<div class="selo off">Libera depois da ${String(c[0] - 1).padStart(2, '0')}</div>`}</div>`;
+ e === 'ok' ? (AURAS.includes(c[0]) ? `<button class="b-aura ${aura === c[0] ? 'on' : ''}" data-a="${c[0]}">${aura === c[0] ? 'Aura ligada' : 'Ligar aura'}</button>` : '<div class="selo">Ativa na sua conta</div>') : e === 'prox' ? '<div class="custo"><span>Precisa de</span><b>91,7 bi de XP</b></div><div class="xp4"><i style="width:41.5%"></i></div><span class="ja4">Você já tem 38,0 bi</span>' : `<div class="selo off">Libera depois da ${String(c[0] - 1).padStart(2, '0')}</div>`}</div>`;
 }
 const auraBarra = () => `<div class="auras"><small>Aura</small>${AURAS.map((s, e) => `<button data-a="${s}" class="${aura === s ? 'on' : ''}" ${s > feitas ? 'disabled' : ''} title="${s > feitas ? 'Bloqueada' : 'Aura ' + ELOS[e][0]}" style="--el:${ELOS[e][1]}"><img src="${brasao(e)}" alt="Aura ${ELOS[e][0]}"></button>`).join('')}</div>`;
 
@@ -37,7 +37,7 @@ const C = {
   <svg class="arco4" viewBox="-300 -300 600 600"><circle r="${R}" class="a0"/><circle r="${R}" class="a1" stroke-dasharray="${arco} ${volta}" transform="rotate(${n > 2 ? -90 : 180})"/></svg>
   <div class="centro ${f ? '' : 'nao'}"><img src="${brasao(eloSel)}" alt=""><b>${ELOS[eloSel][0]}</b><span>${f === n ? 'completo' : f + ' de ' + n}</span></div>
   <div class="roda ${gira ? 'gira' : ''}">${l.map((c, i) => `<button data-c="${c[0]}" class="m4 ${estado(c[0])} ${c[0] === conqSel ? 'on' : ''}" style="--a:${n > 2 ? i * 360 / n : i ? 90 : -90}deg"><span><img class="q" src="img/k-med${eloSel}.webp" alt=""><img class="d" src="${icone(c)}" alt=""></span><em>${c[3]}</em></button>`).join('')}</div>
-  <section class="pl som"><h3>Seus bônus</h3><div class="barra4"><i style="width:${feitas / 52 * 100}%"></i></div><p><b>${feitas}</b> de 52 conquistas</p><div class="resumo">${somas().map(s => `<div class="${s[2] ? '' : 'z'}"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div></section>
+  <button class="x4" title="No jogo, fecha a janela"></button><section class="pl som"><h3>Seus bônus</h3><div class="barra4"><i style="width:${feitas / 52 * 100}%"></i></div><p><b>${feitas}</b> de 52 conquistas</p><div class="resumo">${somas().map(s => `<div class="${s[2] ? '' : 'z'}"><span>${s[0]}</span><b>${s[1]}</b></div>`).join('')}</div><p class="vip4">VIP inativo: bônus pausados</p></section>
   <section class="pl dt">${detalhe(CONQ[conqSel - 1])}</section>
   <nav class="elos4">${ELOS.map((e, i) => { const q = doElo(i), k = q.filter(c => c[0] <= feitas).length; return `<button data-elo="${i}" class="${i === eloSel ? 'on' : ''} ${k ? '' : 'nao'}" style="--el:${e[1]}"><img src="${brasao(i)}" alt=""><b>${e[0]}</b></button>`; }).join('')}</nav>${auraBarra()}`;
  },
