@@ -56,5 +56,5 @@ function desenhaMais(id, palco) { const [tit, nome, centro] = M2[id]; INV = null
   else if (d.nx) NOTI[S.ab.nt][S.nt].splice(+d.nx, 1); else if ('nl' in d) NOTI[S.ab.nt][S.nt] = []; else if (d.res) { const x = TEMP[S.ab.sr][+d.res]; x[S.ab.sr ? 7 : 3] = 2; v = `Você recebeu ${S.ab.sr ? x[6] + ' ' + x[4] : x[2] + ' ' + x[0]}`; }
   else if (d.xs) S.xsC = XS[S.ab.xs][+d.xs]; else if ('xn' in d) S.xsC = null; else if (d.xp) S.xsPg += +d.xp; else if ('xc' in d) { const x = S.xsC; S[x[3] === 'c' ? 'cash' : 'pts'] -= x[2]; S.xsC = null; v = x[0] + ' foi para o cofre'; XS[2].push([x[0], x[1], x[2], x[3], 'Já é seu', x[5]]); }
   else return; if (id === 'xs' && S.ab.xs === 2 && S.xsC) { v = 'No jogo: retira o item para a bolsa'; S.xsC = null; } pinta(); if (v) fala(v); }; }
-Object.assign(window, { M2, desenhaMais, S2:S, TEMP2:TEMP, EVE2:EVE });
+Object.assign(window, { M2, desenhaMais, abas, par, tb2, barra2, moe, S2:S, TEMP2:TEMP, EVE2:EVE, XS2:XS, RANK2:RANK, MATOU2:MATOU, CLA2:CLA, FIL2:FIL, quando, txE, horas, noFil, rel5:rel });
 }
