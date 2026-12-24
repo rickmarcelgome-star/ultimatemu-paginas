@@ -96,3 +96,6 @@
 .pe2{left:22px;right:22px;display:flex;gap:3px;height:30px}.pe2 .bt{height:30px;font-size:12.5px;padding:0}.cad{width:32px;height:30px;flex:none;background:url(img/k-mini1.webp) center/20px no-repeat,url(img/k-casa.webp) center/100% 100%}
 .i1 .l-bau .pe{top:538px}.i1 .l-bau .pe2{top:565px}.i1 .l-ext .pe{display:none}.iv .l-bau .pe{top:582px;left:42px;right:42px}.iv .l-bau .pe2{top:622px;left:38px;right:38px;height:34px}.iv .l-bau .pe2 .bt,.iv .cad{height:34px}.iv .l-ext .pe{display:flex;top:654px;justify-content:center}
 .i1 .l-bau .pe{right:46px}.i1 .l-bau .pe2{right:44px}.iv .l-bau .pe{right:42px}.iv .l-bau .pe2{right:38px}
+
+.i1 .l-bau .pe{left:32px!important;right:32px!important}.i1 .l-bau .pe2{left:30px!important;right:30px!important}
+.iv .l-bau .pe{left:42px!important;right:42px!important}.iv .l-bau .pe2{left:38px!important;right:38px!important}
