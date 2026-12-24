@@ -1,6 +1,6 @@
 // HUD (barra de baixo + barras de cima): 0 = a de hoje (foto do jogo), 1..4 = modelos novos. Mesma informacao em todos.
 const HUDS = [['0', 'A de hoje'], ['1', 'Dragões'], ['2', 'Garras'], ['3', 'Roda'], ['4', 'Lâmina']];
-let hudN = localStorage.getItem('hud') || '1';
+let hudN = '0'; /* os 4 modelos de 24/12 foram reprovados: fica o HUD de hoje */
 const HV = { hp:5633, mp:1794, sd:5210, ag:1406, xp:98.2, st:100 }, HM = { ...HV, xp:100 };
 const nf = v => Math.round(v).toLocaleString('pt-BR');
 const HNOME = { hp:'HP', mp:'Mana', sd:'SD', ag:'AG', xp:'Experiência', st:'Stamina' };

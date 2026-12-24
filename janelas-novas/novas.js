@@ -37,7 +37,7 @@ const PMOD = {
 const RP = [[306,80],[502,202],[502,427],[306,538],[111,427],[111,202]].map(p => [p[0], p[1]]);
 function desenhaPers(id, palco) {
  palco.className = 'palco pers ' + id; if (id === 'p1' && !['atr','bon'].includes(P.aba)) P.aba = 'atr'; if (id === 'p3' && P.aba === 'atr') P.aba = 'comb';
- const pinta = () => { palco.innerHTML = `<div class="jogo"></div><div class="tudo">${PMOD[id]()}<button class="b-x" aria-label="Fechar">✕</button></div><div class="demo"><button data-d>Fechar janela (C)</button></div><div class="aviso" role="status"></div>`; };
+ const pinta = () => { palco.innerHTML = `<div class="jogo"></div><div class="tudo">${PMOD[id]()}<button class="b-x" aria-label="Fechar">✕</button></div><div class="demo"><button data-d>Fechar janela (C)</button></div><div class="aviso" role="status"></div>`; encheJanela(id); };
  pinta(); let aberto = true, avT;
  const avisa = t => { const a = palco.querySelector('.aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(avT); avT = setTimeout(() => a.classList.remove('on'), 2000); };
  palco.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset;
@@ -68,7 +68,7 @@ const BMOD = {
 };
 function desenhaBanco(id, palco) {
  palco.className = 'palco banco ' + id; let aberto = true, avT;
- const pinta = () => { palco.innerHTML = `<div class="jogo"></div><div class="tudo">${BMOD[id]()}<button class="b-x" aria-label="Fechar">✕</button></div><div class="demo"><button data-d>Fechar banco</button></div><div class="aviso" role="status"></div>`; };
+ const pinta = () => { palco.innerHTML = `<div class="jogo"></div><div class="tudo">${BMOD[id]()}<button class="b-x" aria-label="Fechar">✕</button></div><div class="demo"><button data-d>Fechar banco</button></div><div class="aviso" role="status"></div>`; encheJanela(id); };
  pinta(); const avisa = t => { const a = palco.querySelector('.aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(avT); avT = setTimeout(() => a.classList.remove('on'), 2000); };
  const escolhe = i => { B.s = i; pinta(); };
  palco.onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset; if (d.i) B.s = +d.i; const j = JO[B.s], q = (B.un ? QT[B.q] : QT[B.q]);
@@ -79,3 +79,7 @@ function desenhaBanco(id, palco) {
   else if (b.classList.contains('b-x') || 'd' in d) { aberto = !aberto; palco.querySelector('.tudo').classList.toggle('off', !aberto); palco.querySelector('.demo button').textContent = aberto ? 'Fechar banco' : 'Abrir banco'; } };
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-fala]'), a = document.querySelector('.palco .aviso'); if (!b || !a) return; a.textContent = b.dataset.fala; a.classList.add('on'); setTimeout(() => a.classList.remove('on'), 2000); });
+
+/* enche a moldura lisa: [centro x, centro y do miolo, aumento, folga x, folga y] */
+const ENCHE = { p1:[1197,335,1.08,1.08,1.08], b1:[1189,329,1.1,1.1,1.21], b3:[1189,328,1.1,1.1,1.15] };
+function encheJanela(id) { const C = ENCHE[id]; if (!C) return; for (const e of palco.querySelectorAll('.tudo>*')) { if (e.matches('.fundo,.moldura,.b-x')) continue; const x = e.offsetLeft, y = e.offsetTop; e.style.transformOrigin = '0 0'; e.style.scale = C[2]; e.style.translate = `${1189 + (x - C[0]) * C[3] - x}px ${353 + (y - C[1]) * C[4] - y}px`; } }
