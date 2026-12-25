@@ -3,37 +3,36 @@ const RAR = { nor:['Normal','#d7dbe2'], exc:['Excellent','#46dc78'], anc:['Ancie
 const RANK = { S:'#ffb03a', A:'#ff6a5c', B:'#b06cff', C:'#58a6ff' };
 const SLOTS = { helm:'Capacete', armor:'Armadura', pants:'Calça', gloves:'Luvas', boots:'Botas', wing:'Asas', weapon:'Arma', shield:'Escudo', pend:'Pingente', ring1:'Anel', ring2:'Anel', pet:'Montaria' };
 const TITAN = ['helm','armor','pants','gloves','boots'];
-const peca = (n,ic,slot,w,h,t,def,hp,forca,score) => ({ n:'Titan Great Dragon '+n, ic, slot, w, h, lv:13, r:'anc', k:'set', rank:'A', score, set:'Titan', box:[['DEFESA',def],['DURABILIDADE','84/84']], st:{def,hp,dano:0,forca}, pre:t[0], suf:t[1], esta:t[2] });
 const ITENS = {
- e1: peca('Helm','7-21','helm',2,2,[['[Raro] HP máximo +180'],['[Incomum] Resistir a crítico +2%'],'Vitalidade +15 · HP máximo +4%'],142,420,0,402),
- e2: peca('Armor','8-21','armor',2,3,[['[Épico] Defesa +6%'],['[Raro] SD máximo +240'],'Vitalidade +15 · Defesa +7%'],196,520,0,468),
- e3: peca('Pants','9-21','pants',2,2,[['[Raro] Defesa +38'],['[Normal] Recuperar HP +4'],'Força +15 · Dano de skill +15'],160,260,15,377),
- e4: peca('Gloves','10-21','gloves',2,2,[['[Raro] Dano adicional +16'],['[Incomum] Velocidade de ataque +2'],'Força +15 · Velocidade de ataque +4'],128,140,15,365),
- b9: peca('Boots','11-21','boots',2,2,[['[Raro] HP máximo +160'],['[Raro] Evitar golpe +0,4%'],'Agilidade +15 · Evitar golpe +0,7%'],134,260,0,381),
- e6: { n:'Excellent Knight Blade', ic:'0-20', slot:'weapon', w:1, h:4, lv:13, r:'exc', k:'arma', rank:'A', score:512, box:[['DANO','298~306'],['VELOCIDADE',35],['DURABILIDADE','90/90']], st:{dano:306,def:0,hp:0}, pre:['[Épico] Dano físico +4%','[Raro] Dano adicional +20'], suf:['[Raro] Tirar SD do alvo +5%'] },
- e7: { n:'Excellent Dragon Shield', ic:'6-13', slot:'shield', w:2, h:2, lv:13, r:'exc', k:'arma', rank:'B', score:344, box:[['DEFESA',96],['BLOQUEIO','18%']], st:{def:96,hp:180,dano:0}, pre:['[Raro] Defesa +22'], suf:['[Incomum] HP máximo +180'] },
- e8: { n:'Wing of Storm', ic:'12-36', slot:'wing', w:3, h:3, lv:13, r:'exc', k:'asa', rank:'S', score:640, box:[['DANO','+37%'],['ABSORVE','+37%'],['DEFESA',142]], st:{def:142,hp:300,dano:90}, pre:['[Lendário] Ignorar 5% da defesa'], suf:['[Épico] Recuperar 5% do HP'] },
- e9: { n:'Excellent Pendant of Lightning', ic:'13-12', slot:'pend', w:1, h:1, lv:9, r:'exc', k:'joia2', rank:'B', score:268, box:[['RESISTÊNCIA',4]], st:{dano:24,def:0,hp:0}, pre:['[Raro] Dano elemental +3%'], suf:[] },
- e10:{ n:'Excellent Ring of Ice', ic:'13-8', slot:'ring1', w:1, h:1, lv:9, r:'exc', k:'joia2', rank:'B', score:240, box:[['RESISTÊNCIA',3]], st:{hp:220,def:0,dano:0}, pre:['[Raro] HP máximo +220'], suf:[] },
- e11:{ n:'Excellent Ring of Fire', ic:'13-21', slot:'ring2', w:1, h:1, lv:9, r:'exc', k:'joia2', rank:'C', score:196, box:[['RESISTÊNCIA',3]], st:{hp:120,def:0,dano:8}, pre:['[Incomum] Dano adicional +8'], suf:[] },
+ e1:{ ic:'7-21', slot:'helm', w:2, h:2, lv:13, r:'anc', k:'set', set:'Titan', L:[[401,3],[404,13],[411,4],[409,3]] },
+ e2:{ ic:'8-21', slot:'armor', w:2, h:3, lv:13, r:'anc', k:'set', set:'Titan', L:[[502,3],[507,4],[514,5],[515,3]] },
+ e3:{ ic:'9-21', slot:'pants', w:2, h:2, lv:13, r:'anc', k:'set', set:'Titan', L:[[606,14],[604,10],[615,4]] },
+ e4:{ ic:'10-21', slot:'gloves', w:2, h:2, lv:13, r:'anc', k:'set', set:'Titan', L:[[706,10],[708,4],[714,3],[715,11]] },
+ b9:{ ic:'11-21', slot:'boots', w:2, h:2, lv:13, r:'anc', k:'set', set:'Titan', L:[[804,15],[807,7],[813,3],[812,6]] },
+ e6:{ ic:'0-20', slot:'weapon', w:1, h:4, lv:13, r:'exc', k:'arma', L:[[101,4],[103,5],[109,14],[119,4],[115,3]] },
+ e7:{ ic:'6-13', slot:'shield', w:2, h:2, lv:13, r:'exc', k:'arma', L:[[302,2],[304,4],[310,4],[307,2]] },
+ e8:{ ic:'12-36', slot:'wing', w:3, h:3, lv:13, r:'exc', k:'asa', L:[[1101,15],[1103,4],[1105,4],[1109,2]] },
+ e9:{ ic:'13-12', slot:'pend', w:1, h:1, lv:9, r:'exc', k:'joia2', L:[[1051,2],[1006,7],[1008,3]] },
+ e10:{ ic:'13-8', slot:'ring1', w:1, h:1, lv:9, r:'exc', k:'joia2', L:[[902,3],[903,10],[907,4]] },
+ e11:{ ic:'13-21', slot:'ring2', w:1, h:1, lv:9, r:'exc', k:'joia2', L:[[903,5],[904,4],[906,3]] },
  e12:{ n:'Horn of Fenrir', ic:'13-37', slot:'pet', w:1, h:1, lv:0, r:'nor', k:'pet', box:[['VIDA','100%']], st:{dano:60,def:40,hp:0}, pre:[], suf:[], txt:'Monta fora da cidade. Dentro da cidade ele acompanha você.' },
- b1: { n:'Excellent Bone Blade', ic:'0-22', slot:'weapon', w:1, h:4, lv:13, r:'uni', k:'arma', rank:'S', score:598, box:[['DANO','326~339'],['VELOCIDADE',40],['DURABILIDADE','95/95']], st:{dano:339,def:0,hp:0}, pre:['[Lendário] Dano a cada 100 níveis +10','[Épico] Dano máximo +105'], suf:['[Raro] Tirar SD do alvo +6%'], uni:['Golpe de Abertura','O primeiro golpe em um jogador depois de 8 s sem lutar com ele tem +8% de chance de crítico'] },
- b2: { n:'Blaze Dark Phoenix Armor', ic:'8-17', slot:'armor', w:2, h:3, lv:11, r:'anc', k:'set', rank:'B', score:351, set:'Blaze', box:[['DEFESA',168],['DURABILIDADE','80/80']], st:{def:168,hp:380,dano:0}, pre:['[Raro] Defesa +34'], suf:['[Incomum] SD máximo +120'], esta:'Vitalidade +10 · Defesa +5%' },
- b3: { n:'Blaze Dark Phoenix Helm', ic:'7-17', slot:'helm', w:2, h:2, lv:11, r:'anc', k:'set', rank:'B', score:318, set:'Blaze', box:[['DEFESA',121],['DURABILIDADE','80/80']], st:{def:121,hp:300,dano:0}, pre:['[Incomum] HP máximo +90'], suf:[], esta:'Vitalidade +10 · HP máximo +3%' },
- b4: { n:'Excellent Dark Phoenix Pants', ic:'9-17', slot:'pants', w:2, h:2, lv:11, r:'cor', k:'set', rank:'A', score:430, box:[['DEFESA',171],['DURABILIDADE','80/80']], st:{def:171,hp:310,dano:0}, pre:['[Épico] Defesa +52 ▲ passou do máximo'], suf:['[Raro] Resistir a excelente +3%'], cor:'Ao bloquear um golpe de jogador: 15% de chance de recuperar 3% do SD' },
- b5: { n:'Dark Phoenix Gloves', ic:'10-17', slot:'gloves', w:2, h:2, lv:9, r:'nor', k:'set', rank:'C', score:150, box:[['DEFESA',98],['DURABILIDADE','80/80']], st:{def:98,hp:0,dano:0}, pre:[], suf:[] },
- b6: { n:'Excellent Lightning Sword', ic:'0-14', slot:'weapon', w:1, h:3, lv:9, r:'exc', k:'arma', rank:'C', score:214, box:[['DANO','190~201'],['VELOCIDADE',30],['DURABILIDADE','50/50']], st:{dano:201,def:0,hp:0}, pre:['[Incomum] Dano adicional +12'], suf:[] },
- b7: { n:'Excellent Black Dragon Armor', ic:'8-16', slot:'armor', w:2, h:3, lv:9, r:'exc', k:'set', rank:'C', score:228, box:[['DEFESA',139],['DURABILIDADE','74/74']], st:{def:139,hp:200,dano:0}, pre:['[Incomum] HP máximo +200'], suf:[] },
- b8: { n:'Legendary Shield', ic:'6-14', slot:'shield', w:2, h:3, lv:9, r:'nor', k:'arma', rank:'C', score:120, box:[['DEFESA',58],['BLOQUEIO','11%']], st:{def:58,hp:0,dano:0}, pre:[], suf:[] },
- b10:{ n:'Excellent Ring of Earth', ic:'13-22', slot:'ring2', w:1, h:1, lv:9, r:'exc', k:'joia2', rank:'B', score:251, box:[['RESISTÊNCIA',4]], st:{hp:260,def:0,dano:0}, pre:['[Raro] HP máximo +260'], suf:[] },
+ b1:{ ic:'0-22', slot:'weapon', w:1, h:4, lv:13, r:'uni', k:'arma', L:[[102,6],[105,6],[119,5]], un:[3001,5] },
+ b2:{ ic:'8-17', slot:'armor', w:2, h:3, lv:11, r:'anc', k:'set', set:'Blaze', al:3, L:[[503,3],[505,8],[511,3]] },
+ b3:{ ic:'7-17', slot:'helm', w:2, h:2, lv:11, r:'anc', k:'set', set:'Blaze', L:[[404,6],[410,3]] },
+ b4:{ ic:'9-17', slot:'pants', w:2, h:2, lv:11, r:'cor', k:'set', L:[[603,7],[606,12],[609,3]], co:[2022,3] },
+ b5:{ ic:'10-17', slot:'gloves', w:2, h:2, lv:9, r:'nor', k:'set', ad:4 },
+ b6:{ ic:'0-14', slot:'weapon', w:1, h:3, lv:9, r:'exc', k:'arma', al:4, L:[[103,3],[108,5]] },
+ b7:{ ic:'8-16', slot:'armor', w:2, h:3, lv:9, r:'exc', k:'set', L:[[504,8],[505,4],[513,1]] },
+ b8:{ ic:'6-14', slot:'shield', w:2, h:3, lv:9, r:'nor', k:'arma' },
+ b10:{ ic:'13-22', slot:'ring2', w:1, h:1, lv:9, r:'exc', k:'joia2', L:[[903,12],[901,2],[952,3]] },
  b11:{ n:'Horn of Dinorant', ic:'13-3', slot:'pet', w:1, h:1, lv:0, r:'nor', k:'pet', box:[['VIDA','100%']], st:{dano:30,def:20,hp:0}, pre:[], suf:[] },
  b12:{ n:"Loch's Feather", ic:'13-14', w:1, h:2, lv:0, r:'nor', k:'outro', txt:'Usada na Chaos Machine para fazer as asas de nível 2.' },
- v1:{ n:'Excellent Black Dragon Armor', ic:'8-16', slot:'armor', w:2, h:3, lv:7, r:'exc', k:'set', rank:'C', score:196, box:[['DEFESA',128],['DURABILIDADE','74/74']], st:{def:128,hp:120,dano:0}, pre:['[Incomum] HP máximo +120'], suf:[] },
- v2:{ n:'Dark Phoenix Helm', ic:'7-17', slot:'helm', w:2, h:2, lv:9, r:'nor', k:'set', rank:'C', score:142, box:[['DEFESA',104],['DURABILIDADE','80/80']], st:{def:104,hp:0,dano:0}, pre:[], suf:[] },
- v3:{ n:'Excellent Dragon Shield', ic:'6-13', slot:'shield', w:2, h:2, lv:9, r:'exc', k:'arma', rank:'C', score:222, box:[['DEFESA',74],['BLOQUEIO','15%']], st:{def:74,hp:0,dano:0}, pre:['[Incomum] Defesa +10'], suf:[] },
+ v1:{ ic:'8-16', slot:'armor', w:2, h:3, lv:7, r:'exc', k:'set', L:[[504,5],[510,2]] },
+ v2:{ ic:'7-17', slot:'helm', w:2, h:2, lv:9, r:'nor', k:'set', ad:8 },
+ v3:{ ic:'6-13', slot:'shield', w:2, h:2, lv:9, r:'exc', k:'arma', L:[[304,1],[312,2]] },
  v4:{ n:'Jewel of Bless', ic:'14-13', w:1, h:1, r:'joia', k:'joia', q:30, txt:'Sobe itens até +6.' },
  v5:{ n:'Jewel of Soul', ic:'14-14', w:1, h:1, r:'joia', k:'joia', q:30, txt:'Tenta subir itens até +9.' },
- v6:{ n:'Knight Blade', ic:'0-20', slot:'weapon', w:1, h:4, lv:7, r:'nor', k:'arma', rank:'C', score:160, box:[['DANO','210~222'],['VELOCIDADE',35],['DURABILIDADE','90/90']], st:{dano:222,def:0,hp:0}, pre:[], suf:[] },
+ v6:{ ic:'0-20', slot:'weapon', w:1, h:4, lv:7, r:'nor', k:'arma', ad:8 },
  j1: { n:'Jewel of Bless', ic:'14-13', w:1, h:1, r:'joia', k:'joia', q:30, txt:'Sobe itens até +6.' },
  j2: { n:'Jewel of Soul', ic:'14-14', w:1, h:1, r:'joia', k:'joia', q:30, txt:'Tenta subir itens até +9.' },
  j3: { n:'Jewel of Life', ic:'14-16', w:1, h:1, r:'joia', k:'joia', q:12, txt:'Adiciona ou melhora a opção do item.' },
@@ -44,6 +43,7 @@ const ITENS = {
  p1: { n:'Large Healing Potion', ic:'14-3', w:1, h:1, r:'nor', k:'outro', q:255, txt:'Recupera HP.' },
  p2: { n:'Large Mana Potion', ic:'14-6', w:1, h:1, r:'nor', k:'outro', q:255, txt:'Recupera mana.' },
 };
+Object.values(ITENS).forEach(acerta);
 const N = 8, FILTROS = [['tudo','Tudo'],['arma','Armas'],['set','Sets'],['joia','Joias'],['joia2','Acessórios']];
 const NB = 15, NE = 16, LIBER = 3; let bau, baus, pgBau = 0, zenBau = 0, ext, extAberto = false, bauAberto = false,
     invAberto = true, gaveta = true;
@@ -64,28 +64,6 @@ const vaga = (id, menos, G = bag) => { for (let y = 0; y < alt(G); y++) for (let
 const serve = (id, slot) => { const s = ITENS[id].slot; return s === slot || s && s.startsWith('ring') && slot.startsWith('ring'); };
 function totais() { const t = { dano:1180, def:640, hp:3900, sd:5210, mana:1794, vel:112 }; let n = 0; for (const s in eq) { const i = ITENS[eq[s]]; if (!i) continue; t.dano += i.st.dano || 0; t.def += i.st.def || 0; t.hp += i.st.hp || 0; if (i.set === 'Titan') n++; } if (n === 5) { t.dano = Math.round(t.dano * 1.09) + 25; } t.titan = n; return t; }
 const fmt = v => Number(v).toLocaleString('pt-BR');
-
-function tooltip(id, equipado) {
- const i = ITENS[id], [rn, rc] = RAR[i.r], ra = i.rank ? RANK[i.rank] : rc; let h = `<div class="tt" style="--ra:${ra};--rc:${rc}">`;
- h += `<div class="tt-topo"><b>${i.lv ? '+' + i.lv : ''}</b><span>${i.rank ? 'RANK ' + i.rank : ''}</span><img src="img/i${i.ic}.webp"></div><h4>${i.n}</h4>`;
- if (i.r === 'anc' || i.r === 'uni' || i.r === 'cor') h += `<div class="tt-et">${i.r === 'uni' ? '★ ' : ''}${rn.toUpperCase()}</div>`;
- if (i.box) h += `<div class="tt-box">${i.box.map(b => `<div><small>${b[0]}</small>${b[1]}</div>`).join('')}</div>`;
- if (i.score) h += `<div class="tt-score">SCORE <b>${i.score}</b></div>`;
- const cor = l => /Lend/.test(l) ? '#ffb03a' : /Épico/.test(l) ? '#c48bff' : /Raro/.test(l) ? '#6cb2ff' : /Incomum/.test(l) ? '#58dd84' : '#e4e6ea';
- const bloco = (t, a) => a && a.length ? `<div class="tt-t">${t}</div>` + a.map(l => `<p style="color:${cor(l)}">${l.replace(/(▲.*)/, '<em>$1</em>')}</p>`).join('') : '';
- h += bloco('PREFIXOS', i.pre) + bloco('SUFIXOS', i.suf);
- if (i.uni) h += `<div class="tt-t ouro">${i.uni[0].toUpperCase()}</div><p class="ouro">${i.uni[1]}</p>`;
- if (i.cor) h += `<div class="tt-t verm">CORRUPTED</div><p class="verm">${i.cor}</p>`;
- if (i.set) { const pcs = TITAN.map(s => { const tem = eq[s] && ITENS[eq[s]].set === i.set; return `<span class="${tem ? 'on' : ''}">${SLOTS[s]}</span>`; }).join(' · ');
-  h += `<div class="tt-t azul">SET ${i.set.toUpperCase()}</div><p>${i.esta}</p><p class="pcs">${pcs}</p>`; }
- if (i.txt) h += `<p class="fraco">${i.txt}</p>`;
- const usado = !equipado && i.slot && eq[i.slot];
- if (usado) { const u = ITENS[usado]; const d = [['Dano','dano'],['Defesa','def'],['HP máximo','hp']].map(([n, k]) => [n, (i.st[k] || 0) - (u.st[k] || 0)]).filter(x => x[1]);
-  h += `<div class="tt-cmp"><small>TROCANDO COM ${u.n.toUpperCase()}</small>${d.length ? d.map(([n, v]) => `<div class="${v > 0 ? 'sobe' : 'cai'}"><span>${n}</span><b>${v > 0 ? '▲ +' : '▼ −'}${fmt(Math.abs(v))}</b></div>`).join('') : '<div><span>Atributos iguais</span></div>'}${u.set === 'Titan' && i.set !== 'Titan' ? `<div class="cai"><span>Set Titan</span><b>▼ ${totais().titan} → ${totais().titan - 1} peças</b></div>` : ''}</div>`; }
- else if (!equipado && i.slot) h += `<div class="tt-cmp"><div class="sobe"><span>Casa vazia: ${SLOTS[i.slot].toLowerCase()}</span><b>equipar</b></div></div>`;
- h += `<div class="tt-pe">${trava.has(id) ? 'Travado: não vende, não solta' : id in bau || id in ext ? 'Botão direito traz para a bolsa' : bauAberto && !equipado ? 'Botão direito guarda no baú' : i.slot ? (equipado ? 'Botão direito tira' : 'Botão direito equipa') : 'Arraste para mover'}</div>`;
- return h + '</div>';
-}
 
 // Paineis do lado direito, com o jogo aparecendo atras. pan = caixa do painel; o bau encosta na esquerda dele.
 const LADO = '<div class="ferr"></div><div class="zen"></div><div class="setp"></div><div class="stat"></div>';
@@ -162,5 +140,5 @@ function desenhaInv(id, palco) {
  palco.oncontextmenu = e => { e.preventDefault(); const el = e.target.closest('.it'); if (!el) return; some(); const id = el.dataset.id, s = slotDe(id); s ? tira(id, s) : id in bau ? passa(id, bau, bag) : id in ext ? passa(id, ext, bag) : bauAberto ? passa(id, bag, bau) : equipa(id); };
  poe(); abre(); INV.poe = poe; INV.passa = passa; INV.equipa = equipa;
 }
-function poeDica(e) { const t = document.getElementById('dica'), w = t.offsetWidth, h = t.offsetHeight; let x = e.clientX + 22, y = e.clientY - 40; if (x + w > innerWidth - 8) x = e.clientX - w - 22; y = Math.max(8, Math.min(innerHeight - h - 8, y)); t.style.transform = `translate(${Math.max(8, x)}px,${y}px)`; }
+function poeDica(e) { const t = document.getElementById('dica'), j = t.querySelector('.dj'); if (j) { j.style.zoom = ''; const q = (innerHeight - 16) / t.offsetHeight; if (q < 1) j.style.zoom = q; } const w = t.offsetWidth, h = t.offsetHeight; let x = e.clientX + 22, y = e.clientY - 40; if (x + w > innerWidth - 8) x = e.clientX - w - 22; y = Math.max(8, Math.min(innerHeight - h - 8, y)); t.style.transform = `translate(${Math.max(8, x)}px,${y}px)`; }
 addEventListener('keydown', e => { if (!INV || /INPUT/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (k === 'v' || k === 'i') INV.palco.querySelector('[data-d=inv]').click(); else if (k === 'escape') { if (bauAberto || extAberto) { bauAberto = extAberto = false; INV.abre(); } else if (invAberto) INV.palco.querySelector('[data-d=inv]').click(); } });
