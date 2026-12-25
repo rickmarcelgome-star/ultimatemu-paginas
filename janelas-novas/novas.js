@@ -69,7 +69,7 @@ const BMOD = {
  b3: () => `${quadro}<h2 class="tj">Banco de Joias</h2><div class="lista">${JO.map((_, i) => linhaJ(i)).join('')}</div>${ctr()}`,
 };
 function desenhaBanco(id, palco) {
- if (id === 'b4' || id === 'b5') return desenhaCofre(palco, id === 'b5');
+ if (/^b[4-8]$/.test(id)) return desenhaCofre(palco, id === 'b5', { b6:'g', b7:'v', b8:'c' }[id] || '');
  palco.className = 'palco banco ' + id; let aberto = true, avT;
  const pinta = () => { palco.innerHTML = `<div class="jogo"></div><div class="tudo">${BMOD[id]()}<button class="b-x" aria-label="Fechar">✕</button></div><div class="demo"><button data-d>Fechar banco</button></div><div class="aviso" role="status"></div>`; encheJanela(id); };
  pinta(); const avisa = t => { const a = palco.querySelector('.aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(avT); avT = setTimeout(() => a.classList.remove('on'), 2000); };
