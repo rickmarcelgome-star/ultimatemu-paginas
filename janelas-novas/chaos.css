@@ -74,3 +74,9 @@
 .pq9 .veu7{left:716px;top:26px;width:872px;height:736px;right:auto;bottom:auto}
 .at9 p span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pq9 .tit5{width:400px;left:753px}
 .z-ch9 .veu7{z-index:45}.pq9 .rct9:has(.dois){height:218px}.pq9 .rct9:has(.dois) .lst9{gap:2px}.pq9 .info9:has(.dois){top:480px}
+
+/* ---- numeros discretos ---- */
+.z-ch9 .sai9 dl{display:block;margin:10px 0 0;padding:0 4px;background:none;box-shadow:none}.z-ch9 .sai9 dl>div,.z-ch9 .sai9 dl>.lin{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:4px 2px;border-bottom:1px solid #7fb6f21f}.z-ch9 .sai9 dl>div:last-child{border:0}.z-ch9 .sai9 dl dt{font-size:13px;color:#8595ab}.z-ch9 .sai9 dl dd,.z-ch9 .sai9 dl .lin dd{font:500 15px/1.1 'Alegreya Sans',sans-serif;color:#dbe5f3}.z-ch9 .sai9 .fl9,.z-ch9 .sai9 .fl9.v{font-weight:500;font-size:13px;color:#93a2b8}
+.z-ch9.pq9 .sai9 dl{display:flex;justify-content:center;gap:0;margin:0}.z-ch9.pq9 .sai9 dl>div,.z-ch9.pq9 .sai9 dl>.lin{gap:6px;padding:1px 11px;border:0;border-left:1px solid #7fb6f233}.z-ch9.pq9 .sai9 dl>div:first-child{border:0}.z-ch9.pq9 .sai9 .fl9{margin:2px 0 3px}
+.z-ch9:not(.pq9) .sai9 dl{margin-top:4px}.z-ch9:not(.pq9) .sai9 dl>div,.z-ch9:not(.pq9) .sai9 dl>.lin{padding:2px}
+.z-ch9.pq9 .rct9{grid-template-columns:minmax(0,1fr)}.z-ch9.pq9 .sai9{grid-template-columns:minmax(0,1fr)}.z-ch9.pq9 .sai9 dl{white-space:nowrap}.z-ch9.pq9 .sai9 dl:has(>:nth-child(4))>div,.z-ch9.pq9 .sai9 dl:has(>:nth-child(4))>.lin{padding:1px 7px;gap:4px}.z-ch9.pq9 .sai9 dl:has(>:nth-child(4)) dt{font-size:12px}.z-ch9.pq9 .sai9 dl:has(>:nth-child(4)) dd{font-size:13.5px}
