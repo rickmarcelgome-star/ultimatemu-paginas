@@ -52,7 +52,7 @@ function desenhaPers(id, palco) {
 }
 // ---------------- banco de joias ----------------
 const JO = [['Jewel of Chaos','i12-15',46,3],['Jewel of Bless','i14-13',312,8],['Jewel of Soul','i14-14',287,6],['Jewel of Life','i14-16',58,2],['Jewel of Creation','i14-22',21,1],['Jewel of Guardian','i14-31',14,0],['Jewel of Harmony','i14-42',33,0],['Gemstone','j-gem',120,0],['Lower refining stone','j-0',40,0],['Higher refining stone','j-1',12,0],['Jewel of Corruption','j-2',9,2],['Jewel of Fate','j-3',5,0],['Jewel of Purity','j-4',7,1],['Jewel of Luck','j-5',22,0]].map(j => ({ n:j[0], ic:j[1], q:j[2], b:j[3], p:[] }));
-const B = { s:1, un:true, q:0 }, QT = [1,10,20,30];
+const B = { s:1, un:true, q:0, max:0 }, QT = [1,10,20,30];
 const curto = n => n.replace('Jewel of ', '').replace(' refining stone', '');
 const joia = (i, extra = '') => `<button class="jo ${B.s === i ? 'on' : ''} ${JO[i].q ? '' : 'zero'}" data-j="${i}" title="${JO[i].n}" ${extra}><img src="img/${JO[i].ic}.webp" alt=""><b>${JO[i].q}</b><span>${curto(JO[i].n)}</span></button>`;
 const ctr = () => `<div class="ctr"><div class="modo"><button data-un="1" class="${B.un ? 'on' : ''}">Unidade</button><button data-un="0" class="${B.un ? '' : 'on'}">Pack</button></div><div class="qts">${QT.map((q, i) => `<button data-q="${i}" class="${B.q === i ? 'on' : ''}" ${!B.un && !i ? 'disabled' : ''}>${q}</button>`).join('')}</div><div class="bts"><button class="bt" data-dep>Depositar</button><button class="bt" data-tudo>Depositar tudo</button><button class="bt" data-ret>Retirar</button></div></div>`;
@@ -69,6 +69,7 @@ const BMOD = {
  b3: () => `${quadro}<h2 class="tj">Banco de Joias</h2><div class="lista">${JO.map((_, i) => linhaJ(i)).join('')}</div>${ctr()}`,
 };
 function desenhaBanco(id, palco) {
+ if (id === 'b4' || id === 'b5') return desenhaCofre(palco, id === 'b5');
  palco.className = 'palco banco ' + id; let aberto = true, avT;
  const pinta = () => { palco.innerHTML = `<div class="jogo"></div><div class="tudo">${BMOD[id]()}<button class="b-x" aria-label="Fechar">✕</button></div><div class="demo"><button data-d>Fechar banco</button></div><div class="aviso" role="status"></div>`; encheJanela(id); };
  pinta(); const avisa = t => { const a = palco.querySelector('.aviso'); a.textContent = t; a.classList.add('on'); clearTimeout(avT); avT = setTimeout(() => a.classList.remove('on'), 2000); };
